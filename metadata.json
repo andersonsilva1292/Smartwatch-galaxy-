@@ -1,0 +1,6 @@
+{
+  "name": "Galaxy Watch 7 WFF Studio",
+  "description": "Simulador interativo, gerador declarativo de watchface.xml (WFF v2+) e auditoria de conformidade para Samsung Galaxy Watch 7 (Wear OS 5 / API 34+).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
