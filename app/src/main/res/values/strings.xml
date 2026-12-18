@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Nebula Pulse Trio</string>
+    <string name="cfg_watch_model">Watch Face Style</string>
+    <string name="cfg_model_weather">Crystal Weather Glass</string>
+    <string name="cfg_model_avatar">Astral Avatar</string>
+    <string name="cfg_model_sorceress">Crimson Aura AMOLED</string>
+    <string name="cfg_model_arcane">Arcane Astrolabe 3D</string>
+    <string name="cfg_accent_color">Accent Color</string>
+    <string name="cfg_color_orbital">Orbital Blue</string>
+    <string name="cfg_color_vital">Vital Green</string>
+    <string name="cfg_color_amber">Chrono Amber</string>
+    <string name="cfg_color_crimson">Crimson Ruby</string>
+    <string name="cfg_show_seconds">Show Seconds</string>
+    <string name="cfg_show_step_arc">Step Goal Arc</string>
+    <string name="cfg_aod_style">Always-On Style (AOD)</string>
+    <string name="cfg_aod_eclipse">Astral Eclipse</string>
+    <string name="cfg_aod_ring">Singularity Ring</string>
+    <string name="cfg_aod_pure">Pure AMOLED</string>
+</resources>
