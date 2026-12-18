@@ -48,11 +48,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android SDK
+      - name: Configurar Android SDK (Wear OS API 35 + Telefone API 36)
         uses: android-actions/setup-android@v3
-
-      - name: Instalar plataformas Android (Wear OS API 35 + Telefone API 36)
-        run: sdkmanager "platforms;android-35" "platforms;android-36" "build-tools;35.0.0"
+        with:
+          accept-android-sdk-licenses: true
+          packages: 'platforms;android-35 platforms;android-36 build-tools;35.0.0'
 
       - name: Conferir imagens de previa do modulo :phone
         run: |
