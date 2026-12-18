@@ -19,6 +19,10 @@ import {
   generatePrivacyPolicyHtml,
   generatePrivacyPolicyPlainText,
 } from '../utils/playStoreListing';
+import {
+  generatePlayConsoleNotepadTxt,
+  generateRevisedRequirementsMd,
+} from '../utils/phoneCompanionGenerator';
 
 interface PlayStoreLaunchpadSectionProps {
   state: WatchSensorState;
@@ -130,6 +134,20 @@ export function PlayStoreLaunchpadSection({ state }: PlayStoreLaunchpadSectionPr
     anchor.remove();
     URL.revokeObjectURL(url);
   };
+
+  const handleDownloadTextFile = (fileName: string, content: string, mime = 'text/plain;charset=utf-8') => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const consoleNotepadContent = generatePlayConsoleNotepadTxt(state);
 
   const screens: PlayConsoleScreenStep[] = [
     {
@@ -527,6 +545,67 @@ export function PlayStoreLaunchpadSection({ state }: PlayStoreLaunchpadSectionPr
             {generatePrivacyPolicyPlainText(state, policyAppName, policyEmail)}
           </pre>
         )}
+      </div>
+
+      {/* Console Notepad: Exact Summary of Changes & Play Console Setup */}
+      <div className="mb-6 rounded-xl border border-emerald-500/35 bg-[#090D16] p-5">
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/80 pb-3">
+          <div>
+            <h3 className="text-sm font-semibold text-slate-100">
+              Bloco de Notas — App Companheiro (:phone) &amp; Configuração do Play Console
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              Resumo exato do que foi corrigido (2 AABs: <code className="font-mono text-sky-300">:app</code> código 7 +{' '}
+              <code className="font-mono text-emerald-300">:phone</code> código 10007) para consultar ao configurar o Console.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => copyField('console-notepad', consoleNotepadContent)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:bg-slate-700"
+            >
+              {copiedKey === 'console-notepad' ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  Copiado
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  Copiar Bloco
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                handleDownloadTextFile('NOTAS_CONSOLE_PLAY_STORE.txt', consoleNotepadContent)
+              }
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:bg-slate-700"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Baixar .txt
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                handleDownloadTextFile(
+                  'REQUISITOS_REVISADO_V2.md',
+                  generateRevisedRequirementsMd(state),
+                  'text/markdown;charset=utf-8'
+                )
+              }
+              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 whitespace-nowrap shrink-0 hover:bg-emerald-400"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Requisitos v2 (.md)
+            </button>
+          </div>
+        </div>
+        <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-800 bg-[#0F1523] p-4 font-mono text-[11px] leading-relaxed text-slate-200">
+          {consoleNotepadContent}
+        </pre>
       </div>
 
       {/* Play Store Graphics Kit Visual Previews & Individual Downloads */}

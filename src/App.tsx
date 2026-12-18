@@ -26,6 +26,11 @@ import {
   generatePlayStoreListingTxt,
   generatePrivacyPolicyHtml,
 } from './utils/playStoreListing';
+import {
+  generatePhoneCompanionFiles,
+  generatePlayConsoleNotepadTxt,
+  generateRevisedRequirementsMd,
+} from './utils/phoneCompanionGenerator';
 import { buildZipArchive, type ZipEntryInput } from './utils/zipBuilder';
 import { GalaxyWatchSimulator } from './components/GalaxyWatchSimulator';
 import { SensorControlPanel } from './components/SensorControlPanel';
@@ -260,6 +265,9 @@ export default function App() {
         { path: 'app/src/main/res/drawable/ic_launcher_foreground.xml', content: generateLauncherForegroundXml() },
         { path: 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml', content: generateLauncherMipmapXml() },
         { path: 'PLAY_STORE_LISTING_GLOBAL.txt', content: generatePlayStoreListingTxt(state) },
+        { path: 'REQUISITOS_REVISADO_V2.md', content: generateRevisedRequirementsMd(state) },
+        { path: 'NOTAS_CONSOLE_PLAY_STORE.txt', content: generatePlayConsoleNotepadTxt(state) },
+        ...generatePhoneCompanionFiles(state),
         { path: 'docs/index.html', content: generatePrivacyPolicyHtml(state) },
         { path: 'docs/privacy.html', content: generatePrivacyPolicyHtml(state) },
         { path: 'README_ADB.txt', content: generateAdbReadme(state) },
@@ -290,6 +298,9 @@ export default function App() {
         { url: sorceressAstralTranceImg, zipPath: 'app/src/main/res/drawable-nodpi/sorceress_astral_trance.jpg' },
         { url: arcaneAstrolabeImg, zipPath: 'app/src/main/res/drawable-nodpi/arcane_astrolabe_gold.jpg' },
         { url: arcaneSanctumImg, zipPath: 'app/src/main/res/drawable-nodpi/arcane_phoenix_ember.jpg' },
+        { url: skyClearImg, zipPath: 'phone/src/main/res/drawable-nodpi/preview_weather.jpg' },
+        { url: sorceressChaosCastImg, zipPath: 'phone/src/main/res/drawable-nodpi/preview_sorceress.jpg' },
+        { url: arcaneAstrolabeImg, zipPath: 'phone/src/main/res/drawable-nodpi/preview_arcane.jpg' },
       ];
 
       if (!state.playStoreSafeExport) {

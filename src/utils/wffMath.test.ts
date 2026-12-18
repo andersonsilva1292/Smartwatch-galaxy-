@@ -32,6 +32,13 @@ import {
   GLOBAL_PRICING_MATRIX,
   LOCALIZED_STORE_LISTINGS,
 } from './playStoreListing';
+import {
+  generatePhoneCompanionFiles,
+  generatePlayConsoleNotepadTxt,
+  generateRevisedRequirementsMd,
+  PHONE_VERSION_CODE,
+  WATCH_VERSION_CODE,
+} from './phoneCompanionGenerator';
 import { buildZipArchive } from './zipBuilder';
 import type { WatchSensorState } from '../types/wff';
 
@@ -338,4 +345,47 @@ test('Play Store Safe commercial export excludes third-party avatar assets, gene
   assert.ok(privacyHtml.includes('support@example.com'));
   assert.ok(privacyTxt.includes('Zero Data Collection'));
   assert.equal(forbiddenPattern.test(privacyHtml), false);
+});
+
+test('Phone companion module (:phone) uses separate versionCode, NodeClient, RemoteActivityHelper, and clean v2 requirements', () => {
+  const commercialState: WatchSensorState = {
+    ...BASE_STATE,
+    playStoreSafeExport: true,
+  };
+  const phoneFiles = generatePhoneCompanionFiles(commercialState);
+  const phoneGradle = phoneFiles.find((f) => f.path === 'phone/build.gradle.kts')?.content ?? '';
+  const phoneManifest = phoneFiles.find((f) => f.path === 'phone/src/main/AndroidManifest.xml')?.content ?? '';
+  const mainActivity = phoneFiles.find((f) => f.path.endsWith('/MainActivity.kt'))?.content ?? '';
+  const watchGradle = generateBuildGradleKts(commercialState);
+  const settings = generateSettingsGradleKts(commercialState);
+  const workflow = generateGithubWorkflowYml(commercialState);
+  const notepad = generatePlayConsoleNotepadTxt(commercialState);
+  const revisedMd = generateRevisedRequirementsMd(commercialState);
+
+  assert.ok(settings.includes('include(":app", ":phone")'));
+  assert.ok(watchGradle.includes(`versionCode = ${WATCH_VERSION_CODE}`));
+  assert.ok(phoneGradle.includes(`versionCode = ${PHONE_VERSION_CODE}`));
+  assert.notEqual(WATCH_VERSION_CODE, PHONE_VERSION_CODE);
+  assert.equal(phoneManifest.includes('android.hardware.type.watch'), false);
+  assert.ok(mainActivity.includes('NodeClient'));
+  assert.ok(mainActivity.includes('RemoteActivityHelper'));
+  assert.ok(mainActivity.includes('executor.shutdown()'));
+  assert.ok(workflow.includes('companion-phone-playstore-aab'));
+  assert.ok(workflow.includes('watchface-playstore-aab'));
+  assert.ok(workflow.includes('EXPECTED_UPLOAD_CERT_SHA256'));
+  assert.ok(workflow.includes("tr -d '[:space:]:'"));
+  assert.ok(workflow.includes('LC_ALL=C keytool'));
+  assert.ok(workflow.includes('allow_new_keystore'));
+  assert.ok(workflow.includes('EXPECTED_PHONE=$((10000 + WATCH_CODE))'));
+  assert.ok(workflow.includes('keytool -printcert -jarfile'));
+  assert.ok(notepad.includes('10007'));
+  assert.ok(notepad.includes('EXPECTED_UPLOAD_CERT_SHA256'));
+  assert.ok(workflow.includes('GOOGLE_APP_SIGNING_SHA256'));
+  assert.ok(notepad.includes('40A0A01F7FDEED2C6FD72DC30B5B2D92F6376C3B14C67419836AFCD8F35EC507'));
+  assert.ok(notepad.includes('52:59:60:89:53:52:6F:3C:79:D3:D8:75:A7:74:7F:99:8E:25:DB:B9:A0:7C:FF:F0:89:85:CF:30:56:A8:74:84'));
+  assert.ok(notepad.includes('NAO MISTURAR'));
+  assert.ok(revisedMd.includes('NodeClient'));
+  assert.ok(revisedMd.includes('RemoteActivityHelper'));
+  assert.ok(revisedMd.includes('10000 + watchVersionCode'));
+  assert.equal(/firebase|admob/i.test(phoneGradle), false);
 });

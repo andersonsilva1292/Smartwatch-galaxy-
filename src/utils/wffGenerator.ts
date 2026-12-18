@@ -1152,8 +1152,8 @@ android {
         applicationId = "${state.packageName}"
         minSdk = 34
         targetSdk = ${state.targetSdk}
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 7
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -1188,6 +1188,15 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      allow_new_keystore:
+        description: 'Permitir gerar keystore NOVA se Secrets nao existirem (NAO use para atualizar a 1.0.5!)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 jobs:
   build:
@@ -1195,6 +1204,27 @@ jobs:
     steps:
       - name: Checkout projeto
         uses: actions/checkout@v4
+
+      - name: Validar regra permanente de versionCode (Relogio 1..9999 | Celular 10000+)
+        run: |
+          WATCH_CODE=$(grep -E '^[[:space:]]*versionCode[[:space:]]*=' app/build.gradle.kts | head -n1 | tr -dc '0-9')
+          PHONE_CODE=$(grep -E '^[[:space:]]*versionCode[[:space:]]*=' phone/build.gradle.kts | head -n1 | tr -dc '0-9')
+          echo "WATCH versionCode = $WATCH_CODE"
+          echo "PHONE versionCode = $PHONE_CODE"
+          if [ -z "$WATCH_CODE" ] || [ -z "$PHONE_CODE" ]; then
+            echo "ERRO: Nao foi possivel ler versionCode de app/ e phone/."
+            exit 1
+          fi
+          if [ "$WATCH_CODE" -lt 1 ] || [ "$WATCH_CODE" -ge 10000 ]; then
+            echo "ERRO: versionCode do relogio ($WATCH_CODE) deve ficar entre 1 e 9999 (subindo de 1 em 1)."
+            exit 1
+          fi
+          EXPECTED_PHONE=$((10000 + WATCH_CODE))
+          if [ "$PHONE_CODE" -lt 10000 ] || [ "$PHONE_CODE" -ne "$EXPECTED_PHONE" ]; then
+            echo "ERRO: versionCode do telefone ($PHONE_CODE) deve seguir o padrao permanente 10000 + watch ($EXPECTED_PHONE)."
+            exit 1
+          fi
+          echo "OK: Regra permanente validada (Watch $WATCH_CODE / Phone $PHONE_CODE)."
 
       - name: Configurar JDK 17
         uses: actions/setup-java@v4
@@ -1216,28 +1246,66 @@ jobs:
       - name: Gerar APK Debug (para instalar no relógio sem PC)
         run: gradle assembleDebug
 
-      - name: Publicar artifact APK Debug
+      - name: Publicar artifact APK Debug (Relógio Wear OS)
         uses: actions/upload-artifact@v4
         with:
           name: watchface-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-      - name: Preparar chave de assinatura Play Store
+      - name: Publicar artifact APK Debug (App Celular Companheiro)
+        uses: actions/upload-artifact@v4
+        with:
+          name: companion-phone-debug-apk
+          path: phone/build/outputs/apk/debug/*.apk
+
+      - name: Preparar e validar chave de assinatura da 1.0.5 (Play Store)
         id: keystore
         env:
           SIGNING_KEY_BASE64: \${{ secrets.SIGNING_KEY_BASE64 }}
           SIGNING_STORE_PASSWORD: \${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: \${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: \${{ secrets.SIGNING_KEY_PASSWORD }}
+          EXPECTED_UPLOAD_CERT_SHA256: \${{ secrets.EXPECTED_UPLOAD_CERT_SHA256 }}
+          ALLOW_NEW_KEYSTORE: \${{ github.event.inputs.allow_new_keystore || 'false' }}
         run: |
           if [ -n "$SIGNING_KEY_BASE64" ]; then
+            if [ -z "$SIGNING_STORE_PASSWORD" ] || [ -z "$SIGNING_KEY_ALIAS" ] || [ -z "$SIGNING_KEY_PASSWORD" ]; then
+              echo "ERRO: Um ou mais Secrets estao vazios (SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD)."
+              exit 1
+            fi
             echo "$SIGNING_KEY_BASE64" | base64 --decode > release-keystore.jks
+            CERT_SHA256=$(LC_ALL=C keytool -list -v -keystore release-keystore.jks -alias "$SIGNING_KEY_ALIAS" -storepass "$SIGNING_STORE_PASSWORD" | grep -m1 "SHA256:" | awk '{print $2}' | tr -d '[:space:]:' | tr 'a-f' 'A-F')
+            if [ -z "$CERT_SHA256" ]; then
+              echo "ERRO: Nao foi possivel ler o certificado SHA-256 com o alias/senha informados nos Secrets."
+              exit 1
+            fi
+            echo "UPLOAD_CERT_SHA256 (keystore dos Secrets): $CERT_SHA256"
+            if [ -n "$EXPECTED_UPLOAD_CERT_SHA256" ]; then
+              NORM_EXPECTED=$(echo "$EXPECTED_UPLOAD_CERT_SHA256" | tr -d '[:space:]:' | tr 'a-f' 'A-F')
+              NORM_ACTUAL=$(echo "$CERT_SHA256" | tr -d '[:space:]:' | tr 'a-f' 'A-F')
+              GOOGLE_APP_SIGNING_SHA256="5259608953526F3C79D3D875A7747F998E25DBB9A07CFFF08985CF3056A87484"
+              if [ "$NORM_EXPECTED" = "$GOOGLE_APP_SIGNING_SHA256" ]; then
+                echo "ERRO: Voce colocou o SHA-256 da CHAVE DE ASSINATURA DO APP (Google Play) em EXPECTED_UPLOAD_CERT_SHA256!"
+                echo "Use apenas o SHA-256 da CHAVE DE UPLOAD (40A0A01F...C507)."
+                exit 1
+              fi
+              if [ "$NORM_ACTUAL" != "$NORM_EXPECTED" ]; then
+                echo "ERRO CRITICO: A keystore dos Secrets DIVERGE da chave de upload da 1.0.5!"
+                echo "Esperado (Play Console - upload): $NORM_EXPECTED"
+                echo "Encontrado (Secrets):             $NORM_ACTUAL"
+                exit 1
+              fi
+              echo "OK: Certificado SHA-256 da chave de upload identico ao esperado."
+            else
+              echo "AVISO: Secret EXPECTED_UPLOAD_CERT_SHA256 nao definido."
+              echo "Confira se o SHA256 acima bate com a CHAVE DE UPLOAD (40A0A01F...C507 — nao confunda com a chave do Google)."
+            fi
             echo "STORE_FILE=$(pwd)/release-keystore.jks" >> $GITHUB_ENV
             echo "STORE_PASS=$SIGNING_STORE_PASSWORD" >> $GITHUB_ENV
             echo "KEY_ALIAS=$SIGNING_KEY_ALIAS" >> $GITHUB_ENV
             echo "KEY_PASS=$SIGNING_KEY_PASSWORD" >> $GITHUB_ENV
             echo "generated=false" >> $GITHUB_OUTPUT
-          else
+          elif [ "$ALLOW_NEW_KEYSTORE" = "true" ]; then
             RAND_PASS="WffWatch7Key2026!"
             keytool -genkeypair -v -keystore release-keystore.jks -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias watchfacekey -storepass "$RAND_PASS" -keypass "$RAND_PASS" -dname "CN=WatchFace WFF, OU=WearOS, O=Studio, L=SaoPaulo, ST=SP, C=BR"
             echo "STORE_FILE=$(pwd)/release-keystore.jks" >> $GITHUB_ENV
@@ -1245,9 +1313,15 @@ jobs:
             echo "KEY_ALIAS=watchfacekey" >> $GITHUB_ENV
             echo "KEY_PASS=$RAND_PASS" >> $GITHUB_ENV
             echo "generated=true" >> $GITHUB_OUTPUT
+          else
+            echo "ERRO: Secret SIGNING_KEY_BASE64 ausente!"
+            echo "Para atualizar a versao 1.0.5 sem perder tempo com recusa no Console, configure nos Secrets do GitHub:"
+            echo "  SIGNING_KEY_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD"
+            echo "  (opcional: EXPECTED_UPLOAD_CERT_SHA256 copiado do Play Console > Integridade do app)"
+            exit 1
           fi
 
-      - name: Gerar App Bundle (.aab assinado para Google Play)
+      - name: Gerar App Bundles (.aab assinados para Google Play — Relógio + Celular)
         env:
           SIGNING_STORE_FILE: \${{ env.STORE_FILE }}
           SIGNING_STORE_PASSWORD: \${{ env.STORE_PASS }}
@@ -1255,11 +1329,32 @@ jobs:
           SIGNING_KEY_PASSWORD: \${{ env.KEY_PASS }}
         run: gradle bundleRelease
 
-      - name: Publicar artifact AAB Play Store
+      - name: Confirmar SHA-256 dos 2 AABs e mesma assinatura nos dois
+        run: |
+          WATCH_AAB=$(ls app/build/outputs/bundle/release/*.aab | head -n1)
+          PHONE_AAB=$(ls phone/build/outputs/bundle/release/*.aab | head -n1)
+          sha256sum "$WATCH_AAB" "$PHONE_AAB"
+          WATCH_CERT=$(LC_ALL=C keytool -printcert -jarfile "$WATCH_AAB" | grep -m1 "SHA256:" | awk '{print $2}' | tr -d '[:space:]:' | tr 'a-f' 'A-F')
+          PHONE_CERT=$(LC_ALL=C keytool -printcert -jarfile "$PHONE_AAB" | grep -m1 "SHA256:" | awk '{print $2}' | tr -d '[:space:]:' | tr 'a-f' 'A-F')
+          echo "Assinatura WATCH AAB: $WATCH_CERT"
+          echo "Assinatura PHONE AAB: $PHONE_CERT"
+          if [ -z "$WATCH_CERT" ] || [ "$WATCH_CERT" != "$PHONE_CERT" ]; then
+            echo "ERRO: Os dois AABs NAO foram assinados com a mesma keystore!"
+            exit 1
+          fi
+          echo "OK: Ambos os AABs assinados com a mesma keystore."
+
+      - name: Publicar artifact AAB Play Store (Relógio WFF v2 — versionCode 7)
         uses: actions/upload-artifact@v4
         with:
           name: watchface-playstore-aab
           path: app/build/outputs/bundle/release/*.aab
+
+      - name: Publicar artifact AAB Play Store (Celular Companheiro — versionCode 10007)
+        uses: actions/upload-artifact@v4
+        with:
+          name: companion-phone-playstore-aab
+          path: phone/build/outputs/bundle/release/*.aab
 
       - name: Salvar backup da keystore gerada (guarde para atualizações futuras!)
         if: steps.keystore.outputs.generated == 'true'
@@ -1302,6 +1397,7 @@ export function generateLocalizedStringsFiles(
 export function generateRootBuildGradleKts(): string {
   return `plugins {
     id("com.android.application") version "8.5.2" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.24" apply false
 }
 `;
 }
@@ -1323,7 +1419,7 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "${safeRoot}"
-include(":app")
+include(":app", ":phone")
 `;
 }
 
