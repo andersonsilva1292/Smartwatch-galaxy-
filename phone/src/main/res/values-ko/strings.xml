@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
+    <string name="hero_subtitle">Wear OS 5 컴패니언 · 3종 AMOLED 워치 페이스</string>
+    <string name="watch_status_checking">연결된 Wear OS 워치 확인 중…</string>
+    <string name="watch_status_connected">연결됨: %1$s</string>
+    <string name="watch_status_none">연결된 Wear OS 워치가 없습니다. Galaxy Wearable에서 페어링해 주세요.</string>
+    <string name="btn_install_watch">워치에 설치 (원탭)</string>
+    <string name="msg_watch_opened">워치에서 Google Play를 여는 중…</string>
+    <string name="msg_watch_fallback">자동으로 열지 못했습니다. 워치 Play Store에서 Nebula Pulse: 3D AMOLED Trio를 검색하세요.</string>
+    <string name="section_preview">3D 워치 페이스 미리보기</string>
+    <string name="face_weather">크리스탈 날씨</string>
+    <string name="face_sorceress">크림슨 오라</string>
+    <string name="face_arcane">아스트롤라베 3D</string>
+    <string name="face_weather_desc">실시간 하늘(맑음, 비, 밤, 실제 달 위상)과 순수 #000000 AMOLED AOD.</string>
+    <string name="face_sorceress_desc">심박수와 손목 기울기에 반응하는 다크 판타지 링 아트. AOD #000000.</string>
+    <string name="face_arcane_desc">회전하는 황금 아스트롤라베 3D, 메탈 바늘 및 하이브리드 디지털 시계.</string>
+    <string name="section_customize">색상 및 AOD 맞춤 설정</string>
+    <string name="customize_body">Watch Face Format v2는 100% 네이티브 맞춤 설정을 지원합니다. 워치 화면을 길게 누르거나 Galaxy Wearable에서 맞춤 설정을 선택하세요.</string>
+    <string name="section_release">버전 및 정보</string>
+    <string name="release_info">휴대폰 앱: v1.1.1 (10009)\n워치 WFF v2: v1.1.1 (9)\n첫 실행 이후 경과일: %1$d일</string>
+    <string name="section_help">빠른 도움말</string>
+    <string name="faq_body">• 프로모션 코드: 휴대폰 Play Store에서 바로 사용할 수 있습니다.\n• 데이터 수집 없음: 모든 센서 데이터는 워치에만 유지됩니다.</string>
+    <string name="btn_privacy">개인정보 처리방침</string>
+    <string name="btn_support">이메일 지원</string>
+    <string name="btn_rate">Play Store 평가</string>
+    <string name="footer_dev">AndersonSantos0612 · 데이터 수집 없음</string>
+</resources>
