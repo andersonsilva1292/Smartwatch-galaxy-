@@ -18,9 +18,12 @@ import {
   generateBuildGradleKts,
   generateGithubWorkflowYml,
   generateHeartPulseVectorXml,
+  generateHourHandVectorXml,
   generateLauncherMipmapXml,
   generateLocalizedStringsFiles,
+  generateMinuteHandVectorXml,
   generateRootBuildGradleKts,
+  generateSecondHandVectorXml,
   generateSettingsGradleKts,
   generateWatchFaceInfoXml,
   generateWatchFaceXml,
@@ -134,6 +137,7 @@ test('WFF XML & AndroidManifest satisfy RF01-RF06 and RNF03-RNF04', () => {
 
   assert.equal(checks.every((c) => c.passed), true);
   assert.ok(manifest.includes('android:hasCode="false"'));
+  assert.equal(manifest.includes('package='), false);
   assert.ok(manifest.includes('com.google.wear.watchface.format.version'));
   assert.equal(manifest.includes('com.google.android.wearable.watchface.format.version'), false);
   const infoXml = generateWatchFaceInfoXml();
@@ -205,7 +209,7 @@ test('Clima Glass AMOLED model uses low-RAM vector sky states and all 6 WFF weat
   assert.equal(checks.every((c) => c.passed), true);
 
   assert.ok(xml.includes('<ListConfiguration id="watchModel"'));
-  assert.ok(xml.includes('displayName="Clima Crystal Glass AMOLED"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_weather"'));
   assert.ok(xml.includes('resource="sky_clear"'));
   assert.ok(xml.includes('resource="sky_thunder"'));
   assert.ok(xml.includes('skyClear'));
@@ -265,7 +269,7 @@ test('Scarlet Sorceress AMOLED Model 3 outputs 3D magic XML, all 3 poses, and st
   assert.equal(budget.interactiveRamMb, 8.4);
   assert.equal(budget.ambientRamMb, 2.3);
   assert.equal(checks.every((c) => c.passed), true);
-  assert.ok(xml.includes('displayName="Feiticeira do Caos AMOLED"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_sorceress"'));
   assert.ok(xml.includes('ScarletSorceressMagicLayer'));
   assert.ok(xml.includes('resource="sorceress_chaos_cast"'));
   assert.ok(xml.includes('resource="sorceress_hex_vortex"'));
@@ -287,10 +291,17 @@ test('Arcane Relic 3D AMOLED Model 4 outputs 3D astrolabe XML, armillary rings, 
   assert.equal(budget.interactiveRamMb, 7.8);
   assert.equal(budget.ambientRamMb, 2.1);
   assert.equal(checks.every((c) => c.passed), true);
-  assert.ok(xml.includes('displayName="Relíquia Arcana 3D AMOLED"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_arcane"'));
   assert.ok(xml.includes('ArcaneRelic3DLayer'));
   assert.ok(xml.includes('resource="arcane_astrolabe_gold"'));
   assert.ok(xml.includes('resource="arcane_phoenix_ember"'));
+  assert.ok(xml.includes('resource="hand_hour"'));
+  assert.ok(xml.includes('resource="hand_minute"'));
+  assert.ok(xml.includes('resource="hand_second"'));
+  assert.equal(xml.includes('<HourHand resource="ic_heart_pulse"'), false);
+  assert.ok(generateHourHandVectorXml().includes('<vector'));
+  assert.ok(generateMinuteHandVectorXml().includes('<vector'));
+  assert.ok(generateSecondHandVectorXml().includes('<vector'));
   assert.ok(xml.includes('ArcaneArmillaryOuter'));
 });
 
@@ -306,12 +317,15 @@ test('Play Store Safe commercial export excludes third-party avatar assets, gene
 
   assert.equal(xml.includes('PartAnimatedImage'), false);
   assert.equal(xml.includes('avatar_vigilance'), false);
-  assert.ok(xml.includes('displayName="Clima Crystal Glass AMOLED"'));
-  assert.ok(xml.includes('displayName="Feiticeira do Caos AMOLED"'));
-  assert.ok(xml.includes('displayName="Relíquia Arcana 3D AMOLED"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_weather"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_sorceress"'));
+  assert.ok(xml.includes('displayName="@string/cfg_model_arcane"'));
 
   assert.equal(localizedStrings.length, 7);
-  assert.ok(localizedStrings.some((s) => s.path.includes('values-pt-rBR')));
+  const ptStrings = localizedStrings.find((s) => s.path.includes('values-pt-rBR'))?.content ?? '';
+  const enStrings = localizedStrings.find((s) => s.path === 'app/src/main/res/values/strings.xml')?.content ?? '';
+  assert.ok(ptStrings.includes('Clima Crystal Glass AMOLED'));
+  assert.ok(enStrings.includes('Crystal Weather Glass'));
   assert.ok(localizedStrings.some((s) => s.path.includes('values-ko')));
   assert.ok(localizedStrings.some((s) => s.path.includes('values-ja')));
 
@@ -363,22 +377,35 @@ test('Phone companion module (:phone) uses separate versionCode, NodeClient, Rem
   const revisedMd = generateRevisedRequirementsMd(commercialState);
 
   assert.ok(settings.includes('include(":app", ":phone")'));
+  assert.equal(WATCH_VERSION_CODE, 9);
+  assert.equal(PHONE_VERSION_CODE, 10009);
   assert.ok(watchGradle.includes(`versionCode = ${WATCH_VERSION_CODE}`));
   assert.ok(phoneGradle.includes(`versionCode = ${PHONE_VERSION_CODE}`));
+  assert.ok(phoneGradle.includes('targetSdk = 36'));
   assert.notEqual(WATCH_VERSION_CODE, PHONE_VERSION_CODE);
   assert.equal(phoneManifest.includes('android.hardware.type.watch'), false);
+  const phoneLayout = phoneFiles.find((f) => f.path.endsWith('activity_main.xml'))?.content ?? '';
+  assert.ok(phoneLayout.includes('android:fitsSystemWindows="true"'));
+  const phoneStringLocales = phoneFiles.filter((f) => f.path.endsWith('strings.xml'));
+  assert.equal(phoneStringLocales.length, 7);
   assert.ok(mainActivity.includes('NodeClient'));
   assert.ok(mainActivity.includes('RemoteActivityHelper'));
+  assert.ok(mainActivity.includes('WindowInsetsCompat'));
+  assert.ok(mainActivity.includes('ContextCompat.getMainExecutor'));
   assert.ok(mainActivity.includes('executor.shutdown()'));
   assert.ok(workflow.includes('companion-phone-playstore-aab'));
   assert.ok(workflow.includes('watchface-playstore-aab'));
+  assert.ok(workflow.includes('platforms;android-36'));
+  assert.ok(workflow.includes('bundletool.jar validate'));
+  assert.ok(workflow.includes('wff-validator.jar'));
   assert.ok(workflow.includes('EXPECTED_UPLOAD_CERT_SHA256'));
   assert.ok(workflow.includes("tr -d '[:space:]:'"));
   assert.ok(workflow.includes('LC_ALL=C keytool'));
   assert.ok(workflow.includes('allow_new_keystore'));
   assert.ok(workflow.includes('EXPECTED_PHONE=$((10000 + WATCH_CODE))'));
   assert.ok(workflow.includes('keytool -printcert -jarfile'));
-  assert.ok(notepad.includes('10007'));
+  assert.ok(notepad.includes('10009'));
+  assert.ok(notepad.includes('10008'));
   assert.ok(notepad.includes('EXPECTED_UPLOAD_CERT_SHA256'));
   assert.ok(workflow.includes('GOOGLE_APP_SIGNING_SHA256'));
   assert.ok(notepad.includes('40A0A01F7FDEED2C6FD72DC30B5B2D92F6376C3B14C67419836AFCD8F35EC507'));

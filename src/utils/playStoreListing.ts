@@ -263,12 +263,12 @@ export function generatePrivacyPolicyHtml(
     <main>
       <h1>Privacy Policy — ${safeName}</h1>
       <p class="meta">
-        Package ID: <code>${safePkg}</code> · Platform: Wear OS 5+ (Watch Face Format) · Effective Date: December 18, 2026
+        Package ID: <code>${safePkg}</code> · Platform: Wear OS 5+ Watch Face &amp; Android Companion App · Effective Date: December 18, 2026
       </p>
 
       <h2>1. Overview &amp; Zero Data Collection</h2>
       <p>
-        <strong>${safeName}</strong> is a standalone Watch Face Format (WFF) watch face designed for circular Wear OS smartwatches. We respect your privacy: this watch face operates <strong>100% offline on your watch</strong> and does <strong>not collect, store, track, transmit, sell, or share</strong> any personal or sensitive user data.
+        <strong>${safeName}</strong> includes a standalone Watch Face Format (WFF) watch face for circular Wear OS smartwatches and an optional Android phone companion app that lets you preview the 3 designs and open the watch face listing on your paired watch. Both modules operate <strong>without accounts, external servers, or trackers</strong> and do <strong>not collect, store, track, transmit, sell, or share</strong> any personal or sensitive user data.
       </p>
 
       <h2>2. On-Device Sensor &amp; Complication Access</h2>
@@ -280,14 +280,15 @@ export function generatePrivacyPolicyHtml(
         <li><strong>Battery Level:</strong> Used locally to show battery percentage and low-battery alerts.</li>
         <li><strong>Accelerometer / Gyroscope:</strong> Used locally for 3D parallax visual depth on your wrist.</li>
         <li><strong>Weather &amp; Complications:</strong> Provided directly by your Wear OS system providers for on-screen display only.</li>
+        <li><strong>Companion App (Android Phone):</strong> Only checks local Wear OS watch connection status and saves the first-open date in private device storage to estimate testing days. Nothing leaves your phone.</li>
       </ul>
       <p>
-        This watch face contains <strong>no executable tracking code</strong> (<code>android:hasCode="false"</code>), no advertisements, and no third-party analytics SDKs.
+        The watch face contains <strong>no executable tracking code</strong> (<code>android:hasCode="false"</code>). Neither module contains advertisements or third-party analytics SDKs.
       </p>
 
       <h2>3. Data Sharing &amp; Children's Privacy</h2>
       <p>
-        Because zero data leaves your smartwatch, no personal or device data is shared with third parties. This application does not knowingly collect personal information from children or any user.
+        Because zero data leaves your devices, no personal or device data is shared with third parties. This application does not knowingly collect personal information from children or any user.
       </p>
 
       <h2>4. Policy Updates &amp; Contact</h2>
@@ -303,17 +304,17 @@ export function generatePrivacyPolicyHtml(
 
       <h1>Política de Privacidade — ${safeName}</h1>
       <p class="meta">
-        Pacote: <code>${safePkg}</code> · Plataforma: Wear OS 5+ · Vigência: 18 de dezembro de 2026
+        Pacote: <code>${safePkg}</code> · Plataforma: Mostrador Wear OS 5+ e App Companheiro Android · Vigência: 18 de dezembro de 2026
       </p>
 
       <h2>1. Coleta Zero de Dados</h2>
       <p>
-        O mostrador <strong>${safeName}</strong> é um aplicativo declarativo em Watch Face Format (WFF) para relógios Wear OS. Ele funciona <strong>100% offline no seu relógio</strong> e <strong>não coleta, não armazena, não envia e não compartilha</strong> nenhum dado pessoal ou sensível do usuário.
+        O <strong>${safeName}</strong> inclui um mostrador declarativo em Watch Face Format (WFF) para relógios Wear OS e um app companheiro opcional para celular Android. Ambos funcionam <strong>sem cadastro, servidores externos ou rastreadores</strong> e <strong>não coletam, não armazenam em nuvem, não enviam e não compartilham</strong> nenhum dado pessoal ou sensível do usuário.
       </p>
 
-      <h2>2. Sensores Locais e Complicações</h2>
+      <h2>2. Sensores Locais e App Companheiro</h2>
       <p>
-        Batimentos cardíacos (BPM), passos, bateria, giroscópio e clima são lidos exclusivamente de forma local pelo sistema Wear OS apenas para exibição em tempo real no mostrador. Não existem anúncios, servidores externos ou SDKs de rastreamento (<code>android:hasCode="false"</code>).
+        Batimentos cardíacos (BPM), passos, bateria, giroscópio e clima são lidos exclusivamente de forma local pelo sistema Wear OS apenas para exibição em tempo real no mostrador. No celular, o app companheiro verifica apenas a conexão local com o relógio e salva a data da primeira abertura somente no aparelho. Não existem anúncios, servidores externos ou SDKs de rastreamento (<code>android:hasCode="false"</code> no mostrador).
       </p>
 
       <h2>3. Compartilhamento e Contato</h2>

@@ -46,27 +46,27 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
   <Metadata key="PREVIEW_TIME" value="${escapeXmlAttr(previewTime)}" />
 
   <UserConfigurations>
-    <ListConfiguration id="watchModel" displayName="Modelo do Mostrador" defaultValue="${defaultModelId}">
-      <ListOption id="0" displayName="Clima Crystal Glass AMOLED" />
-      ${safeMode ? '' : '<ListOption id="1" displayName="Avatar Astral" />\n      '}<ListOption id="${sorceressOptionId}" displayName="Feiticeira do Caos AMOLED" />
-      <ListOption id="${arcaneOptionId}" displayName="Relíquia Arcana 3D AMOLED" />
+    <ListConfiguration id="watchModel" displayName="@string/cfg_watch_model" defaultValue="${defaultModelId}">
+      <ListOption id="0" displayName="@string/cfg_model_weather" />
+      ${safeMode ? '' : '<ListOption id="1" displayName="@string/cfg_model_avatar" />\n      '}<ListOption id="${sorceressOptionId}" displayName="@string/cfg_model_sorceress" />
+      <ListOption id="${arcaneOptionId}" displayName="@string/cfg_model_arcane" />
     </ListConfiguration>
-    <ColorConfiguration id="accentColor" displayName="Cor de Destaque" defaultValue="0">
-      <ColorOption id="0" displayName="Azul Orbital" colors="#ff38bdf8 #ff0284c7" />
-      <ColorOption id="1" displayName="Verde Vital" colors="#ff34d399 #ff059669" />
-      <ColorOption id="2" displayName="Âmbar Crono" colors="#fffbbf24 #ffd97706" />
-      <ColorOption id="3" displayName="Rubi Esporte" colors="#fffb7185 #ffe11d48" />
+    <ColorConfiguration id="accentColor" displayName="@string/cfg_accent_color" defaultValue="0">
+      <ColorOption id="0" displayName="@string/cfg_color_orbital" colors="#ff38bdf8 #ff0284c7" />
+      <ColorOption id="1" displayName="@string/cfg_color_vital" colors="#ff34d399 #ff059669" />
+      <ColorOption id="2" displayName="@string/cfg_color_amber" colors="#fffbbf24 #ffd97706" />
+      <ColorOption id="3" displayName="@string/cfg_color_crimson" colors="#fffb7185 #ffe11d48" />
     </ColorConfiguration>
-    <BooleanConfiguration id="showSeconds" displayName="Exibir Segundos" defaultValue="TRUE" />
-    <BooleanConfiguration id="showStepArc" displayName="Arco de Passos na Borda" defaultValue="${
+    <BooleanConfiguration id="showSeconds" displayName="@string/cfg_show_seconds" defaultValue="TRUE" />
+    <BooleanConfiguration id="showStepArc" displayName="@string/cfg_show_step_arc" defaultValue="${
       state.showStepArc ? 'TRUE' : 'FALSE'
     }" />
-    <ListConfiguration id="aodStyle" displayName="Estilo Always-On (AOD)" defaultValue="${
+    <ListConfiguration id="aodStyle" displayName="@string/cfg_aod_style" defaultValue="${
       state.aodStyle === 'karma-eclipse' ? '0' : state.aodStyle === 'orbital-ring' ? '1' : '2'
     }">
-      <ListOption id="0" displayName="Eclipse Astral" />
-      <ListOption id="1" displayName="Anel Singularidade" />
-      <ListOption id="2" displayName="Puro AMOLED" />
+      <ListOption id="0" displayName="@string/cfg_aod_eclipse" />
+      <ListOption id="1" displayName="@string/cfg_aod_ring" />
+      <ListOption id="2" displayName="@string/cfg_aod_pure" />
     </ListConfiguration>
   </UserConfigurations>
 
@@ -467,7 +467,7 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
               <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#fff8fafc">
-                <Template>%d passos
+                <Template>%d
                   <Parameter expression="[STEP_COUNT]" />
                 </Template>
               </Font>
@@ -718,7 +718,7 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
               <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#ffffe4e6">
-                <Template>%d passos
+                <Template>%d
                   <Parameter expression="[STEP_COUNT]" />
                 </Template>
               </Font>
@@ -776,9 +776,9 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
 
           <!-- Ponteiros Analógicos 3D sobre o Astrolábio -->
           <AnalogClock x="0" y="0" width="450" height="450">
-            <HourHand resource="ic_heart_pulse" x="219" y="139" width="12" height="104" pivotX="0.5" pivotY="0.82" />
-            <MinuteHand resource="ic_heart_pulse" x="221" y="101" width="8" height="142" pivotX="0.5" pivotY="0.86" />
-            <SecondHand resource="ic_heart_pulse" x="224" y="83" width="2" height="168" pivotX="0.5" pivotY="0.84" />
+            <HourHand resource="hand_hour" x="219" y="139" width="12" height="104" pivotX="0.5" pivotY="0.82" />
+            <MinuteHand resource="hand_minute" x="221" y="101" width="8" height="142" pivotX="0.5" pivotY="0.86" />
+            <SecondHand resource="hand_second" x="223" y="83" width="4" height="168" pivotX="0.5" pivotY="0.84" />
           </AnalogClock>
         </Group>
 
@@ -845,7 +845,7 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
               <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#fffef3c7">
-                <Template>%d passos
+                <Template>%d
                   <Parameter expression="[STEP_COUNT]" />
                 </Template>
               </Font>
@@ -1003,7 +1003,7 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
               <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#ffcbd5e1">
-                <Template>%d passos
+                <Template>%d
                   <Parameter expression="[STEP_COUNT]" />
                 </Template>
               </Font>
@@ -1101,10 +1101,9 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
 </WatchFace>`;
 }
 
-export function generateAndroidManifestXml(state: WatchSensorState): string {
+export function generateAndroidManifestXml(_state: WatchSensorState): string {
   return `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="${escapeXmlAttr(state.packageName)}">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.type.watch" />
 
@@ -1152,8 +1151,8 @@ android {
         applicationId = "${state.packageName}"
         minSdk = 34
         targetSdk = ${state.targetSdk}
-        versionCode = 7
-        versionName = "1.1.0"
+        versionCode = 9
+        versionName = "1.1.1"
     }
 
     signingConfigs {
@@ -1235,8 +1234,18 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Instalar plataforma Wear OS (API ${state.targetSdk})
-        run: sdkmanager "platforms;android-${state.targetSdk}" "build-tools;35.0.0"
+      - name: Instalar plataformas Android (Wear OS API ${state.targetSdk} + Telefone API 36)
+        run: sdkmanager "platforms;android-${state.targetSdk}" "platforms;android-36" "build-tools;35.0.0"
+
+      - name: Conferir imagens de previa do modulo :phone
+        run: |
+          for img in preview_weather.jpg preview_sorceress.jpg preview_arcane.jpg; do
+            if [ ! -f "phone/src/main/res/drawable-nodpi/$img" ]; then
+              echo "ERRO: imagem obrigatoria ausente: phone/src/main/res/drawable-nodpi/$img"
+              exit 1
+            fi
+          done
+          echo "OK: todas as 3 previas do app companheiro presentes."
 
       - name: Configurar Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -1344,13 +1353,27 @@ jobs:
           fi
           echo "OK: Ambos os AABs assinados com a mesma keystore."
 
-      - name: Publicar artifact AAB Play Store (Relógio WFF v2 — versionCode 7)
+      - name: Validar ambos os AABs com bundletool e WFF validator
+        run: |
+          WATCH_AAB=$(ls app/build/outputs/bundle/release/*.aab | head -n1)
+          PHONE_AAB=$(ls phone/build/outputs/bundle/release/*.aab | head -n1)
+          curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar bundletool.jar validate --bundle="$WATCH_AAB"
+          java -jar bundletool.jar validate --bundle="$PHONE_AAB"
+          echo "OK: bundletool validou os 2 AABs."
+          if curl -sfL -o wff-validator.jar https://github.com/google/watchface/releases/latest/download/wff-validator.jar; then
+            java -jar wff-validator.jar 2 app/src/main/res/raw/watchface.xml
+          else
+            echo "AVISO: download automatico do wff-validator indisponivel; valide tambem no Play Console."
+          fi
+
+      - name: Publicar artifact AAB Play Store (Relógio WFF v2 — versionCode 9)
         uses: actions/upload-artifact@v4
         with:
           name: watchface-playstore-aab
           path: app/build/outputs/bundle/release/*.aab
 
-      - name: Publicar artifact AAB Play Store (Celular Companheiro — versionCode 10007)
+      - name: Publicar artifact AAB Play Store (Celular Companheiro — versionCode 10009)
         uses: actions/upload-artifact@v4
         with:
           name: companion-phone-playstore-aab
@@ -1377,21 +1400,195 @@ export function generateLocalizedStringsFiles(
   state: WatchSensorState
 ): { path: string; content: string }[] {
   const baseName = state.watchFaceName.trim() || 'Nebula Pulse Trio';
-  const wrap = (label: string) => `<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="watch_face_name">${escapeXmlAttr(label)}</string>
-</resources>
-`;
 
-  return [
-    { path: 'app/src/main/res/values/strings.xml', content: wrap(baseName) },
-    { path: 'app/src/main/res/values-pt-rBR/strings.xml', content: wrap(`${baseName} AMOLED`) },
-    { path: 'app/src/main/res/values-es/strings.xml', content: wrap(`${baseName} AMOLED 3D`) },
-    { path: 'app/src/main/res/values-de/strings.xml', content: wrap(`${baseName} 3D`) },
-    { path: 'app/src/main/res/values-fr/strings.xml', content: wrap(`${baseName} 3D`) },
-    { path: 'app/src/main/res/values-ko/strings.xml', content: wrap(`${baseName} 3D 트리오`) },
-    { path: 'app/src/main/res/values-ja/strings.xml', content: wrap(`${baseName} 3D トリオ`) },
+  interface WatchStringsLocale {
+    dir: string;
+    name: string;
+    watchModel: string;
+    modelWeather: string;
+    modelAvatar: string;
+    modelSorceress: string;
+    modelArcane: string;
+    accentColor: string;
+    colorOrbital: string;
+    colorVital: string;
+    colorAmber: string;
+    colorCrimson: string;
+    showSeconds: string;
+    showStepArc: string;
+    aodStyle: string;
+    aodEclipse: string;
+    aodRing: string;
+    aodPure: string;
+  }
+
+  const locales: WatchStringsLocale[] = [
+    {
+      dir: 'values',
+      name: baseName,
+      watchModel: 'Watch Face Style',
+      modelWeather: 'Crystal Weather Glass',
+      modelAvatar: 'Astral Avatar',
+      modelSorceress: 'Crimson Aura AMOLED',
+      modelArcane: 'Arcane Astrolabe 3D',
+      accentColor: 'Accent Color',
+      colorOrbital: 'Orbital Blue',
+      colorVital: 'Vital Green',
+      colorAmber: 'Chrono Amber',
+      colorCrimson: 'Crimson Ruby',
+      showSeconds: 'Show Seconds',
+      showStepArc: 'Step Goal Arc',
+      aodStyle: 'Always-On Style (AOD)',
+      aodEclipse: 'Astral Eclipse',
+      aodRing: 'Singularity Ring',
+      aodPure: 'Pure AMOLED',
+    },
+    {
+      dir: 'values-pt-rBR',
+      name: `${baseName} AMOLED`,
+      watchModel: 'Modelo do Mostrador',
+      modelWeather: 'Clima Crystal Glass AMOLED',
+      modelAvatar: 'Avatar Astral',
+      modelSorceress: 'Feiticeira do Caos AMOLED',
+      modelArcane: 'Relíquia Arcana 3D AMOLED',
+      accentColor: 'Cor de Destaque',
+      colorOrbital: 'Azul Orbital',
+      colorVital: 'Verde Vital',
+      colorAmber: 'Âmbar Crono',
+      colorCrimson: 'Rubi Esporte',
+      showSeconds: 'Exibir Segundos',
+      showStepArc: 'Arco de Passos na Borda',
+      aodStyle: 'Estilo Always-On (AOD)',
+      aodEclipse: 'Eclipse Astral',
+      aodRing: 'Anel Singularidade',
+      aodPure: 'Puro AMOLED',
+    },
+    {
+      dir: 'values-es',
+      name: `${baseName} AMOLED 3D`,
+      watchModel: 'Estilo de Esfera',
+      modelWeather: 'Clima Cristal AMOLED',
+      modelAvatar: 'Avatar Astral',
+      modelSorceress: 'Aura Carmesí AMOLED',
+      modelArcane: 'Astrolabio Arcano 3D',
+      accentColor: 'Color de Acento',
+      colorOrbital: 'Azul Orbital',
+      colorVital: 'Verde Vital',
+      colorAmber: 'Ámbar Crono',
+      colorCrimson: 'Rubí Deportivo',
+      showSeconds: 'Mostrar Segundos',
+      showStepArc: 'Arco de Pasos',
+      aodStyle: 'Estilo Always-On (AOD)',
+      aodEclipse: 'Eclipse Astral',
+      aodRing: 'Anillo Singularidad',
+      aodPure: 'AMOLED Puro',
+    },
+    {
+      dir: 'values-de',
+      name: `${baseName} 3D`,
+      watchModel: 'Zifferblatt-Stil',
+      modelWeather: 'Kristall-Wetter AMOLED',
+      modelAvatar: 'Astral-Avatar',
+      modelSorceress: 'Karmesin-Aura AMOLED',
+      modelArcane: 'Arkanes Astrolabium 3D',
+      accentColor: 'Akzentfarbe',
+      colorOrbital: 'Orbitalblau',
+      colorVital: 'Vitalgrün',
+      colorAmber: 'Chrono-Bernstein',
+      colorCrimson: 'Rubinrot',
+      showSeconds: 'Sekunden anzeigen',
+      showStepArc: 'Schrittbogen',
+      aodStyle: 'Always-On-Stil (AOD)',
+      aodEclipse: 'Astral-Finsternis',
+      aodRing: 'Singularitätsring',
+      aodPure: 'Reines AMOLED',
+    },
+    {
+      dir: 'values-fr',
+      name: `${baseName} 3D`,
+      watchModel: 'Style de Cadran',
+      modelWeather: 'Météo Cristal AMOLED',
+      modelAvatar: 'Avatar Astral',
+      modelSorceress: 'Aura Pourpre AMOLED',
+      modelArcane: 'Astrolabe Arcane 3D',
+      accentColor: 'Couleur d\\\'Accent',
+      colorOrbital: 'Bleu Orbital',
+      colorVital: 'Vert Vital',
+      colorAmber: 'Ambre Chrono',
+      colorCrimson: 'Rubis Sport',
+      showSeconds: 'Afficher Secondes',
+      showStepArc: 'Arc de Pas',
+      aodStyle: 'Style Always-On (AOD)',
+      aodEclipse: 'Éclipse Astrale',
+      aodRing: 'Anneau Singularité',
+      aodPure: 'AMOLED Pur',
+    },
+    {
+      dir: 'values-ko',
+      name: `${baseName} 3D 트리오`,
+      watchModel: '워치 페이스 스타일',
+      modelWeather: '크리스탈 날씨 AMOLED',
+      modelAvatar: '아스트랄 아바타',
+      modelSorceress: '크림슨 오라 AMOLED',
+      modelArcane: '아케인 아스트롤라베 3D',
+      accentColor: '강조 색상',
+      colorOrbital: '오비탈 블루',
+      colorVital: '바이탈 그린',
+      colorAmber: '크로노 앰버',
+      colorCrimson: '크림슨 루비',
+      showSeconds: '초 표시',
+      showStepArc: '걸음 아크 표시',
+      aodStyle: 'AOD 스타일',
+      aodEclipse: '아스트랄 이클립스',
+      aodRing: '싱귤래리티 링',
+      aodPure: '순수 AMOLED',
+    },
+    {
+      dir: 'values-ja',
+      name: `${baseName} 3D トリオ`,
+      watchModel: '文字盤スタイル',
+      modelWeather: 'クリスタル天気 AMOLED',
+      modelAvatar: 'アストラルアバター',
+      modelSorceress: 'クリムゾンオーラ AMOLED',
+      modelArcane: 'アーケイン星盤 3D',
+      accentColor: 'アクセントカラー',
+      colorOrbital: 'オービタルブルー',
+      colorVital: 'バイタルグリーン',
+      colorAmber: 'クロノアンバー',
+      colorCrimson: 'クリムゾンルビー',
+      showSeconds: '秒を表示',
+      showStepArc: '歩数アーク表示',
+      aodStyle: 'AOD スタイル',
+      aodEclipse: 'アストラルエクリプス',
+      aodRing: 'シンギュラリティリング',
+      aodPure: 'ピュア AMOLED',
+    },
   ];
+
+  return locales.map((loc) => ({
+    path: `app/src/main/res/${loc.dir}/strings.xml`,
+    content: `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">${escapeXmlAttr(loc.name)}</string>
+    <string name="cfg_watch_model">${escapeXmlAttr(loc.watchModel)}</string>
+    <string name="cfg_model_weather">${escapeXmlAttr(loc.modelWeather)}</string>
+    <string name="cfg_model_avatar">${escapeXmlAttr(loc.modelAvatar)}</string>
+    <string name="cfg_model_sorceress">${escapeXmlAttr(loc.modelSorceress)}</string>
+    <string name="cfg_model_arcane">${escapeXmlAttr(loc.modelArcane)}</string>
+    <string name="cfg_accent_color">${escapeXmlAttr(loc.accentColor)}</string>
+    <string name="cfg_color_orbital">${escapeXmlAttr(loc.colorOrbital)}</string>
+    <string name="cfg_color_vital">${escapeXmlAttr(loc.colorVital)}</string>
+    <string name="cfg_color_amber">${escapeXmlAttr(loc.colorAmber)}</string>
+    <string name="cfg_color_crimson">${escapeXmlAttr(loc.colorCrimson)}</string>
+    <string name="cfg_show_seconds">${escapeXmlAttr(loc.showSeconds)}</string>
+    <string name="cfg_show_step_arc">${escapeXmlAttr(loc.showStepArc)}</string>
+    <string name="cfg_aod_style">${escapeXmlAttr(loc.aodStyle)}</string>
+    <string name="cfg_aod_eclipse">${escapeXmlAttr(loc.aodEclipse)}</string>
+    <string name="cfg_aod_ring">${escapeXmlAttr(loc.aodRing)}</string>
+    <string name="cfg_aod_pure">${escapeXmlAttr(loc.aodPure)}</string>
+</resources>
+`,
+  }));
 }
 
 export function generateRootBuildGradleKts(): string {
@@ -1439,6 +1636,60 @@ export function generateHeartPulseVectorXml(): string {
     <path
         android:fillColor="#FFF43F5E"
         android:pathData="M12,21.35l-1.45,-1.32C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z" />
+</vector>
+`;
+}
+
+export function generateHourHandVectorXml(): string {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12dp"
+    android:height="104dp"
+    android:viewportWidth="12"
+    android:viewportHeight="104">
+    <path
+        android:fillColor="#FFFBBF24"
+        android:pathData="M6,2 L10.5,24 L8.5,88 L6,101 L3.5,88 L1.5,24 Z" />
+    <path
+        android:fillColor="#FFFEF08A"
+        android:pathData="M6,6 L7.8,25 L6.8,84 L6,88 Z" />
+    <path
+        android:fillColor="#FF0F172A"
+        android:pathData="M6,82 A3.5,3.5 0 1,1 5.99,82 Z" />
+</vector>
+`;
+}
+
+export function generateMinuteHandVectorXml(): string {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="8dp"
+    android:height="142dp"
+    android:viewportWidth="8"
+    android:viewportHeight="142">
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M4,2 L7.2,24 L5.8,125 L4,139 L2.2,125 L0.8,24 Z" />
+    <path
+        android:fillColor="#FFFBBF24"
+        android:pathData="M4,8 L5.2,24 L4.6,120 L3.4,120 L2.8,24 Z" />
+</vector>
+`;
+}
+
+export function generateSecondHandVectorXml(): string {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="4dp"
+    android:height="168dp"
+    android:viewportWidth="4"
+    android:viewportHeight="168">
+    <path
+        android:fillColor="#FFFB7185"
+        android:pathData="M2,1 L3,26 L2.7,166 L1.3,166 L1,26 Z" />
+    <path
+        android:fillColor="#FFFDE047"
+        android:pathData="M2,138 A1.9,1.9 0 1,1 1.99,138 Z" />
 </vector>
 `;
 }

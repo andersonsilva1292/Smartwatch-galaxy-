@@ -5,9 +5,9 @@ export interface CompanionFileEntry {
   content: string;
 }
 
-export const WATCH_VERSION_CODE = 7;
-export const PHONE_VERSION_CODE = 10007;
-export const RELEASE_VERSION_NAME = '1.1.0';
+export const WATCH_VERSION_CODE = 9;
+export const PHONE_VERSION_CODE = 10009;
+export const RELEASE_VERSION_NAME = '1.1.1';
 export const DEFAULT_PRIVACY_URL =
   'https://andersonsilva1292.github.io/Smartwatch-galaxy-/privacy.html';
 export const DEFAULT_SUPPORT_EMAIL = 'andersonsantosilva1292@gmail.com';
@@ -29,8 +29,8 @@ export function generateRevisedRequirementsMd(state: WatchSensorState): string {
 **Produto:** Nebula Pulse: 3D AMOLED Trio
 **Pacote (applicationId):** \`${pkg}\`
 **Desenvolvedor:** AndersonSantos0612
-**Versão anterior publicada em teste:** 1.0.5 (versionCode 6 — somente Wear OS)
-**Próxima versão alvo:** ${RELEASE_VERSION_NAME} (watch versionCode **${WATCH_VERSION_CODE}** | phone versionCode **${PHONE_VERSION_CODE}**)
+**Versão publicada em teste fechado (1.1.0):** watch versionCode **7** (WFF v2 + memória aprovados) | phone versionCode **10008** (Android 16 / API 36, enviado em revisão às 14h55 — lista "Troca de testes", 173 países, 20 códigos criados).
+**Próxima versão alvo (correções pós-auditoria):** ${RELEASE_VERSION_NAME} (watch versionCode **${WATCH_VERSION_CODE}** | phone versionCode **${PHONE_VERSION_CODE}**, mantendo \`phone = 10000 + watch\`)
 **Data da revisão técnica:** 18/12/2026
 **Status:** Arquitetura corrigida para regras reais do Google Play & Wear OS 5 (WFF v2)
 
@@ -40,11 +40,11 @@ export function generateRevisedRequirementsMd(state: WatchSensorState): string {
 
 1. **Dois AABs separados (não 1 único AAB):**
    - Módulo \`:app\` (Wear OS WFF v2): \`minSdk 34\`, \`targetSdk 35\`, \`android:hasCode="false"\`, \`versionCode ${WATCH_VERSION_CODE}\`.
-   - Módulo \`:phone\` (App companheiro Android): \`minSdk 29\`, \`targetSdk 35\`, sem \`android.hardware.type.watch\`, \`versionCode ${PHONE_VERSION_CODE}\`.
+   - Módulo \`:phone\` (App companheiro Android): \`minSdk 29\`, \`targetSdk 36\` (Android 16), sem \`android.hardware.type.watch\`, \`versionCode ${PHONE_VERSION_CODE}\`.
    - **Regra permanente de numeração (travada no CI):**
-     - Relógio (\`:app\`): sempre na faixa \`1..9999\`, subindo de 1 em 1 (\`7\`, \`8\`, \`9\`...).
-     - Telefone (\`:phone\`): sempre na casa dos \`10000+\` seguindo \`10000 + watchVersionCode\` (\`10007\`, \`10008\`, \`10009\`...).
-   - Ambos usam o **mesmo \`applicationId\` (\`${pkg}\`)** e a **mesma keystore** da versão \`1.0.5\` (validada automaticamente via \`SHA-256\` nos Secrets do GitHub).
+     - Relógio (\`:app\`): sempre na faixa \`1..9999\`, subindo de 1 em 1 (\`7\` → \`9\` → \`10\`...).
+     - Telefone (\`:phone\`): sempre na casa dos \`10000+\` seguindo \`10000 + watchVersionCode\` (\`10008\` já usado na \`1.1.0\` → próximo obrigatório \`10009\` → \`10010\`...).
+   - Ambos usam o **mesmo \`applicationId\` (\`${pkg}\`)** e a **mesma keystore** de upload (\`40A0A01F...C507\`).
    - No Play Console, os dois AABs são enviados na **mesma versão (Release)** após ativar os fatores de forma **Telefone** e **Wear OS**.
 
 2. **Remoção de promessas impossíveis em WFF puro (\`hasCode="false"\`):**
@@ -143,25 +143,39 @@ Link Teste Fechado: ${DEFAULT_CLOSED_TEST_URL}
      - Removido: alwaysOnStyle "OFF" (controlado pelo sistema Wear OS) e
        feature flag remota (incompativel com app sem backend).
 
-[OK] Novo modulo Android companheiro (:phone) pronto no .zip:
-     - phone/build.gradle.kts (minSdk 29, targetSdk 35, versionCode ${PHONE_VERSION_CODE})
+[OK] STATUS ATUAL PUBLICADO (v1.1.0):
+     - Teste interno ativo (Relogio + Telefone)
+     - Teste fechado 1.1.0 enviado em revisao as 14h55 ("Troca de testes", 173 paises)
+     - Relogio: code 7 (WFF v2 + memoria aprovados) | Telefone: code 10008 (Android 16)
+     - 20 codigos promocionais criados | Companheiro instalado no A57 (OK)
+     - Pendente: sincronizar mostrador no relogio + distribuir codigos apos sinal verde
+
+[OK] PROXIMA VERSAO ALVO (v${RELEASE_VERSION_NAME} — correcoes de auditoria):
+     - Como o telefone JA usou 10008, a regra phone = 10000 + watch exige:
+       * Relogio (:app):   versionCode ${WATCH_VERSION_CODE} (pula o 8 para nunca colidir)
+       * Telefone (:phone): versionCode ${PHONE_VERSION_CODE} (target Android 16 / API 36)
+
+[OK] Modulo Android companheiro (:phone) pronto no .zip:
+     - phone/build.gradle.kts (minSdk 29, compileSdk/targetSdk 36, versionCode ${PHONE_VERSION_CODE})
      - phone/src/main/AndroidManifest.xml (sem hardware.type.watch)
-     - phone/src/main/java/.../MainActivity.kt
+     - MainActivity.kt (Material 3 + edge-to-edge WindowInsets Android 15/16)
        * Detecta relogio Wear OS pareado via NodeClient
-       * Botao 1 toque "Instalar no Relogio" via RemoteActivityHelper
-       * Previa interativa dos 3 mostradores AMOLED autorais
-       * Guia de personalizacao no Galaxy Wearable / editor do relogio
-       * Novidades/versoes (Celular ${RELEASE_VERSION_NAME} + Relogio ${RELEASE_VERSION_NAME})
-       * Contador local de dias de teste + FAQ + Suporte + Privacidade
+       * Botao 1 toque "Instalar no Relogio" via RemoteActivityHelper seguro
+       * Previa dos 3 mostradores AMOLED autorais (imagens otimizadas 480x480)
+       * Guia de personalizacao + Novidades + Contador local + FAQ + Suporte
        * ZERO coleta de dados, ZERO anuncios, ZERO login
-     - Idiomas nativos: EN-US e PT-BR
+     - Idiomas nativos: 7 (EN, PT-BR, ES, DE, FR, KO, JA)
 
 [OK] Modulo Wear OS (:app) atualizado:
-     - versionCode = ${WATCH_VERSION_CODE} (maior que 6 da versao 1.0.5)
-     - versionName = "${RELEASE_VERSION_NAME}"
+     - versionCode = ${WATCH_VERSION_CODE} | versionName = "${RELEASE_VERSION_NAME}"
      - android:hasCode="false" (WFF v2 limpo, 3 modelos autorais)
+     - Ponteiros reais no Astrolabio 3D (hand_hour / hand_minute / hand_second)
+     - Opcoes <UserConfigurations> localizadas nos 7 idiomas (@string/cfg_*)
+     - Manifest sem atributo package= depreciado
 
 [OK] Workflow GitHub Actions (.github/workflows/build-wff.yml):
+     - Instala API 35 (Wear OS) + API 36 (Telefone) + bundletool validate + WFF validator
+     - Trava versionCode (Watch 1..9999 | Phone = 10000 + Watch) e upload key SHA-256
      - Gera os 2 AABs assinados com a MESMA keystore:
        1) watchface-playstore-aab (modulo :app, versionCode ${WATCH_VERSION_CODE})
        2) companion-phone-playstore-aab (modulo :phone, versionCode ${PHONE_VERSION_CODE})
@@ -265,12 +279,12 @@ export function generatePhoneCompanionFiles(state: WatchSensorState): CompanionF
 
 android {
     namespace = "${pkg}.phone"
-    compileSdk = ${state.targetSdk}
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "${pkg}"
         minSdk = 29
-        targetSdk = ${state.targetSdk}
+        targetSdk = 36
         versionCode = ${PHONE_VERSION_CODE}
         versionName = "${RELEASE_VERSION_NAME}"
     }
@@ -437,10 +451,13 @@ dependencies {
   const phoneLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_canvas"
-    android:fillViewport="true">
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -746,6 +763,9 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.google.android.gms.wearable.Wearable
 import com.google.android.material.button.MaterialButton
@@ -761,6 +781,13 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        val rootScroll = findViewById<View>(R.id.rootScrollView)
+        ViewCompat.setOnApplyWindowInsetsListener(rootScroll) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
 
         txtWatchStatus = findViewById(R.id.txtWatchStatus)
         txtInstallFeedback = findViewById(R.id.txtInstallFeedback)
@@ -843,16 +870,21 @@ class MainActivity : AppCompatActivity() {
         txtInstallFeedback.visibility = View.VISIBLE
         txtInstallFeedback.setText(R.string.msg_watch_opened)
 
-        val future = helper.startRemoteActivity(intent)
-        future.addListener({
-            runOnUiThread {
+        runCatching {
+            val future = helper.startRemoteActivity(intent)
+            future.addListener({
+                if (isFinishing || isDestroyed) return@addListener
                 try {
                     future.get()
                 } catch (_: Exception) {
                     txtInstallFeedback.setText(R.string.msg_watch_fallback)
                 }
+            }, ContextCompat.getMainExecutor(this))
+        }.onFailure {
+            if (!isFinishing && !isDestroyed) {
+                txtInstallFeedback.setText(R.string.msg_watch_fallback)
             }
-        }, executor)
+        }
     }
 
     private fun computeLocalDaysSinceFirstOpen(): Long {
@@ -918,6 +950,196 @@ class MainActivity : AppCompatActivity() {
 </adaptive-icon>
 `;
 
+  const buildExtraLocale = (strings: {
+    heroSubtitle: string;
+    checking: string;
+    connected: string;
+    none: string;
+    install: string;
+    opened: string;
+    fallback: string;
+    preview: string;
+    weather: string;
+    sorceress: string;
+    arcane: string;
+    weatherDesc: string;
+    sorceressDesc: string;
+    arcaneDesc: string;
+    customize: string;
+    customizeBody: string;
+    release: string;
+    releaseInfo: string;
+    help: string;
+    faqBody: string;
+    privacy: string;
+    support: string;
+    rate: string;
+    footer: string;
+  }) => `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">${escapeXml(appLabel)}</string>
+    <string name="hero_subtitle">${escapeXml(strings.heroSubtitle)}</string>
+    <string name="watch_status_checking">${escapeXml(strings.checking)}</string>
+    <string name="watch_status_connected">${escapeXml(strings.connected)}</string>
+    <string name="watch_status_none">${escapeXml(strings.none)}</string>
+    <string name="btn_install_watch">${escapeXml(strings.install)}</string>
+    <string name="msg_watch_opened">${escapeXml(strings.opened)}</string>
+    <string name="msg_watch_fallback">${escapeXml(strings.fallback)}</string>
+    <string name="section_preview">${escapeXml(strings.preview)}</string>
+    <string name="face_weather">${escapeXml(strings.weather)}</string>
+    <string name="face_sorceress">${escapeXml(strings.sorceress)}</string>
+    <string name="face_arcane">${escapeXml(strings.arcane)}</string>
+    <string name="face_weather_desc">${escapeXml(strings.weatherDesc)}</string>
+    <string name="face_sorceress_desc">${escapeXml(strings.sorceressDesc)}</string>
+    <string name="face_arcane_desc">${escapeXml(strings.arcaneDesc)}</string>
+    <string name="section_customize">${escapeXml(strings.customize)}</string>
+    <string name="customize_body">${escapeXml(strings.customizeBody)}</string>
+    <string name="section_release">${escapeXml(strings.release)}</string>
+    <string name="release_info">${escapeXml(strings.releaseInfo)}</string>
+    <string name="section_help">${escapeXml(strings.help)}</string>
+    <string name="faq_body">${escapeXml(strings.faqBody)}</string>
+    <string name="btn_privacy">${escapeXml(strings.privacy)}</string>
+    <string name="btn_support">${escapeXml(strings.support)}</string>
+    <string name="btn_rate">${escapeXml(strings.rate)}</string>
+    <string name="footer_dev">${escapeXml(strings.footer)}</string>
+</resources>
+`;
+
+  const phoneStringsEs = buildExtraLocale({
+    heroSubtitle: 'App Complementaria Wear OS 5 · 3 Esferas AMOLED',
+    checking: 'Buscando reloj Wear OS vinculado…',
+    connected: 'Conectado: %1$s',
+    none: 'No hay ningún reloj Wear OS conectado. Vincúlalo en Galaxy Wearable y pulsa abajo.',
+    install: 'Instalar en el Reloj (1 Toque)',
+    opened: 'Abriendo Google Play en tu reloj…',
+    fallback: 'No se pudo abrir en el reloj. Abre Play Store en tu reloj y busca Nebula Pulse: 3D AMOLED Trio.',
+    preview: 'Vista previa de las 3 Esferas 3D',
+    weather: 'Clima Cristal',
+    sorceress: 'Aura Carmesí',
+    arcane: 'Astrolabio 3D',
+    weatherDesc: 'Cielo dinámico (Sol, Lluvia, Noche y Fases Lunares reales) con AOD AMOLED #000000.',
+    sorceressDesc: 'Fantasía oscura con anillos reactivos al pulso cardíaco e inclinación. AOD #000000.',
+    arcaneDesc: 'Astrolabio dorado 3D con anillos armilares, agujas metálicas e indicador híbrido.',
+    customize: 'Cómo Personalizar Colores y AOD',
+    customizeBody: 'Watch Face Format v2 mantiene la personalización 100% nativa. Mantén pulsada la pantalla del reloj (o abre Galaxy Wearable) y pulsa Personalizar.',
+    release: 'Versiones y Ayuda',
+    releaseInfo: `App Móvil: v${RELEASE_VERSION_NAME} (${PHONE_VERSION_CODE})\\nReloj WFF v2: v${RELEASE_VERSION_NAME} (${WATCH_VERSION_CODE})\\nDías locales desde la 1.ª apertura: %1$d`,
+    help: 'Ayuda Rápida',
+    faqBody: '• Código promocional: Canjeable en Google Play desde el móvil.\\n• Sin recopilación de datos: Todos los sensores permanecen en tu reloj.',
+    privacy: 'Política de Privacidad',
+    support: 'Soporte por Correo',
+    rate: 'Valorar en Play Store',
+    footer: 'AndersonSantos0612 · Para todos · Cero datos',
+  });
+
+  const phoneStringsDe = buildExtraLocale({
+    heroSubtitle: 'Wear OS 5 Begleiter · 3 AMOLED-Zifferblätter',
+    checking: 'Suche gekoppelte Wear OS Uhr…',
+    connected: 'Verbunden: %1$s',
+    none: 'Keine Wear OS Uhr verbunden. Bitte in Galaxy Wearable koppeln.',
+    install: 'Auf Uhr installieren (1 Tipp)',
+    opened: 'Google Play wird auf der Uhr geöffnet…',
+    fallback: 'Automatischer Start fehlgeschlagen. Bitte suche Nebula Pulse: 3D AMOLED Trio im Play Store auf der Uhr.',
+    preview: '3D-Zifferblatt-Vorschau',
+    weather: 'Kristall-Wetter',
+    sorceress: 'Karmesin-Aura',
+    arcane: 'Astrolabium 3D',
+    weatherDesc: 'Dynamischer Himmel (Sonne, Regen, Nacht & echte Mondphasen) mit #000000 AMOLED AOD.',
+    sorceressDesc: 'Dunkle Fantasy-Kunst mit puls- und neigungsreaktiven Ringen. AOD #000000.',
+    arcaneDesc: 'Goldenes 3D-Astrolabium mit Armillarringen, Metallzeigern und Digitalanzeige.',
+    customize: 'Farben & AOD anpassen',
+    customizeBody: 'Watch Face Format v2 nutzt 100% native Anpassung. Halte das Zifferblatt gedrückt (oder öffne Galaxy Wearable) und tippe auf Anpassen.',
+    release: 'Version & Info',
+    releaseInfo: `Begleit-App: v${RELEASE_VERSION_NAME} (${PHONE_VERSION_CODE})\\nUhr WFF v2: v${RELEASE_VERSION_NAME} (${WATCH_VERSION_CODE})\\nLokale Tage seit erstem Öffnen: %1$d`,
+    help: 'Kurze Hilfe',
+    faqBody: '• Aktionscode: Direkt im Play Store auf dem Smartphone einlösbar.\\n• Keine Datenerfassung: Alle Sensoren bleiben lokal auf der Uhr.',
+    privacy: 'Datenschutz',
+    support: 'E-Mail-Support',
+    rate: 'Im Play Store bewerten',
+    footer: 'AndersonSantos0612 · Keine Datenerfassung',
+  });
+
+  const phoneStringsFr = buildExtraLocale({
+    heroSubtitle: 'Compagnon Wear OS 5 · 3 Cadrans AMOLED',
+    checking: 'Recherche d’une montre Wear OS associée…',
+    connected: 'Connectée : %1$s',
+    none: 'Aucune montre Wear OS connectée. Associez-la dans Galaxy Wearable.',
+    install: 'Installer sur la montre (1 geste)',
+    opened: 'Ouverture de Google Play sur la montre…',
+    fallback: 'Ouverture automatique impossible. Recherchez Nebula Pulse: 3D AMOLED Trio sur la montre.',
+    preview: 'Aperçu des 3 cadrans 3D',
+    weather: 'Météo Cristal',
+    sorceress: 'Aura Pourpre',
+    arcane: 'Astrolabe 3D',
+    weatherDesc: 'Ciel dynamique (Soleil, Pluie, Nuit et vraies phases lunaires) avec AOD #000000.',
+    sorceressDesc: 'Art dark fantasy avec anneaux réactifs au rythme cardiaque et à l’inclinaison.',
+    arcaneDesc: 'Astrolabe doré 3D avec anneaux armillaires, aiguilles métalliques et heure hybride.',
+    customize: 'Personnaliser les couleurs et l’AOD',
+    customizeBody: 'Watch Face Format v2 est 100% natif. Maintenez l’écran de la montre appuyé (ou ouvrez Galaxy Wearable) puis touchez Personnaliser.',
+    release: 'Versions et infos',
+    releaseInfo: `App Téléphone : v${RELEASE_VERSION_NAME} (${PHONE_VERSION_CODE})\\nMontre WFF v2 : v${RELEASE_VERSION_NAME} (${WATCH_VERSION_CODE})\\nJours locaux depuis l’ouverture : %1$d`,
+    help: 'FAQ rapide',
+    faqBody: '• Code promo : Utilisable directement sur le Play Store mobile.\\n• Aucune collecte de données : tout reste sur la montre.',
+    privacy: 'Confidentialité',
+    support: 'Support e-mail',
+    rate: 'Noter sur Play Store',
+    footer: 'AndersonSantos0612 · Zéro collecte de données',
+  });
+
+  const phoneStringsKo = buildExtraLocale({
+    heroSubtitle: 'Wear OS 5 컴패니언 · 3종 AMOLED 워치 페이스',
+    checking: '연결된 Wear OS 워치 확인 중…',
+    connected: '연결됨: %1$s',
+    none: '연결된 Wear OS 워치가 없습니다. Galaxy Wearable에서 페어링해 주세요.',
+    install: '워치에 설치 (원탭)',
+    opened: '워치에서 Google Play를 여는 중…',
+    fallback: '자동으로 열지 못했습니다. 워치 Play Store에서 Nebula Pulse: 3D AMOLED Trio를 검색하세요.',
+    preview: '3D 워치 페이스 미리보기',
+    weather: '크리스탈 날씨',
+    sorceress: '크림슨 오라',
+    arcane: '아스트롤라베 3D',
+    weatherDesc: '실시간 하늘(맑음, 비, 밤, 실제 달 위상)과 순수 #000000 AMOLED AOD.',
+    sorceressDesc: '심박수와 손목 기울기에 반응하는 다크 판타지 링 아트. AOD #000000.',
+    arcaneDesc: '회전하는 황금 아스트롤라베 3D, 메탈 바늘 및 하이브리드 디지털 시계.',
+    customize: '색상 및 AOD 맞춤 설정',
+    customizeBody: 'Watch Face Format v2는 100% 네이티브 맞춤 설정을 지원합니다. 워치 화면을 길게 누르거나 Galaxy Wearable에서 맞춤 설정을 선택하세요.',
+    release: '버전 및 정보',
+    releaseInfo: `휴대폰 앱: v${RELEASE_VERSION_NAME} (${PHONE_VERSION_CODE})\\n워치 WFF v2: v${RELEASE_VERSION_NAME} (${WATCH_VERSION_CODE})\\n첫 실행 이후 경과일: %1$d일`,
+    help: '빠른 도움말',
+    faqBody: '• 프로모션 코드: 휴대폰 Play Store에서 바로 사용할 수 있습니다.\\n• 데이터 수집 없음: 모든 센서 데이터는 워치에만 유지됩니다.',
+    privacy: '개인정보 처리방침',
+    support: '이메일 지원',
+    rate: 'Play Store 평가',
+    footer: 'AndersonSantos0612 · 데이터 수집 없음',
+  });
+
+  const phoneStringsJa = buildExtraLocale({
+    heroSubtitle: 'Wear OS 5 コンパニオン · 3種のAMOLED文字盤',
+    checking: 'ペアリング済みのWear OSウォッチを確認中…',
+    connected: '接続済み: %1$s',
+    none: '接続されたWear OSウォッチがありません。Galaxy Wearableでペアリングしてください。',
+    install: 'ウォッチにインストール (1タップ)',
+    opened: 'ウォッチでGoogle Playを開いています…',
+    fallback: '自動で開けませんでした。ウォッチのPlay StoreでNebula Pulse: 3D AMOLED Trioを検索してください。',
+    preview: '3D文字盤プレビュー',
+    weather: 'クリスタル天気',
+    sorceress: 'クリムゾンオーラ',
+    arcane: 'アーケイン星盤',
+    weatherDesc: 'ダイナミックな空（晴れ・雨・夜・実際の月相）と純黒 #000000 AMOLED AOD。',
+    sorceressDesc: '心拍と手首の傾きに反応するダークファンタジーリング。AOD #000000。',
+    arcaneDesc: '回転する黄金の天球儀3D、金属針とハイブリッドデジタル表示。',
+    customize: 'カラーとAODのカスタマイズ',
+    customizeBody: 'Watch Face Format v2は100%ネイティブ設定に対応。文字盤を長押し（またはGalaxy Wearable）してカスタマイズをタップしてください。',
+    release: 'バージョン情報',
+    releaseInfo: `スマホアプリ: v${RELEASE_VERSION_NAME} (${PHONE_VERSION_CODE})\\nウォッチ WFF v2: v${RELEASE_VERSION_NAME} (${WATCH_VERSION_CODE})\\n初回起動からの日数: %1$d日`,
+    help: 'クイックヘルプ',
+    faqBody: '• プロモコード: スマホのPlay Storeでそのまま引き換え可能です。\\n• データ収集ゼロ: センサーデータはウォッチ内のみで処理されます。',
+    privacy: 'プライバシーポリシー',
+    support: 'メールサポート',
+    rate: 'Play Storeで評価',
+    footer: 'AndersonSantos0612 · データ収集ゼロ',
+  });
+
   return [
     { path: 'phone/build.gradle.kts', content: phoneBuildGradle },
     { path: 'phone/src/main/AndroidManifest.xml', content: phoneManifest },
@@ -925,6 +1147,11 @@ class MainActivity : AppCompatActivity() {
     { path: 'phone/src/main/res/values/styles.xml', content: phoneStylesXml },
     { path: 'phone/src/main/res/values/strings.xml', content: phoneStringsEn },
     { path: 'phone/src/main/res/values-pt-rBR/strings.xml', content: phoneStringsPt },
+    { path: 'phone/src/main/res/values-es/strings.xml', content: phoneStringsEs },
+    { path: 'phone/src/main/res/values-de/strings.xml', content: phoneStringsDe },
+    { path: 'phone/src/main/res/values-fr/strings.xml', content: phoneStringsFr },
+    { path: 'phone/src/main/res/values-ko/strings.xml', content: phoneStringsKo },
+    { path: 'phone/src/main/res/values-ja/strings.xml', content: phoneStringsJa },
     { path: 'phone/src/main/res/layout/activity_main.xml', content: phoneLayoutXml },
     { path: 'phone/src/main/res/drawable/ic_launcher_background.xml', content: launcherBg },
     { path: 'phone/src/main/res/drawable/ic_launcher_foreground.xml', content: launcherFg },
