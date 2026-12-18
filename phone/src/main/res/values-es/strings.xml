@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
+    <string name="hero_subtitle">App Complementaria Wear OS 5 · 3 Esferas AMOLED</string>
+    <string name="watch_status_checking">Buscando reloj Wear OS vinculado…</string>
+    <string name="watch_status_connected">Conectado: %1$s</string>
+    <string name="watch_status_none">No hay ningún reloj Wear OS conectado. Vincúlalo en Galaxy Wearable y pulsa abajo.</string>
+    <string name="btn_install_watch">Instalar en el Reloj (1 Toque)</string>
+    <string name="msg_watch_opened">Abriendo Google Play en tu reloj…</string>
+    <string name="msg_watch_fallback">No se pudo abrir en el reloj. Abre Play Store en tu reloj y busca Nebula Pulse: 3D AMOLED Trio.</string>
+    <string name="section_preview">Vista previa de las 3 Esferas 3D</string>
+    <string name="face_weather">Clima Cristal</string>
+    <string name="face_sorceress">Aura Carmesí</string>
+    <string name="face_arcane">Astrolabio 3D</string>
+    <string name="face_weather_desc">Cielo dinámico (Sol, Lluvia, Noche y Fases Lunares reales) con AOD AMOLED #000000.</string>
+    <string name="face_sorceress_desc">Fantasía oscura con anillos reactivos al pulso cardíaco e inclinación. AOD #000000.</string>
+    <string name="face_arcane_desc">Astrolabio dorado 3D con anillos armilares, agujas metálicas e indicador híbrido.</string>
+    <string name="section_customize">Cómo Personalizar Colores y AOD</string>
+    <string name="customize_body">Watch Face Format v2 mantiene la personalización 100% nativa. Mantén pulsada la pantalla del reloj (o abre Galaxy Wearable) y pulsa Personalizar.</string>
+    <string name="section_release">Versiones y Ayuda</string>
+    <string name="release_info">App Móvil: v1.1.1 (10009)\nReloj WFF v2: v1.1.1 (9)\nDías locales desde la 1.ª apertura: %1$d</string>
+    <string name="section_help">Ayuda Rápida</string>
+    <string name="faq_body">• Código promocional: Canjeable en Google Play desde el móvil.\n• Sin recopilación de datos: Todos los sensores permanecen en tu reloj.</string>
+    <string name="btn_privacy">Política de Privacidad</string>
+    <string name="btn_support">Soporte por Correo</string>
+    <string name="btn_rate">Valorar en Play Store</string>
+    <string name="footer_dev">AndersonSantos0612 · Para todos · Cero datos</string>
+</resources>
