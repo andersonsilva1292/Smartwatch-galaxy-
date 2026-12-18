@@ -1,0 +1,143 @@
+====================================================================
+BLOCO DE NOTAS — CONFIGURACAO PLAY CONSOLE (NEBULA PULSE)
+====================================================================
+Data: 18/12/2026
+App: Nebula Pulse: 3D AMOLED Trio
+Pacote (applicationId): com.watchstudio.gw7.dynamic
+Desenvolvedor: AndersonSantos0612
+E-mail de suporte: andersonsantosilva1292@gmail.com
+Politica de Privacidade: https://andersonsilva1292.github.io/Smartwatch-galaxy-/privacy.html
+Link Teste Fechado: https://play.google.com/apps/testing/com.watchstudio.gw7.dynamic
+
+--------------------------------------------------------------------
+1. O QUE FOI CORRIGIDO / CRIADO NESTE PACOTE .ZIP
+--------------------------------------------------------------------
+[OK] Requisitos revisados v2 (REQUISITOS_REVISADO_V2.md)
+     - Corrigido: WFF v2 (android:hasCode="false") nao aceita DataClient
+       nem CapabilityClient no relogio.
+     - Corrigido: Play Store exige 2 AABs separados (Telefone + Wear OS)
+       com versionCode DIFERENTE e mesma keystore.
+     - Removido: alwaysOnStyle "OFF" (controlado pelo sistema Wear OS) e
+       feature flag remota (incompativel com app sem backend).
+
+[OK] STATUS ATUAL PUBLICADO (v1.1.0):
+     - Teste interno ativo (Relogio + Telefone)
+     - Teste fechado 1.1.0 enviado em revisao as 14h55 ("Troca de testes", 173 paises)
+     - Relogio: code 7 (WFF v2 + memoria aprovados) | Telefone: code 10008 (Android 16)
+     - 20 codigos promocionais criados | Companheiro instalado no A57 (OK)
+     - Pendente: sincronizar mostrador no relogio + distribuir codigos apos sinal verde
+
+[OK] PROXIMA VERSAO ALVO (v1.1.1 — correcoes de auditoria):
+     - Como o telefone JA usou 10008, a regra phone = 10000 + watch exige:
+       * Relogio (:app):   versionCode 9 (pula o 8 para nunca colidir)
+       * Telefone (:phone): versionCode 10009 (target Android 16 / API 36)
+
+[OK] Modulo Android companheiro (:phone) pronto no .zip:
+     - phone/build.gradle.kts (minSdk 29, compileSdk/targetSdk 36, versionCode 10009)
+     - phone/src/main/AndroidManifest.xml (sem hardware.type.watch)
+     - MainActivity.kt (Material 3 + edge-to-edge WindowInsets Android 15/16)
+       * Detecta relogio Wear OS pareado via NodeClient
+       * Botao 1 toque "Instalar no Relogio" via RemoteActivityHelper seguro
+       * Previa dos 3 mostradores AMOLED autorais (imagens otimizadas 480x480)
+       * Guia de personalizacao + Novidades + Contador local + FAQ + Suporte
+       * ZERO coleta de dados, ZERO anuncios, ZERO login
+     - Idiomas nativos: 7 (EN, PT-BR, ES, DE, FR, KO, JA)
+
+[OK] Modulo Wear OS (:app) atualizado:
+     - versionCode = 9 | versionName = "1.1.1"
+     - android:hasCode="false" (WFF v2 limpo, 3 modelos autorais)
+     - Ponteiros reais no Astrolabio 3D (hand_hour / hand_minute / hand_second)
+     - Opcoes <UserConfigurations> localizadas nos 7 idiomas (@string/cfg_*)
+     - Manifest sem atributo package= depreciado
+
+[OK] Workflow GitHub Actions (.github/workflows/build-wff.yml):
+     - Instala API 35 (Wear OS) + API 36 (Telefone) + bundletool validate + WFF validator
+     - Trava versionCode (Watch 1..9999 | Phone = 10000 + Watch) e upload key SHA-256
+     - Gera os 2 AABs assinados com a MESMA keystore:
+       1) watchface-playstore-aab (modulo :app, versionCode 9)
+       2) companion-phone-playstore-aab (modulo :phone, versionCode 10009)
+     - Gera tambem os 2 APKs debug para teste rapido via celular.
+
+--------------------------------------------------------------------
+2. PASSO A PASSO PARA CONFIGURAR NO GOOGLE PLAY CONSOLE
+--------------------------------------------------------------------
+PASSO A — ATIVAR FATOR DE FORMA TELEFONE (se estiver so Wear OS)
+  Menu: Teste e lancamento > Configuracao > Configuracoes avancadas
+        > Fatores de forma
+  - Mantenha "Wear OS" ativado.
+  - Adicione / mantenha "Telefone/Android" ativado para aceitar o AAB :phone.
+
+PASSO B — PROTECAO AUTOMATICA DE CODIGO
+  Menu: Protegido com o Google Play / Integridade do app
+  - Mantenha a protecao automatica DESATIVADA no bundle :app (WFF hasCode=false).
+
+PASSO C — SUBIR OS 2 AABS NA MESMA VERSAO (RELEASE)
+  Menu: Testar e lancar > Teste interno (testar primeiro)
+        depois > Teste fechado (Alpha)
+  - Em "Criar nova versao", faca upload DOS DOIS arquivos .aab juntos:
+    1. companion-phone-playstore-aab (versionCode 10009, minSdk 29)
+    2. watchface-playstore-aab (versionCode 9, minSdk 34)
+  - Confira que ambos foram assinados com a MESMA keystore da versao 1.0.5!
+  - REGRA PERMANENTE DE VERSIONCODE (travada no GitHub Actions):
+    * Relogio (:app): sempre 1..9999, subindo de 1 em 1 (7 -> 8 -> 9...)
+    * Telefone (:phone): sempre 10000+ (10000 + watch: 10007 -> 10008 -> 10009...)
+  - VERIFICACAO OBRIGATORIA DOS SECRETS DO GITHUB (Settings > Secrets > Actions):
+      SIGNING_KEY_BASE64         (keystore exata da 1.0.5 em Base64)
+      SIGNING_STORE_PASSWORD     (senha da keystore)
+      SIGNING_KEY_ALIAS          (alias da chave)
+      SIGNING_KEY_PASSWORD       (senha do alias)
+      EXPECTED_UPLOAD_CERT_SHA256 (CONFIRMADO — usar a CHAVE DE UPLOAD, com ou sem ':':
+                                   40A0A01F7FDEED2C6FD72DC30B5B2D92F6376C3B14C67419836AFCD8F35EC507)
+  - NAO MISTURAR COM A CHAVE DO GOOGLE (apenas referencia no Console, NAO vai no workflow):
+      App Signing Key SHA-256:     52:59:60:89:53:52:6F:3C:79:D3:D8:75:A7:74:7F:99:8E:25:DB:B9:A0:7C:FF:F0:89:85:CF:30:56:A8:74:84
+  - O workflow FALHA AUTOMATICAMENTE antes de gerar o AAB se:
+    * o versionCode sair da regra (1..9999 / 10000+);
+    * SIGNING_KEY_BASE64 estiver ausente (nao inventa chave nova por engano);
+    * EXPECTED_UPLOAD_CERT_SHA256 receber a chave do Google por engano;
+    * o SHA-256 da keystore divergir de EXPECTED_UPLOAD_CERT_SHA256;
+    * os dois AABs ficarem com certificados de assinatura diferentes.
+
+PASSO D — CONFERIR DECLARACOES (CONTINUAM IDENTICAS!)
+  - Anuncios: Nao
+  - Acesso ao app / Login: Livre (sem acesso especial)
+  - Seguranca dos dados: Nao coleta e nao compartilha dados
+  - ID de publicidade: Nao
+  - Classificacao: Livre | Publico-alvo: 13+
+  - Categoria: Personalizacao
+  - Politica de privacidade: https://andersonsilva1292.github.io/Smartwatch-galaxy-/privacy.html
+
+PASSO E — TESTADORES & FINANCEIRO (NAO ESQUECER)
+  - Grupo de teste fechado: voce tem 11 e-mails incluindo o seu = 10 externos.
+    Adicione mais e-mails ate atingir 12+ ATIVOS (meta segura: 15-20)
+    por 14 dias seguidos.
+  - Codigos promocionais: com o AAB :phone no ar, o resgate no celular
+    passa a funcionar!
+  - Conta bancaria: confirmar microdeposito (< R$ 0,35) no extrato.
+  - Impostos EUA: preencher formulario W-8BEN antes da Producao
+    (evita retencao de 30% nas vendas americanas).
+  - Preco atual: US$ 1,99 / R$ 10,99.
+    Promocao de lancamento (US$ 0,99 / R$ 4,90 por 7 dias):
+    ativar SO na semana que for para Producao.
+
+PASSO F — VERIFICAR VERSAO 1.0.5 (IMPORTANTE!)
+  - Confira se o AAB da versao 1.0.5 (codigo 6) publicado NAO contem
+    o WebP antigo de personagem de terceiros (a secao 0.3 citava WebP 38 quadros).
+    Ao subir este pacote seguro (versionCode 9), o mostrador fica
+    100% autoral (Clima Crystal Glass, Feiticeira do Caos, Reliquia Arcana 3D).
+
+--------------------------------------------------------------------
+NOTAS DE VERSAO (COPIAR E COLAR NA PLAY STORE — PT-BR / EN-US)
+--------------------------------------------------------------------
+<pt-BR>
+Novidade: agora com app companheiro para celular! Instale pelo telefone,
+resgate codigos promocionais com facilidade, veja a previa dos 3 mostradores
+AMOLED 3D e abra a instalacao no seu relogio Wear OS em 1 toque.
+Zero coleta de dados.
+</pt-BR>
+
+<en-US>
+New: companion phone app included! Install from your phone, redeem promo codes
+easily, preview all 3 AMOLED 3D watch faces, and open installation on your
+Wear OS watch in one tap. Zero data collection.
+</en-US>
+====================================================================

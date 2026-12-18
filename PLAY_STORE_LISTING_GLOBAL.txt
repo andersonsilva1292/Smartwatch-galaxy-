@@ -1,0 +1,135 @@
+GOOGLE PLAY CONSOLE — GLOBAL LAUNCH KIT
+Package ID: com.watchstudio.gw7.dynamic
+App Name: Nebula Pulse Trio
+Commercial Safe Package (IP Clean): YES (3 Original AMOLED Models)
+Privacy Policy Declaration: No user data collected or transmitted (100% on-device WFF watch face).
+Wear OS Form Factor: Enable "Wear OS" in Release > Setup > Advanced Settings.
+
+----------------------------------------------------------------------
+1. PRICING & 7-DAY LAUNCH PROMOTION MATRIX
+----------------------------------------------------------------------
+- Estados Unidos & Global (USD ($)): Promo Estreia = $0.99 (50% OFF) | Preço Padrão = $1.99 (Oferta de estreia 7 dias + 150 cupons grátis)
+- Brasil (BRL (R$)): Promo Estreia = R$ 4,90 (50% OFF) | Preço Padrão = R$ 9,90 (Preço acessível com ótima conversão inicial)
+- União Europeia (EUR (€)): Promo Estreia = €0,99 (50% OFF) | Preço Padrão = €1,99 (Forte demanda na Alemanha, França e Espanha)
+- Coreia do Sul (KRW (₩)): Promo Estreia = ₩1,300 (50% OFF) | Preço Padrão = ₩2,600 (Maior base de usuários Wear OS AMOLED)
+- Japão (JPY (¥)): Promo Estreia = ¥150 (50% OFF) | Preço Padrão = ¥300 (Alto ticket para mostradores 3D e astrolábios)
+
+Launch Strategy (Play Console > Monetize > Sales):
+- Day 1–2: Generate 150-200 free Promo Codes (Play Console > Promo codes) to share in Wear OS communities for initial 5-star reviews.
+- Day 1–7: Run 50% OFF Launch Sale ($0.99 / R$ 4,90 / €0,99).
+- Day 8+: Transition automatically to Standard Global Price ($1.99 / R$ 9,90 / €1,99).
+
+----------------------------------------------------------------------
+2. MULTILINGUAL STORE LISTINGS (COPY & PASTE READY)
+----------------------------------------------------------------------
+======================================================================
+[en-US] English (Global Default)
+Title (<= 30 chars): Nebula Pulse: 3D AMOLED Trio
+Short Description (<= 80 chars): 3-in-1 3D AMOLED watch faces: Live Weather Glass, Crimson Chaos & Astrolabe.
+
+Full Description:
+Upgrade your Wear OS 5+ circular smartwatch with Nebula Pulse: 3D AMOLED Trio — three distinct, ultra-crisp watch face experiences built natively with Watch Face Format for deep #000000 true black contrast and all-day battery efficiency.
+
+INCLUDED 3D WATCH FACE STYLES (Switch directly on your watch):
+1. Crystal Weather Sky (Day & Night): Real-time dynamic sky states responding to native Wear OS weather conditions (Clear Sun, Cloudy, Drizzle, Rain, Storm, Lightning), automatic starry night sky, and real-time astronomical Moon Phases behind frosted crystal glass cards.
+2. Crimson Sorceress Aura: Dark fantasy arcane portrait surrounded by rotating 3D geometric hex mandalas, glowing energy embers, and sensor-reactive spell states triggered by heart rate and wrist tilt.
+3. Arcane 3D Astrolabe: Luxury golden mechanical dial featuring 3D perspective armillary rings, sweeping metallic hands with dynamic gyro drop shadows, and a hybrid digital readout.
+
+KEY FEATURES:
+• Pure #000000 AMOLED low-OPR Always-On Display (AOD) with anti burn-in pixel shift
+• Native Heart Rate (BPM), Daily Steps, Step Goal Ring (togglable), and Smart Low-Battery indicator
+• Customizable Accent Themes & 1 Editable Complication Slot (Next Event, World Clock, Steps, Battery)
+• Zero third-party code or background bloat — ultra-low RAM footprint
+
+COMPATIBILITY & PRIVACY:
+Designed for circular Wear OS 5+ smartwatches (API 34+). This watch face operates 100% offline on your watch and collects zero personal data.
+
+======================================================================
+[pt-BR] Português (Brasil)
+Title (<= 30 chars): Nebula Pulse: Trio AMOLED 3D
+Short Description (<= 80 chars): Trio 3D AMOLED para Wear OS 5: Clima em Vidro, Magia Escarlate e Astrolábio.
+
+Full Description:
+Transforme seu smartwatch circular Wear OS 5+ com o Nebula Pulse: Trio AMOLED 3D — três mostradores premium reunidos em um único pacote nativo Watch Face Format, otimizado com preto puro (#000000) para máximo contraste Super AMOLED e economia real de bateria.
+
+3 ESTILOS EXCLUSIVOS (Troque direto no relógio):
+1. Clima Crystal Glass (Dia & Noite): Céu animado em tempo real controlado pelo clima nativo do relógio (Sol, Nublado, Garoa, Chuva com gotas na tela, Tempestade e Raios), além de céu noturno estrelado com Fases da Lua reais e cards em vidro translúcido.
+2. Feiticeira do Caos AMOLED: Arte autoral de fantasia sombria com mandalas hexagramas girando em 3D e partículas brilhantes que reagem aos seus batimentos cardíacos e inclinação do pulso.
+3. Relíquia Arcana 3D: Astrolábio dourado de luxo com anéis armilares em perspectiva 3D, ponteiros metálicos com sombra dinâmica no giroscópio e visor digital híbrido.
+
+RECURSOS:
+• Modo Always-On Display (AOD) em preto puro #000000 com proteção anti burn-in
+• Batimentos (BPM), Passos diários, Arco de meta ativável na borda e alerta de bateria baixa
+• Paletas de cores personalizáveis e 1 Complication editável
+• 100% nativo em Watch Face Format, leve e sem coleta de dados pessoais.
+
+======================================================================
+[es-ES] Español (España y LATAM)
+Title (<= 30 chars): Nebula Pulse: Trío AMOLED 3D
+Short Description (<= 80 chars): Esfera 3 en 1 para Wear OS 5: Clima Cristal 3D, Magia Carmesí y Astrolabio.
+
+Full Description:
+Renueva tu reloj inteligente Wear OS 5+ con Nebula Pulse: Trío AMOLED 3D — tres esferas exclusivas en un solo diseño nativo Watch Face Format con negro puro (#000000) para pantallas AMOLED y mínimo consumo de batería.
+
+3 ESTILOS INCLUIDOS:
+1. Clima Cristal 3D: Cielo dinámico en tiempo real (Sol, Nubes, Llovizna, Lluvia con gotas sobre el cristal y Tormenta eléctrica), cielo nocturno estrellado y fases lunares reales.
+2. Hechicera Carmesí AMOLED: Arte de fantasía oscura con anillos geométricos 3D giratorios y energía reactiva al ritmo cardíaco y movimiento de muñeca.
+3. Astrolabio Arcano 3D: Esfera mecánica dorada con anillos armilares 3D y manecillas metálicas con sombra dinámica.
+
+FUNCIONES:
+• Modo Always-On Display (AOD) de bajo consumo y protección contra quemado de pantalla
+• Frecuencia cardíaca (BPM), Pasos, Batería, Clima nativo y 1 Complicación personalizable
+• Sin recopilación de datos personales.
+
+======================================================================
+[de-DE] Deutsch (DACH)
+Title (<= 30 chars): Nebula Pulse: 3D AMOLED Trio
+Short Description (<= 80 chars): 3-in-1 Wear OS 5 Zifferblatt: 3D Wetter-Glas, Karmesin-Aura & Astrolabium.
+
+Full Description:
+Erlebe drei hochwertige Zifferblätter in einem nativen Watch Face Format Paket für runde Wear OS 5+ Smartwatches — mit echtem #000000 AMOLED-Schwarz für minimalen Akkuverbrauch.
+
+3 INTEGRIERTE STILE:
+1. Kristall-Wetter 3D: Dynamischer Echtzeit-Himmel (Sonne, Wolken, Nieselregen, Regen mit Tropfen auf dem Glas, Gewitter) sowie Sternenhimmel bei Nacht mit realen Mondphasen.
+2. Karmesin-Magie AMOLED: Dunkle Fantasy-Kunst mit rotierenden 3D-Geometrie-Ringen, die auf Herzfrequenz und Handgelenksbewegung reagieren.
+3. Arkanes 3D-Astrolabium: Edles goldenes Uhrwerk mit 3D-Armillarsphären-Ringen und analogen Zeigern samt dynamischem Schlagschatten.
+
+FUNKTIONEN:
+• Stromsparendes Always-On Display (AOD) mit Burn-In-Schutz
+• Herzfrequenz (BPM), Schritte, Akkustand, natives Wetter & 1 anpassbare Komplikation
+• Vollständig offline, keine Datenerfassung.
+
+======================================================================
+[fr-FR] Français (France & Canada)
+Title (<= 30 chars): Nebula Pulse: Trio AMOLED 3D
+Short Description (<= 80 chars): Cadran 3-en-1 Wear OS 5 : Météo Cristal 3D, Aura Pourpre et Astrolabe.
+
+Full Description:
+Sublimez votre montre Wear OS 5+ avec Nebula Pulse : Trio AMOLED 3D — trois cadrans exclusifs réunis dans un package natif Watch Face Format optimisé noir pur (#000000) pour une autonomie maximale.
+
+3 STYLES INCLUS :
+1. Météo Cristal 3D : Ciel dynamique en temps réel (Soleil, Nuages, Pluie avec gouttes sur le verre, Orage) et ciel étoilé nocturne avec phases de lune astronomiques.
+2. Sorcière Pourpre AMOLED : Illustration dark fantasy avec anneaux géométriques 3D réactifs au rythme cardiaque et au gyroscope.
+3. Astrolabe Arcanique 3D : Cadran horloger doré avec sphère armillaire 3D et aiguilles métalliques à ombre portée dynamique.
+
+FONCTIONNALITÉS :
+• Mode Always-On (AOD) basse consommation anti-brûlure
+• Fréquence cardiaque, Pas, Batterie, Météo native et 1 Complication personnalisable.
+
+======================================================================
+[ko-KR] 한국어 (대한민국)
+Title (<= 30 chars): Nebula Pulse: 3D AMOLED 트리오
+Short Description (<= 80 chars): Wear OS 5 전용 3-in-1 워치페이스: 3D 날씨 글래스, 크림슨 아우라, 아스트롤라베.
+
+Full Description:
+원형 Wear OS 5+ 스마트워치를 위한 3-in-1 프리미엄 워치페이스 Nebula Pulse를 만나보세요. 리얼 블랙(#000000) AMOLED 최적화 및 Watch Face Format 네이티브 설계로 뛰어난 가독성과 배터리 효율을 제공합니다.
+
+포함된 3가지 3D 워치페이스:
+1. 크리스탈 날씨 스카이 3D: 실시간 날씨(맑음, 구름, 이슬비, 비, 번개 폭풍)와 별빛 밤하늘 및 실제 달의 위상 변화 표시.
+2. 크림슨 카오스 아우라: 심박수와 손목 기울기에 반응하는 3D 회전 룬 링 및 다크 판타지 아트워크.
+3. 아케인 3D 아스트롤라베: 입체 3D 아밀라리 링과 다이내믹 그림자 아날로그 핸즈가 결합된 럭셔리 골드 다이얼.
+
+주요 기능:
+• 번인 방지 리얼 블랙 Always-On Display (AOD)
+• 실시간 심박수(BPM), 걸음 수, 목표 링(ON/OFF 가능), 배터리 및 사용자 지정 컴플리케이션 1개
+• 개인정보 수집 없음 (100% 오프라인 동작).
