@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
+    <string name="hero_subtitle">Compagnon Wear OS 5 · 3 Cadrans AMOLED</string>
+    <string name="watch_status_checking">Recherche d’une montre Wear OS associée…</string>
+    <string name="watch_status_connected">Connectée : %1$s</string>
+    <string name="watch_status_none">Aucune montre Wear OS connectée. Associez-la dans Galaxy Wearable.</string>
+    <string name="btn_install_watch">Installer sur la montre (1 geste)</string>
+    <string name="msg_watch_opened">Ouverture de Google Play sur la montre…</string>
+    <string name="msg_watch_fallback">Ouverture automatique impossible. Recherchez Nebula Pulse: 3D AMOLED Trio sur la montre.</string>
+    <string name="section_preview">Aperçu des 3 cadrans 3D</string>
+    <string name="face_weather">Météo Cristal</string>
+    <string name="face_sorceress">Aura Pourpre</string>
+    <string name="face_arcane">Astrolabe 3D</string>
+    <string name="face_weather_desc">Ciel dynamique (Soleil, Pluie, Nuit et vraies phases lunaires) avec AOD #000000.</string>
+    <string name="face_sorceress_desc">Art dark fantasy avec anneaux réactifs au rythme cardiaque et à l’inclinaison.</string>
+    <string name="face_arcane_desc">Astrolabe doré 3D avec anneaux armillaires, aiguilles métalliques et heure hybride.</string>
+    <string name="section_customize">Personnaliser les couleurs et l’AOD</string>
+    <string name="customize_body">Watch Face Format v2 est 100% natif. Maintenez l’écran de la montre appuyé (ou ouvrez Galaxy Wearable) puis touchez Personnaliser.</string>
+    <string name="section_release">Versions et infos</string>
+    <string name="release_info">App Téléphone : v1.1.1 (10009)\nMontre WFF v2 : v1.1.1 (9)\nJours locaux depuis l’ouverture : %1$d</string>
+    <string name="section_help">FAQ rapide</string>
+    <string name="faq_body">• Code promo : Utilisable directement sur le Play Store mobile.\n• Aucune collecte de données : tout reste sur la montre.</string>
+    <string name="btn_privacy">Confidentialité</string>
+    <string name="btn_support">Support e-mail</string>
+    <string name="btn_rate">Noter sur Play Store</string>
+    <string name="footer_dev">AndersonSantos0612 · Zéro collecte de données</string>
+</resources>
