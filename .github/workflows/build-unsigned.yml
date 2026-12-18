@@ -1,0 +1,50 @@
+name: Build Nebula Pulse unsigned AABs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/build-unsigned.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK (Wear OS API 35 + Telefone API 36)
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: 'platforms;android-35 platforms;android-36 build-tools;35.0.0'
+
+      - name: Configurar Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Gerar AABs release sem assinatura
+        run: gradle bundleRelease --console=plain
+
+      - name: Publicar AABs sem assinatura em release temporaria
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/bundle/release/app-release.aab nebula-pulse-watch-v1.1.1-unsigned.aab
+          cp phone/build/outputs/bundle/release/phone-release.aab nebula-pulse-phone-v1.1.1-unsigned.aab
+          gh release delete v1.1.1-unsigned --yes --cleanup-tag || true
+          gh release create v1.1.1-unsigned \
+            nebula-pulse-watch-v1.1.1-unsigned.aab \
+            nebula-pulse-phone-v1.1.1-unsigned.aab \
+            --title "Nebula Pulse 1.1.1 unsigned AABs" \
+            --notes "AABs sem assinatura para assinatura local com a chave de upload."
