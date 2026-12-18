@@ -10,6 +10,7 @@ import {
 import type { WatchSensorState } from '../types/wff';
 
 const BASE_STATE: WatchSensorState = {
+  watchModel: 'avatar-astral',
   mode: 'INTERACTIVE',
   aodStyle: 'karma-eclipse',
   timeOverrideEnabled: false,
@@ -19,14 +20,19 @@ const BASE_STATE: WatchSensorState = {
   heartRate: 72,
   stepCount: 4000,
   stepGoal: 10000,
+  showStepArc: true,
   batteryPercent: 80,
   forceBatteryLow: false,
   weatherAvailable: true,
   weatherTempC: 24,
   weatherCondition: 'CLEAR',
+  skyTimeOfDay: 'AUTO',
+  moonPhase: 'AUTO',
   complicationType: 'SHORT_TEXT',
   complicationProvider: 'NEXT_EVENT',
   accentTheme: 'sky-cyan',
+  sorceressSpell: 'AUTO',
+  arcaneStyle: 'AUTO',
   video: {
     presetId: 'avatar-singularidade',
     customFileName: null,
@@ -40,11 +46,12 @@ const BASE_STATE: WatchSensorState = {
     manualGesture: 'vigilance',
   },
   packageName: 'com.watchstudio.gw7.dynamic',
-  watchFaceName: 'Nebula Pulse WFF',
+  watchFaceName: 'Nebula Pulse Trio',
   targetSdk: 35,
+  playStoreSafeExport: false,
 };
 
-test('Avatar uses Dark Star Karma 46s asset and defaults to vigilance at normal resting BPM', () => {
+test('Avatar uses cosmic singularity 46s asset and defaults to vigilance at normal resting BPM', () => {
   assert.ok(AVATAR_VIDEO_SRC.includes('dark-star-karma'));
   const res = resolveAvatarGesture(BASE_STATE, null, 1000);
   assert.equal(res.gestureId, 'vigilance');

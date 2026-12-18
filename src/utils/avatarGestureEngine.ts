@@ -124,7 +124,7 @@ function buildResolution(
 }
 
 /**
- * Resolves which gesture sequence of the Karma Estrela Negra avatar should be active,
+ * Resolves which gesture sequence of the Singularidade Astral avatar should be active,
  * honoring manual mode, critical low battery, interactive action bursts, biometric zones,
  * step milestones, resting meditation, and gyro tilt.
  */

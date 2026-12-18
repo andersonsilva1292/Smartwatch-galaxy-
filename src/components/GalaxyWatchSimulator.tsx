@@ -3,6 +3,7 @@ import {
   BatteryCharging,
   Calendar,
   Cloud,
+  CloudDrizzle,
   CloudLightning,
   CloudRain,
   Compass,
@@ -31,8 +32,19 @@ import {
   getAccentHex,
   getWeatherLabelPt,
   isBatteryLow,
+  isNightSkyActive,
+  resolveMoonPhase,
 } from '../utils/wffMath';
 import { WatchVideoBackground } from './WatchVideoBackground';
+import { IosWeatherGlassFace } from './IosWeatherGlassFace';
+import {
+  ScarletSorceressFace,
+  resolveActiveSorceressSpell,
+} from './ScarletSorceressFace';
+import {
+  ArcaneRelic3DFace,
+  resolveActiveArcaneStyle,
+} from './ArcaneRelic3DFace';
 
 interface TouchRipple {
   id: number;
@@ -71,7 +83,10 @@ function WeatherIcon({ condition }: { condition: WeatherConditionId }) {
       return <Sun className="h-4 w-4 text-amber-300" aria-hidden="true" />;
     case 'PARTLY_CLOUDY':
       return <Cloud className="h-4 w-4 text-slate-200" aria-hidden="true" />;
+    case 'DRIZZLE':
+      return <CloudDrizzle className="h-4 w-4 text-sky-200" aria-hidden="true" />;
     case 'RAIN':
+    case 'STORM':
       return <CloudRain className="h-4 w-4 text-sky-300" aria-hidden="true" />;
     case 'THUNDERSTORM':
       return <CloudLightning className="h-4 w-4 text-amber-300" aria-hidden="true" />;
@@ -119,8 +134,13 @@ export function GalaxyWatchSimulator({
   const displaySeconds = state.timeOverrideEnabled
     ? state.customTime.slice(6, 8) || '00'
     : String(now.getSeconds()).padStart(2, '0');
+  const currentHour24 = state.timeOverrideEnabled
+    ? Number(state.customTime.slice(0, 2)) || 0
+    : now.getHours();
+  const isNight = isNightSkyActive(currentHour24, state.skyTimeOfDay);
+  const moonInfo = resolveMoonPhase(state.moonPhase, now);
 
-  const arcRadius = 212;
+  const arcRadius = 218;
   const arcCircumference = 2 * Math.PI * arcRadius;
   const arcDashOffset = arcCircumference * (1 - stepArcDeg / 360);
 
@@ -143,7 +163,7 @@ export function GalaxyWatchSimulator({
 
   const aodMeta =
     state.aodStyle === 'karma-eclipse'
-      ? { label: 'Eclipse Karma', opr: '~11% OPR AMOLED' }
+      ? { label: 'Eclipse Astral', opr: '~11% OPR AMOLED' }
       : state.aodStyle === 'orbital-ring'
       ? { label: 'Anel Singularidade', opr: '~8% OPR AMOLED' }
       : { label: 'Puro AMOLED', opr: '~5% OPR AMOLED' };
@@ -218,10 +238,17 @@ export function GalaxyWatchSimulator({
       <div className="flex w-full items-center justify-between gap-4 border-b border-slate-800/80 pb-3.5">
         <div>
           <h2 className="font-display text-lg font-semibold text-slate-100">
-            Galaxy Watch 7 · 450×450 px
+            Galaxy Watch 7 · Super AMOLED
           </h2>
           <p className="text-xs text-slate-400">
-            Wear OS 5 (API {state.targetSdk}) · Toque ou arraste no mostrador
+            Wear OS 5 (API {state.targetSdk}) ·{' '}
+            {state.watchModel === 'ios-glass-weather'
+              ? 'Clima Glass AMOLED (480px)'
+              : state.watchModel === 'scarlet-sorceress'
+              ? 'Feiticeira do Caos AMOLED (450px)'
+              : state.watchModel === 'arcane-relic-3d'
+              ? 'Relíquia Arcana 3D AMOLED (450px)'
+              : 'Avatar Astral (450px)'}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -293,32 +320,108 @@ export function GalaxyWatchSimulator({
                   className="relative h-[450px] w-[450px] origin-top-left"
                   style={{ transform: 'scale(0.742222)' }}
                 >
-                  {/* RF01 + RF02 Background Parallax Layer (±8 px) */}
-                  <div
-                    className="absolute inset-0 will-change-transform"
-                    style={{
-                      transform: isAmbient
-                        ? 'translate3d(0px, 0px, 0px)'
-                        : `translate3d(${parallax.backgroundX}px, ${parallax.backgroundY}px, 0px)`,
-                      transition: pointerDragActive ? 'none' : 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1)',
-                    }}
-                    data-testid="parallax-bg-layer"
-                    data-offset-x={isAmbient ? 0 : parallax.backgroundX}
-                    data-offset-y={isAmbient ? 0 : parallax.backgroundY}
-                  >
-                    <WatchVideoBackground
-                      presetId={state.video.presetId}
-                      mode={state.mode}
-                      showThumbnailOnly={showThumbnailOnly}
-                      customPreviewUrl={state.video.customPreviewUrl}
+                  {state.watchModel === 'ios-glass-weather' ? (
+                    <IosWeatherGlassFace
+                      state={state}
+                      isAmbient={isAmbient}
+                      currentHour24={currentHour24}
+                      currentDate={now}
+                      displayHoursMinutes={displayHoursMinutes}
+                      displaySeconds={displaySeconds}
+                      dateLabel={aodDateText}
+                      roundedBpm={roundedBpm}
+                      beatDurationMs={beatDurationMs}
+                      stepPercent={stepPercent}
+                      batteryLow={batteryLow}
+                      accentPrimary={accent.primary}
+                      bgParallaxX={parallax.backgroundX}
+                      bgParallaxY={parallax.backgroundY}
+                      fgParallaxX={parallax.foregroundX}
+                      fgParallaxY={parallax.foregroundY}
+                      burnShiftX={burnShiftX}
+                      burnShiftY={burnShiftY}
+                      onHeartTap={onHeartTap}
+                      onStepsTap={onStepsTap}
+                      onBatteryTap={onBatteryTap}
+                      onSpawnRipple={spawnRipple}
+                    />
+                  ) : state.watchModel === 'scarlet-sorceress' ? (
+                    <ScarletSorceressFace
+                      state={state}
                       avatarGesture={avatarGesture}
+                      isAmbient={isAmbient}
+                      currentHour24={currentHour24}
+                      currentDate={now}
+                      displayHoursMinutes={displayHoursMinutes}
+                      displaySeconds={displaySeconds}
+                      dateLabel={aodDateText}
+                      roundedBpm={roundedBpm}
+                      beatDurationMs={beatDurationMs}
+                      stepPercent={stepPercent}
+                      batteryLow={batteryLow}
+                      bgParallaxX={parallax.backgroundX}
+                      bgParallaxY={parallax.backgroundY}
+                      fgParallaxX={parallax.foregroundX}
+                      fgParallaxY={parallax.foregroundY}
+                      burnShiftX={burnShiftX}
+                      burnShiftY={burnShiftY}
+                      onHeartTap={onHeartTap}
+                      onStepsTap={onStepsTap}
+                      onBatteryTap={onBatteryTap}
+                      onSpawnRipple={spawnRipple}
                     />
-                    {/* Scrim overlay: completely transparent in the center so the avatar shines, dark gradient only at top/bottom rims for text contrast */}
+                  ) : state.watchModel === 'arcane-relic-3d' ? (
+                    <ArcaneRelic3DFace
+                      state={state}
+                      isAmbient={isAmbient}
+                      currentHour24={currentHour24}
+                      currentDate={now}
+                      displayHoursMinutes={displayHoursMinutes}
+                      displaySeconds={displaySeconds}
+                      dateLabel={aodDateText}
+                      roundedBpm={roundedBpm}
+                      beatDurationMs={beatDurationMs}
+                      stepPercent={stepPercent}
+                      batteryLow={batteryLow}
+                      bgParallaxX={parallax.backgroundX}
+                      bgParallaxY={parallax.backgroundY}
+                      fgParallaxX={parallax.foregroundX}
+                      fgParallaxY={parallax.foregroundY}
+                      burnShiftX={burnShiftX}
+                      burnShiftY={burnShiftY}
+                      onHeartTap={onHeartTap}
+                      onStepsTap={onStepsTap}
+                      onBatteryTap={onBatteryTap}
+                      onSpawnRipple={spawnRipple}
+                    />
+                  ) : (
+                    /* RF01 + RF02 Background Parallax Layer (±8 px) */
                     <div
-                      className="absolute inset-0 bg-gradient-to-b from-[#050811]/70 via-transparent to-[#050811]/90 transition-opacity duration-300"
-                      style={{ opacity: isAmbient ? 0 : 1 }}
-                    />
-                  </div>
+                      className="absolute inset-0 will-change-transform"
+                      style={{
+                        transform: isAmbient
+                          ? 'translate3d(0px, 0px, 0px)'
+                          : `translate3d(${parallax.backgroundX}px, ${parallax.backgroundY}px, 0px)`,
+                        transition: pointerDragActive ? 'none' : 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                      data-testid="parallax-bg-layer"
+                      data-offset-x={isAmbient ? 0 : parallax.backgroundX}
+                      data-offset-y={isAmbient ? 0 : parallax.backgroundY}
+                    >
+                      <WatchVideoBackground
+                        presetId={state.video.presetId}
+                        mode={state.mode}
+                        showThumbnailOnly={showThumbnailOnly}
+                        customPreviewUrl={state.video.customPreviewUrl}
+                        avatarGesture={avatarGesture}
+                      />
+                      {/* Scrim overlay: completely transparent in the center so the avatar shines, dark gradient only at top/bottom rims for text contrast */}
+                      <div
+                        className="absolute inset-0 bg-gradient-to-b from-[#050811]/70 via-transparent to-[#050811]/90 transition-opacity duration-300"
+                        style={{ opacity: isAmbient ? 0 : 1 }}
+                      />
+                    </div>
+                  )}
 
                   {/* Interactive Shockwave Ripples on Touch / Widget Click */}
                   {!isAmbient &&
@@ -337,7 +440,7 @@ export function GalaxyWatchSimulator({
                     ))}
 
                   {/* RNF03 / Wear OS 5 Always-On Display (AOD) Vector Layer (0 video, low OPR true-black AMOLED) */}
-                  {isAmbient && (
+                  {isAmbient && state.watchModel === 'avatar-astral' && (
                     <svg
                       viewBox="0 0 450 450"
                       className="pointer-events-none absolute inset-0 h-[450px] w-[450px] transition-transform duration-700"
@@ -360,7 +463,7 @@ export function GalaxyWatchSimulator({
                             strokeWidth="1"
                             strokeDasharray="3 9"
                           />
-                          {/* Dark Star Karma Twin Crown Horns */}
+                          {/* Astral Eclipse Twin Crown Horns */}
                           <path
                             d="M 164 134 C 156 104 176 78 206 72 C 188 86 186 108 194 126"
                             fill="none"
@@ -458,46 +561,48 @@ export function GalaxyWatchSimulator({
                     </svg>
                   )}
 
-                  {/* RF03: Step Progress Circular <Arc> pinned concentric to outer bezel (r=212) */}
-                  <svg
-                    viewBox="0 0 450 450"
-                    className="pointer-events-none absolute inset-0 h-[450px] w-[450px] -rotate-90 transition-opacity duration-300"
-                    style={{
-                      opacity: isAmbient ? (state.aodStyle === 'amoled-minimal' ? 0.14 : 0.32) : 1,
-                      filter:
-                        !isAmbient && stepPercent >= 75
-                          ? `drop-shadow(0 0 8px ${accent.primary})`
-                          : 'none',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="225"
-                      cy="225"
-                      r={arcRadius}
-                      fill="none"
-                      stroke="rgba(255,255,255,0.14)"
-                      strokeWidth={isAmbient ? '2.5' : '5'}
-                    />
-                    <circle
-                      cx="225"
-                      cy="225"
-                      r={arcRadius}
-                      fill="none"
-                      stroke={accent.primary}
-                      strokeWidth={isAmbient ? '2.5' : '5'}
-                      strokeLinecap="round"
-                      strokeDasharray={arcCircumference}
-                      strokeDashoffset={arcDashOffset}
-                      className="transition-[stroke-dashoffset] duration-300 ease-out"
-                      data-testid="step-progress-arc"
-                      data-arc-degrees={stepArcDeg}
-                    />
-                  </svg>
+                  {/* RF03: Step Progress Circular <Arc> pinned concentric to outer bezel (r=218) — togglable */}
+                  {state.showStepArc && (
+                    <svg
+                      viewBox="0 0 450 450"
+                      className="pointer-events-none absolute inset-0 h-[450px] w-[450px] -rotate-90 transition-opacity duration-300"
+                      style={{
+                        opacity: isAmbient ? (state.aodStyle === 'amoled-minimal' ? 0.14 : 0.32) : 0.92,
+                        filter:
+                          !isAmbient && stepPercent >= 75
+                            ? `drop-shadow(0 0 8px ${accent.primary})`
+                            : 'none',
+                      }}
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r={arcRadius}
+                        fill="none"
+                        stroke="rgba(255,255,255,0.12)"
+                        strokeWidth={isAmbient ? '2' : '3.5'}
+                      />
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r={arcRadius}
+                        fill="none"
+                        stroke={accent.primary}
+                        strokeWidth={isAmbient ? '2' : '3.5'}
+                        strokeLinecap="round"
+                        strokeDasharray={arcCircumference}
+                        strokeDashoffset={arcDashOffset}
+                        className="transition-[stroke-dashoffset] duration-300 ease-out"
+                        data-testid="step-progress-arc"
+                        data-arc-degrees={stepArcDeg}
+                      />
+                    </svg>
+                  )}
 
                   {/* RF02 Foreground / Gyro-Reactive Perimeter HUD (±16 px) */}
                   <div
-                    className="absolute inset-0 will-change-transform"
+                    className="pointer-events-none absolute inset-0 will-change-transform"
                     style={{
                       transform: isAmbient
                         ? `translate3d(${burnShiftX}px, ${burnShiftY}px, 0px)`
@@ -508,8 +613,10 @@ export function GalaxyWatchSimulator({
                     data-offset-x={isAmbient ? 0 : parallax.foregroundX}
                     data-offset-y={isAmbient ? 0 : parallax.foregroundY}
                   >
+                    {state.watchModel === 'avatar-astral' && (
+                      <>
                     {/* Top Rim Compact Telemetry: Native Weather (RF05) + Smart Battery (RF04) */}
-                    <div className="absolute left-[85px] top-[34px] flex w-[280px] items-center justify-center gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.98)]">
+                    <div className="pointer-events-auto absolute left-[105px] top-[44px] flex w-[240px] items-center justify-center gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.98)]">
                       {state.weatherAvailable && !isAmbient && (
                         <div
                           className="flex items-center gap-1"
@@ -658,6 +765,8 @@ export function GalaxyWatchSimulator({
                         )}
                       </div>
                     </div>
+                      </>
+                    )}
 
                     {/* RF06: Slim bottom-rim <ComplicationSlot slotId="0"> */}
                     <button
@@ -670,10 +779,10 @@ export function GalaxyWatchSimulator({
                       }}
                       title="Clique para alternar o provedor do ComplicationSlot"
                       aria-label={`ComplicationSlot: ${compInfo.label} (${compInfo.shortText}). Clique para alternar`}
-                      className={`absolute left-[149px] top-[372px] flex h-[28px] w-[152px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5 transition-all active:scale-95 ${
+                      className={`pointer-events-auto absolute left-[149px] top-[372px] flex h-[28px] w-[152px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5 transition-all active:scale-95 ${
                         isAmbient
                           ? 'border-slate-700/70 bg-transparent text-slate-300'
-                          : 'border-slate-500/35 bg-slate-950/55 text-slate-100 backdrop-blur-sm hover:border-sky-400/70'
+                          : 'border-white/25 bg-white/[0.11] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] backdrop-blur-md hover:border-sky-300/70'
                       }`}
                       data-testid="watch-complication-slot"
                     >
@@ -705,7 +814,62 @@ export function GalaxyWatchSimulator({
 
       {/* Quick Hardware Simulation Bar */}
       <div className="flex w-full flex-col gap-2.5 border-t border-slate-800/80 pt-3.5 text-xs text-slate-400">
-        {state.video.presetId === 'avatar-singularidade' && (
+        {state.watchModel === 'ios-glass-weather' ? (
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 text-xs"
+            data-testid="weather-model-readout"
+          >
+            <span className="text-slate-300">
+              {isAmbient ? 'Always-On:' : isNight ? 'Céu Noturno:' : 'Clima Dinâmico:'}{' '}
+              <strong className="font-medium text-sky-300">
+                {isAmbient
+                  ? 'Puro AMOLED #000000 (AOD)'
+                  : state.weatherAvailable
+                  ? isNight
+                    ? `${getWeatherLabelPt(state.weatherCondition)} (${state.weatherTempC}°C) · ${moonInfo.label} (${moonInfo.illuminationPct}%)`
+                    : `${getWeatherLabelPt(state.weatherCondition)} (${state.weatherTempC}°C)`
+                  : 'Céu Noturno AMOLED (sem sinal)'}
+              </strong>
+            </span>
+            <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+              {isAmbient ? 'alpha=0 · <8% OPR · anti burn-in' : 'Clima 3D 60fps · Crystal Glass · ~6.6 MB RAM'}
+            </span>
+          </div>
+        ) : state.watchModel === 'scarlet-sorceress' ? (
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 text-xs"
+            data-testid="sorceress-model-readout"
+          >
+            <span className="text-slate-300">
+              {isAmbient ? 'Always-On:' : 'Conjuração Ativa:'}{' '}
+              <strong className="font-medium text-rose-300">
+                {isAmbient
+                  ? 'Coroa Escarlate AMOLED (AOD)'
+                  : resolveActiveSorceressSpell(state, avatarGesture, stepPercent, batteryLow).label}
+              </strong>
+            </span>
+            <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+              {isAmbient ? 'alpha=0 · <8% OPR · anti burn-in' : 'Magia 3D 60fps · #000000 AMOLED · ~8.4 MB RAM'}
+            </span>
+          </div>
+        ) : state.watchModel === 'arcane-relic-3d' ? (
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 text-xs"
+            data-testid="arcane-model-readout"
+          >
+            <span className="text-slate-300">
+              {isAmbient ? 'Always-On:' : 'Modo 3D:'}{' '}
+              <strong className="font-medium text-amber-300">
+                {isAmbient
+                  ? 'Sigilo Dourado AMOLED (AOD)'
+                  : resolveActiveArcaneStyle(state, isNight, stepPercent, batteryLow).label}
+              </strong>
+            </span>
+            <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+              {isAmbient ? 'alpha=0 · <8% OPR · anti burn-in' : 'Astrolábio 3D 60fps · #000000 AMOLED · ~7.8 MB RAM'}
+            </span>
+          </div>
+        ) : state.video.presetId === 'avatar-singularidade' ? (
           <div
             className="flex flex-wrap items-center justify-between gap-2 text-xs"
             data-testid="avatar-gesture-readout"
@@ -722,7 +886,7 @@ export function GalaxyWatchSimulator({
                 : `${avatarGesture.reason} · ${avatarGesture.startSec.toFixed(1)}s–${avatarGesture.endSec.toFixed(1)}s (${avatarGesture.playbackRate}×)`}
             </span>
           </div>
-        )}
+        ) : null}
 
         <div className="flex w-full flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-4 tabular-nums">
@@ -742,16 +906,18 @@ export function GalaxyWatchSimulator({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowThumbnailOnly((prev) => !prev)}
-              disabled={isAmbient}
-              aria-pressed={showThumbnailOnly}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              {showThumbnailOnly ? 'Reproduzir Vídeo' : 'Ver Thumbnail'}
-            </button>
+            {state.watchModel === 'avatar-astral' && (
+              <button
+                type="button"
+                onClick={() => setShowThumbnailOnly((prev) => !prev)}
+                disabled={isAmbient}
+                aria-pressed={showThumbnailOnly}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                {showThumbnailOnly ? 'Reproduzir Vídeo' : 'Ver Thumbnail'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onChangeGyro(0, 0)}

@@ -1,5 +1,15 @@
 export type WatchMode = 'INTERACTIVE' | 'AMBIENT';
 
+export type WatchModelId =
+  | 'ios-glass-weather'
+  | 'avatar-astral'
+  | 'scarlet-sorceress'
+  | 'arcane-relic-3d';
+
+export type SorceressSpellMode = 'AUTO' | 'CHAOS_CAST' | 'HEX_VORTEX' | 'ASTRAL_TRANCE';
+
+export type ArcaneStyleMode = 'AUTO' | 'ASTROLABE' | 'SANCTUM';
+
 export type VideoPresetId = 'avatar-singularidade' | 'custom-webp';
 
 export type AvatarGestureId =
@@ -41,10 +51,25 @@ export interface AvatarGestureResolution {
 export type WeatherConditionId =
   | 'CLEAR'
   | 'PARTLY_CLOUDY'
+  | 'DRIZZLE'
   | 'RAIN'
+  | 'STORM'
   | 'THUNDERSTORM'
   | 'FOG'
   | 'WINDY';
+
+export type SkyTimeOfDayMode = 'AUTO' | 'DAY' | 'NIGHT';
+
+export type MoonPhaseId =
+  | 'AUTO'
+  | 'NEW'
+  | 'WAXING_CRESCENT'
+  | 'FIRST_QUARTER'
+  | 'WAXING_GIBBOUS'
+  | 'FULL'
+  | 'WANING_GIBBOUS'
+  | 'LAST_QUARTER'
+  | 'WANING_CRESCENT';
 
 export type ComplicationType = 'SHORT_TEXT' | 'RANGED_VALUE';
 
@@ -74,6 +99,7 @@ export interface VideoAssetConfig {
 }
 
 export interface WatchSensorState {
+  watchModel: WatchModelId;
   mode: WatchMode;
   aodStyle: AodStyleId;
   timeOverrideEnabled: boolean;
@@ -88,9 +114,15 @@ export interface WatchSensorState {
   weatherAvailable: boolean;
   weatherTempC: number;
   weatherCondition: WeatherConditionId;
+  skyTimeOfDay: SkyTimeOfDayMode;
+  moonPhase: MoonPhaseId;
   complicationType: ComplicationType;
   complicationProvider: ComplicationProviderId;
   accentTheme: AccentThemeId;
+  showStepArc: boolean;
+  sorceressSpell: SorceressSpellMode;
+  arcaneStyle: ArcaneStyleMode;
+  playStoreSafeExport: boolean;
   video: VideoAssetConfig;
   packageName: string;
   watchFaceName: string;

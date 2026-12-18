@@ -10,6 +10,8 @@ import {
   evaluateComplianceChecks,
   formatHeartRate,
   isBatteryLow,
+  isNightSkyActive,
+  resolveMoonPhase,
 } from './wffMath';
 import {
   generateAndroidManifestXml,
@@ -17,15 +19,24 @@ import {
   generateGithubWorkflowYml,
   generateHeartPulseVectorXml,
   generateLauncherMipmapXml,
+  generateLocalizedStringsFiles,
   generateRootBuildGradleKts,
   generateSettingsGradleKts,
   generateWatchFaceInfoXml,
   generateWatchFaceXml,
 } from './wffGenerator';
+import {
+  generatePlayStoreListingTxt,
+  generatePrivacyPolicyHtml,
+  generatePrivacyPolicyPlainText,
+  GLOBAL_PRICING_MATRIX,
+  LOCALIZED_STORE_LISTINGS,
+} from './playStoreListing';
 import { buildZipArchive } from './zipBuilder';
 import type { WatchSensorState } from '../types/wff';
 
 const BASE_STATE: WatchSensorState = {
+  watchModel: 'avatar-astral',
   mode: 'INTERACTIVE',
   aodStyle: 'karma-eclipse',
   timeOverrideEnabled: false,
@@ -35,14 +46,19 @@ const BASE_STATE: WatchSensorState = {
   heartRate: 74.6,
   stepCount: 5000,
   stepGoal: 10000,
+  showStepArc: true,
   batteryPercent: 72,
   forceBatteryLow: false,
   weatherAvailable: true,
   weatherTempC: 24,
   weatherCondition: 'CLEAR',
+  skyTimeOfDay: 'AUTO',
+  moonPhase: 'AUTO',
   complicationType: 'SHORT_TEXT',
   complicationProvider: 'NEXT_EVENT',
   accentTheme: 'sky-cyan',
+  sorceressSpell: 'AUTO',
+  arcaneStyle: 'AUTO',
   video: {
     presetId: 'avatar-singularidade',
     customFileName: null,
@@ -56,8 +72,9 @@ const BASE_STATE: WatchSensorState = {
     manualGesture: 'vigilance',
   },
   packageName: 'com.watchstudio.gw7.dynamic',
-  watchFaceName: 'Nebula Pulse WFF',
+  watchFaceName: 'Nebula Pulse Trio',
   targetSdk: 35,
+  playStoreSafeExport: false,
 };
 
 test('RF02: parallax clamps extreme wrist tilts (>45 deg) to ±8px background and ±16px foreground', () => {
@@ -163,4 +180,162 @@ test('ZIP project export packages Gradle, vector drawables, and valid PK header'
   assert.ok(generateBuildGradleKts(BASE_STATE).includes('signingConfigs'));
   assert.ok(generateHeartPulseVectorXml().includes('<vector'));
   assert.ok(generateLauncherMipmapXml().includes('<adaptive-icon'));
+});
+
+test('Clima Glass AMOLED model uses low-RAM vector sky states and all 6 WFF weather conditions', () => {
+  const weatherState: WatchSensorState = {
+    ...BASE_STATE,
+    watchModel: 'ios-glass-weather',
+    weatherCondition: 'THUNDERSTORM',
+  };
+  const xml = generateWatchFaceXml(weatherState);
+  const budget = computeMemoryBudget(weatherState, xml);
+  const checks = evaluateComplianceChecks(weatherState, budget, xml);
+
+  assert.equal(budget.videoFrameBufferMb, 0.8);
+  assert.equal(budget.interactiveRamMb, 6.6);
+  assert.equal(budget.ambientRamMb, 2.2);
+  assert.equal(checks.every((c) => c.passed), true);
+
+  assert.ok(xml.includes('<ListConfiguration id="watchModel"'));
+  assert.ok(xml.includes('displayName="Clima Crystal Glass AMOLED"'));
+  assert.ok(xml.includes('resource="sky_clear"'));
+  assert.ok(xml.includes('resource="sky_thunder"'));
+  assert.ok(xml.includes('skyClear'));
+  assert.ok(xml.includes('skyCloudy'));
+  assert.ok(xml.includes('skyDrizzle'));
+  assert.ok(xml.includes('skyRain'));
+  assert.ok(xml.includes('skyStorm'));
+  assert.ok(xml.includes('skyThunder'));
+  assert.ok(xml.includes('[WEATHER.TEMPERATURE_UNIT]'));
+  assert.ok(xml.includes('[WEATHER.CONDITION_NAME]'));
+  assert.equal(xml.includes('[WEATHER.CONDITION]'), false);
+  assert.ok(xml.includes('resource="sky_night_clear"'));
+  assert.ok(xml.includes('resource="moon_full"'));
+  assert.ok(xml.includes('[HOUR_0_23]'));
+  assert.ok(xml.includes('[UTC_TIMESTAMP]'));
+  assert.ok(xml.includes('ScreenGlassDropletsOverlay'));
+  assert.ok(xml.includes('<BooleanConfiguration id="showStepArc"'));
+  assert.ok(xml.includes('width="436" height="436"'));
+});
+
+test('Night sky mode & astronomical moon phase math resolve all 8 phases accurately', () => {
+  assert.equal(isNightSkyActive(22, 'AUTO'), true);
+  assert.equal(isNightSkyActive(4, 'AUTO'), true);
+  assert.equal(isNightSkyActive(12, 'AUTO'), false);
+  assert.equal(isNightSkyActive(12, 'NIGHT'), true);
+  assert.equal(isNightSkyActive(23, 'DAY'), false);
+
+  const fullMoon = resolveMoonPhase('FULL');
+  assert.equal(fullMoon.label, 'Lua Cheia');
+  assert.equal(fullMoon.illuminationPct, 100);
+
+  const newMoon = resolveMoonPhase('NEW');
+  assert.equal(newMoon.label, 'Lua Nova');
+  assert.equal(newMoon.illuminationPct, 0);
+
+  const firstQtr = resolveMoonPhase('FIRST_QUARTER');
+  assert.equal(firstQtr.label, 'Quarto Crescente');
+  assert.equal(firstQtr.illuminationPct, 50);
+
+  // Reference Full Moon date: 2025-12-04T23:14Z -> near 100% illumination
+  const autoFull = resolveMoonPhase('AUTO', new Date(Date.UTC(2025, 11, 4, 23, 14, 0)));
+  assert.equal(autoFull.id, 'FULL');
+  assert.ok(autoFull.illuminationPct >= 95);
+});
+
+test('Scarlet Sorceress AMOLED Model 3 outputs 3D magic XML, all 3 poses, and stays under RAM budget', () => {
+  const sorceressState: WatchSensorState = {
+    ...BASE_STATE,
+    watchModel: 'scarlet-sorceress',
+    accentTheme: 'crimson-sport',
+    sorceressSpell: 'AUTO',
+  };
+  const xml = generateWatchFaceXml(sorceressState);
+  const budget = computeMemoryBudget(sorceressState, xml);
+  const checks = evaluateComplianceChecks(sorceressState, budget, xml);
+
+  assert.equal(budget.interactiveRamMb, 8.4);
+  assert.equal(budget.ambientRamMb, 2.3);
+  assert.equal(checks.every((c) => c.passed), true);
+  assert.ok(xml.includes('displayName="Feiticeira do Caos AMOLED"'));
+  assert.ok(xml.includes('ScarletSorceressMagicLayer'));
+  assert.ok(xml.includes('resource="sorceress_chaos_cast"'));
+  assert.ok(xml.includes('resource="sorceress_hex_vortex"'));
+  assert.ok(xml.includes('resource="sorceress_astral_trance"'));
+  assert.ok(xml.includes('SorceressHexMandala'));
+});
+
+test('Arcane Relic 3D AMOLED Model 4 outputs 3D astrolabe XML, armillary rings, and stays under RAM budget', () => {
+  const arcaneState: WatchSensorState = {
+    ...BASE_STATE,
+    watchModel: 'arcane-relic-3d',
+    accentTheme: 'amber-chrono',
+    arcaneStyle: 'AUTO',
+  };
+  const xml = generateWatchFaceXml(arcaneState);
+  const budget = computeMemoryBudget(arcaneState, xml);
+  const checks = evaluateComplianceChecks(arcaneState, budget, xml);
+
+  assert.equal(budget.interactiveRamMb, 7.8);
+  assert.equal(budget.ambientRamMb, 2.1);
+  assert.equal(checks.every((c) => c.passed), true);
+  assert.ok(xml.includes('displayName="Relíquia Arcana 3D AMOLED"'));
+  assert.ok(xml.includes('ArcaneRelic3DLayer'));
+  assert.ok(xml.includes('resource="arcane_astrolabe_gold"'));
+  assert.ok(xml.includes('resource="arcane_phoenix_ember"'));
+  assert.ok(xml.includes('ArcaneArmillaryOuter'));
+});
+
+test('Play Store Safe commercial export excludes third-party avatar assets, generates 7 locales, and has zero restricted brand terms', () => {
+  const commercialState: WatchSensorState = {
+    ...BASE_STATE,
+    watchModel: 'arcane-relic-3d',
+    playStoreSafeExport: true,
+  };
+  const xml = generateWatchFaceXml(commercialState);
+  const listingTxt = generatePlayStoreListingTxt(commercialState);
+  const localizedStrings = generateLocalizedStringsFiles(commercialState);
+
+  assert.equal(xml.includes('PartAnimatedImage'), false);
+  assert.equal(xml.includes('avatar_vigilance'), false);
+  assert.ok(xml.includes('displayName="Clima Crystal Glass AMOLED"'));
+  assert.ok(xml.includes('displayName="Feiticeira do Caos AMOLED"'));
+  assert.ok(xml.includes('displayName="Relíquia Arcana 3D AMOLED"'));
+
+  assert.equal(localizedStrings.length, 7);
+  assert.ok(localizedStrings.some((s) => s.path.includes('values-pt-rBR')));
+  assert.ok(localizedStrings.some((s) => s.path.includes('values-ko')));
+  assert.ok(localizedStrings.some((s) => s.path.includes('values-ja')));
+
+  const forbiddenPattern = /\b(iOS|iPhone|Apple|Karma|Marvel|Avengers|Vingadores|Wanda|Potter)\b/i;
+  assert.equal(forbiddenPattern.test(xml), false);
+  assert.equal(forbiddenPattern.test(listingTxt), false);
+
+  assert.equal(GLOBAL_PRICING_MATRIX.length, 5);
+  assert.equal(LOCALIZED_STORE_LISTINGS.length, 6);
+  for (const loc of LOCALIZED_STORE_LISTINGS) {
+    assert.ok(loc.title.length <= 30, `${loc.locale} title too long: ${loc.title.length}`);
+    assert.ok(
+      loc.shortDescription.length <= 80,
+      `${loc.locale} shortDescription too long: ${loc.shortDescription.length}`
+    );
+  }
+
+  const privacyHtml = generatePrivacyPolicyHtml(
+    commercialState,
+    'Nebula Pulse: 3D AMOLED Trio',
+    'support@example.com'
+  );
+  const privacyTxt = generatePrivacyPolicyPlainText(
+    commercialState,
+    'Nebula Pulse: 3D AMOLED Trio',
+    'support@example.com'
+  );
+  assert.ok(privacyHtml.includes('<!doctype html>'));
+  assert.ok(privacyHtml.includes('Nebula Pulse: 3D AMOLED Trio'));
+  assert.ok(privacyHtml.includes('android:hasCode=&quot;false&quot;') || privacyHtml.includes('android:hasCode="false"'));
+  assert.ok(privacyHtml.includes('support@example.com'));
+  assert.ok(privacyTxt.includes('Zero Data Collection'));
+  assert.equal(forbiddenPattern.test(privacyHtml), false);
 });

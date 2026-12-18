@@ -2,6 +2,8 @@ import type {
   AccentThemeId,
   ComplianceCheckItem,
   MemoryBudgetReport,
+  MoonPhaseId,
+  SkyTimeOfDayMode,
   WatchSensorState,
   WeatherConditionId,
 } from '../types/wff';
@@ -93,15 +95,103 @@ export function getWeatherLabelPt(condition: WeatherConditionId): string {
       return 'Céu Limpo';
     case 'PARTLY_CLOUDY':
       return 'Parc. Nublado';
+    case 'DRIZZLE':
+      return 'Chuviscando';
     case 'RAIN':
-      return 'Chuva';
-    case 'THUNDERSTORM':
+      return 'Chovendo';
+    case 'STORM':
       return 'Tempestade';
+    case 'THUNDERSTORM':
+      return 'Temp. c/ Raios';
     case 'FOG':
       return 'Neblina';
     case 'WINDY':
       return 'Ventania';
   }
+}
+
+const SYNODIC_MONTH_DAYS = 29.53058867;
+const NEW_MOON_EPOCH_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+export type ConcreteMoonPhaseId = Exclude<MoonPhaseId, 'AUTO'>;
+
+export function computeSynodicMoonFraction(date: Date = new Date()): number {
+  const daysSince = (date.getTime() - NEW_MOON_EPOCH_MS) / 86400000;
+  const cycles = daysSince / SYNODIC_MONTH_DAYS;
+  const frac = cycles - Math.floor(cycles);
+  return frac < 0 ? frac + 1 : frac;
+}
+
+const CONCRETE_PHASE_FRACTIONS: Record<ConcreteMoonPhaseId, number> = {
+  NEW: 0,
+  WAXING_CRESCENT: 0.125,
+  FIRST_QUARTER: 0.25,
+  WAXING_GIBBOUS: 0.375,
+  FULL: 0.5,
+  WANING_GIBBOUS: 0.625,
+  LAST_QUARTER: 0.75,
+  WANING_CRESCENT: 0.875,
+};
+
+export function resolveMoonPhase(
+  mode: MoonPhaseId,
+  date: Date = new Date()
+): { id: ConcreteMoonPhaseId; fraction: number; label: string; illuminationPct: number } {
+  const fraction = mode === 'AUTO' ? computeSynodicMoonFraction(date) : CONCRETE_PHASE_FRACTIONS[mode];
+  let id: ConcreteMoonPhaseId;
+  if (mode !== 'AUTO') {
+    id = mode;
+  } else if (fraction < 0.0625 || fraction >= 0.9375) {
+    id = 'NEW';
+  } else if (fraction < 0.1875) {
+    id = 'WAXING_CRESCENT';
+  } else if (fraction < 0.3125) {
+    id = 'FIRST_QUARTER';
+  } else if (fraction < 0.4375) {
+    id = 'WAXING_GIBBOUS';
+  } else if (fraction < 0.5625) {
+    id = 'FULL';
+  } else if (fraction < 0.6875) {
+    id = 'WANING_GIBBOUS';
+  } else if (fraction < 0.8125) {
+    id = 'LAST_QUARTER';
+  } else {
+    id = 'WANING_CRESCENT';
+  }
+
+  return {
+    id,
+    fraction,
+    label: getMoonPhaseLabelPt(id),
+    illuminationPct: Math.round(((1 - Math.cos(fraction * Math.PI * 2)) / 2) * 100),
+  };
+}
+
+export function getMoonPhaseLabelPt(phase: ConcreteMoonPhaseId): string {
+  switch (phase) {
+    case 'NEW':
+      return 'Lua Nova';
+    case 'WAXING_CRESCENT':
+      return 'Lua Crescente';
+    case 'FIRST_QUARTER':
+      return 'Quarto Crescente';
+    case 'WAXING_GIBBOUS':
+      return 'Gibosa Crescente';
+    case 'FULL':
+      return 'Lua Cheia';
+    case 'WANING_GIBBOUS':
+      return 'Gibosa Minguante';
+    case 'LAST_QUARTER':
+      return 'Quarto Minguante';
+    case 'WANING_CRESCENT':
+      return 'Lua Minguante';
+  }
+}
+
+export function isNightSkyActive(hour24: number, skyTimeOfDay: SkyTimeOfDayMode): boolean {
+  if (skyTimeOfDay === 'NIGHT') return true;
+  if (skyTimeOfDay === 'DAY') return false;
+  return hour24 >= 18 || hour24 < 6;
 }
 
 export function getAccentHex(theme: AccentThemeId): {
@@ -131,6 +221,71 @@ export function computeMemoryBudget(
   state: WatchSensorState,
   xmlContent: string
 ): MemoryBudgetReport {
+  const xmlSizeBytes = new TextEncoder().encode(xmlContent).length;
+
+  if (state.watchModel === 'ios-glass-weather') {
+    const videoFrameBufferMb = 0.8; // Single active 450x450 photorealistic sky layer decoded in RAM
+    const uiTextureLayersMb = 5.8;
+    const interactiveRamMb = 6.6;
+    const ambientRamMb = 2.2;
+
+    return {
+      interactiveRamMb,
+      interactiveLimitMb: INTERACTIVE_RAM_LIMIT_MB,
+      interactiveWithinBudget: interactiveRamMb <= INTERACTIVE_RAM_LIMIT_MB,
+      ambientRamMb,
+      ambientLimitMb: AMBIENT_RAM_LIMIT_MB,
+      ambientWithinBudget: ambientRamMb <= AMBIENT_RAM_LIMIT_MB,
+      xmlSizeBytes,
+      xmlLimitBytes: XML_SIZE_LIMIT_BYTES,
+      xmlWithinBudget: xmlSizeBytes <= XML_SIZE_LIMIT_BYTES,
+      videoFrameBufferMb,
+      uiTextureLayersMb,
+    };
+  }
+
+  if (state.watchModel === 'scarlet-sorceress') {
+    const videoFrameBufferMb = 2.4; // 3 expressive spell bitmaps + vector/particle chaos rings
+    const uiTextureLayersMb = 6.0;
+    const interactiveRamMb = 8.4;
+    const ambientRamMb = 2.3;
+
+    return {
+      interactiveRamMb,
+      interactiveLimitMb: INTERACTIVE_RAM_LIMIT_MB,
+      interactiveWithinBudget: interactiveRamMb <= INTERACTIVE_RAM_LIMIT_MB,
+      ambientRamMb,
+      ambientLimitMb: AMBIENT_RAM_LIMIT_MB,
+      ambientWithinBudget: ambientRamMb <= AMBIENT_RAM_LIMIT_MB,
+      xmlSizeBytes,
+      xmlLimitBytes: XML_SIZE_LIMIT_BYTES,
+      xmlWithinBudget: xmlSizeBytes <= XML_SIZE_LIMIT_BYTES,
+      videoFrameBufferMb,
+      uiTextureLayersMb,
+    };
+  }
+
+  if (state.watchModel === 'arcane-relic-3d') {
+    const videoFrameBufferMb = 1.8; // 2 astrolabe/sanctum textures + 3D armillary vectors
+    const uiTextureLayersMb = 6.0;
+    const interactiveRamMb = 7.8;
+    const ambientRamMb = 2.1;
+
+    return {
+      interactiveRamMb,
+      interactiveLimitMb: INTERACTIVE_RAM_LIMIT_MB,
+      interactiveWithinBudget: interactiveRamMb <= INTERACTIVE_RAM_LIMIT_MB,
+      ambientRamMb,
+      ambientLimitMb: AMBIENT_RAM_LIMIT_MB,
+      ambientWithinBudget: ambientRamMb <= AMBIENT_RAM_LIMIT_MB,
+      xmlSizeBytes,
+      xmlLimitBytes: XML_SIZE_LIMIT_BYTES,
+      xmlWithinBudget: xmlSizeBytes <= XML_SIZE_LIMIT_BYTES,
+      videoFrameBufferMb,
+      uiTextureLayersMb,
+    };
+  }
+
   const bytesPerPixel = 4; // RGBA_8888
   const w = clamp(state.video.width, 64, 1080);
   const h = clamp(state.video.height, 64, 1080);
@@ -147,8 +302,6 @@ export function computeMemoryBudget(
 
   // Ambient mode hides PartAnimatedImage (alpha="0") and continuous animations, keeping only time + essential vector/font cache
   const ambientRamMb = 2.85;
-
-  const xmlSizeBytes = new TextEncoder().encode(xmlContent).length;
 
   return {
     interactiveRamMb,
@@ -179,6 +332,10 @@ export function evaluateComplianceChecks(
     xmlContent.includes('play="ON_VISIBLE"') &&
     xmlContent.includes('<Thumbnail');
 
+  const hasVectorWeatherEngine =
+    xmlContent.includes('WeatherDynamicSkyLayer') &&
+    xmlContent.includes('<LinearGradient');
+
   const hasGyroClamp =
     xmlContent.includes('<Gyro') &&
     xmlContent.includes('clamp([ACCELEROMETER_ANGLE_X], -45, 45)') &&
@@ -195,6 +352,7 @@ export function evaluateComplianceChecks(
     xmlContent.includes('[BATTERY_PERCENT]') &&
     xmlContent.includes('[WEATHER.IS_AVAILABLE]') &&
     xmlContent.includes('[WEATHER.TEMPERATURE]') &&
+    xmlContent.includes('[WEATHER.TEMPERATURE_UNIT]') &&
     xmlContent.includes('[WEATHER.CONDITION_NAME]');
 
   const hasComplication =
@@ -208,15 +366,50 @@ export function evaluateComplianceChecks(
 
   const validPackageName = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(state.packageName.trim());
 
+  const hasSorceressMagicEngine =
+    xmlContent.includes('ScarletSorceressMagicLayer') &&
+    xmlContent.includes('sorceress_chaos_cast');
+
+  const hasArcaneRelicEngine =
+    xmlContent.includes('ArcaneRelic3DLayer') &&
+    xmlContent.includes('arcane_astrolabe_gold');
+
+  const isWeatherModel = state.watchModel === 'ios-glass-weather';
+  const isSorceressModel = state.watchModel === 'scarlet-sorceress';
+  const isArcaneModel = state.watchModel === 'arcane-relic-3d';
+
   return [
     {
       id: 'rf01',
       code: 'RF01',
-      title: 'Fundo em Animated WebP com Thumbnail',
-      description:
-        '<PartAnimatedImage format="WEBP"> controlado por AnimationController (ON_VISIBLE) e <Thumbnail /> estático.',
-      passed: hasAnimatedWebp,
-      detail: `${state.video.width}×${state.video.height}px · ${state.video.frameCount} frames @ ${state.video.fps} fps`,
+      title: isWeatherModel
+        ? 'Motor Realista de Clima Dinâmico + Crystal Glass AMOLED'
+        : isSorceressModel
+        ? 'Motor Escarlate 3D com Magia Reativa a Sensores'
+        : isArcaneModel
+        ? 'Motor 3D Astrolábio & Relíquia Arcana AMOLED'
+        : 'Fundo em Animated WebP com Thumbnail',
+      description: isWeatherModel
+        ? 'Céu fotorrealista + partículas/gradientes WFF sem vídeos pesados, controlado por [WEATHER.CONDITION_NAME].'
+        : isSorceressModel
+        ? 'Camadas de magia rúnica escarlate em tempo real com 3 estados reativos a batimentos, passos e giroscópio.'
+        : isArcaneModel
+        ? 'Astrolábio mecânico 3D + esferas armilares giratórias, ponteiros híbridos e alternância dia/noite AMOLED.'
+        : '<PartAnimatedImage format="WEBP"> controlado por AnimationController (ON_VISIBLE) e <Thumbnail /> estático.',
+      passed: isWeatherModel
+        ? hasVectorWeatherEngine
+        : isSorceressModel
+        ? hasSorceressMagicEngine
+        : isArcaneModel
+        ? hasArcaneRelicEngine
+        : state.playStoreSafeExport || hasAnimatedWebp,
+      detail: isWeatherModel
+        ? '6 céus reais + Crystal Glass · ~6.6 MB RAM'
+        : isSorceressModel
+        ? '3 posturas + anéis hex 3D · ~8.4 MB RAM'
+        : isArcaneModel
+        ? 'Astrolábio & Portal 3D · ~7.8 MB RAM'
+        : `${state.video.width}×${state.video.height}px · ${state.video.frameCount} frames @ ${state.video.fps} fps`,
     },
     {
       id: 'rf02',

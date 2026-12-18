@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, Download } from 'lucide-react';
+import skyThunderImg from '../assets/images/weather_sky_thunder_1797513782439.jpg';
 import type {
   ComplianceCheckItem,
   MemoryBudgetReport,
@@ -42,6 +43,75 @@ export function ComplianceAuditView({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const finishDownload = () => {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'play-store-icon-512-wog4.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    };
+
+    if (state.watchModel === 'ios-glass-weather') {
+      const thunderImg = new Image();
+      thunderImg.crossOrigin = 'anonymous';
+      thunderImg.onload = () => {
+        ctx.clearRect(0, 0, 512, 512);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(256, 256, 240, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.drawImage(thunderImg, 16, 16, 480, 480);
+
+        const skyVignette = ctx.createLinearGradient(256, 16, 256, 496);
+        skyVignette.addColorStop(0, 'rgba(0, 0, 0, 0.08)');
+        skyVignette.addColorStop(0.65, 'rgba(0, 0, 0, 0.72)');
+        skyVignette.addColorStop(0.92, '#000000');
+        ctx.fillStyle = skyVignette;
+        ctx.fillRect(16, 16, 480, 480);
+
+        // Clear Frosted Crystal Glass Card in lower-middle third so lightning sky shines above
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(112, 232, 288, 114, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 74px sans-serif';
+        ctx.fillText('10:08', 256, 312);
+
+        ctx.fillStyle = '#E0F2FE';
+        ctx.font = '600 22px sans-serif';
+        ctx.fillText(`${state.weatherTempC}°C · Temp. c/ Raios`, 256, 78);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '600 20px monospace';
+        ctx.fillText('75 BPM · AMOLED', 256, 382);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(256, 256, 236, 0, Math.PI * 2);
+        ctx.strokeStyle = accent.primary;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        finishDownload();
+      };
+      thunderImg.src = skyThunderImg;
+      return;
+    }
+
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
@@ -76,17 +146,7 @@ export function ComplianceAuditView({
       ctx.lineWidth = 8;
       ctx.stroke();
 
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'play-store-icon-512-wog4.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      }, 'image/png');
+      finishDownload();
     };
     img.src = '/assets/wff/bg_thumbnail.png';
   };
@@ -133,8 +193,13 @@ export function ComplianceAuditView({
                 />
               </div>
               <p className="mt-1.5 text-xs text-slate-400 tabular-nums">
-                Buffer WebP ({state.video.frameCount} quadros @ {state.video.width}×{state.video.height}):{' '}
-                {budget.videoFrameBufferMb.toFixed(1)} MB · Camadas UI: {budget.uiTextureLayersMb} MB
+                {state.watchModel === 'ios-glass-weather'
+                  ? `Céu fotorrealista ativo (0.8 MB) · Camadas UI + Glass: ${budget.uiTextureLayersMb} MB`
+                  : state.watchModel === 'scarlet-sorceress'
+                  ? `Arte Feiticeira + Anéis Hex 3D (${budget.videoFrameBufferMb.toFixed(1)} MB) · Camadas UI AMOLED: ${budget.uiTextureLayersMb} MB`
+                  : state.watchModel === 'arcane-relic-3d'
+                  ? `Astrolábio & Portal 3D (${budget.videoFrameBufferMb.toFixed(1)} MB) · Ponteiros + UI AMOLED: ${budget.uiTextureLayersMb} MB`
+                  : `Buffer WebP (${state.video.frameCount} quadros @ ${state.video.width}×${state.video.height}): ${budget.videoFrameBufferMb.toFixed(1)} MB · Camadas UI: ${budget.uiTextureLayersMb} MB`}
               </p>
             </div>
 
@@ -261,6 +326,23 @@ export function ComplianceAuditView({
               </div>
             </div>
           </div>
+
+          <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs">
+            <input
+              type="checkbox"
+              checked={state.playStoreSafeExport}
+              onChange={(e) => onUpdate({ playStoreSafeExport: e.target.checked })}
+              className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-slate-900 text-emerald-400"
+            />
+            <div>
+              <span className="block font-semibold text-emerald-200">
+                Pacote Comercial Play Store (100% Autoral — 3 Modelos AMOLED)
+              </span>
+              <span className="mt-0.5 block leading-relaxed text-slate-300">
+                Exporta apenas os 3 mostradores autorais (Clima Crystal Glass, Feiticeira do Caos e Relíquia Arcana 3D) com zero termos de marcas de terceiros e 7 idiomas Android embutidos.
+              </span>
+            </div>
+          </label>
         </section>
       </div>
 

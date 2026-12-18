@@ -16,18 +16,35 @@ import {
   generateLauncherBackgroundXml,
   generateLauncherForegroundXml,
   generateLauncherMipmapXml,
+  generateLocalizedStringsFiles,
   generateRootBuildGradleKts,
   generateSettingsGradleKts,
-  generateStringsXml,
   generateWatchFaceInfoXml,
   generateWatchFaceXml,
 } from './utils/wffGenerator';
+import {
+  generatePlayStoreListingTxt,
+  generatePrivacyPolicyHtml,
+} from './utils/playStoreListing';
 import { buildZipArchive, type ZipEntryInput } from './utils/zipBuilder';
 import { GalaxyWatchSimulator } from './components/GalaxyWatchSimulator';
 import { SensorControlPanel } from './components/SensorControlPanel';
 import { WffCodeInspector } from './components/WffCodeInspector';
 import { ComplianceAuditView } from './components/ComplianceAuditView';
 import { AdbDeployGuideView } from './components/AdbDeployGuideView';
+import skyClearImg from './assets/images/weather_sky_clear_1797513779919.jpg';
+import skyCloudyImg from './assets/images/weather_sky_cloudy_1797513780339.jpg';
+import skyDrizzleImg from './assets/images/weather_sky_drizzle_1797513781486.jpg';
+import skyRainImg from './assets/images/weather_sky_rain_1797513781604.jpg';
+import skyStormImg from './assets/images/weather_sky_storm_1797513781638.jpg';
+import skyThunderImg from './assets/images/weather_sky_thunder_1797513782439.jpg';
+import skyNightClearImg from './assets/images/weather_sky_night_clear_1797514540280.jpg';
+import moonFullDiscImg from './assets/images/moon_full_disc_1797514539750.jpg';
+import sorceressChaosCastImg from './assets/images/sorceress_chaos_cast_1797515486439.jpg';
+import sorceressHexVortexImg from './assets/images/sorceress_hex_vortex_1797515486028.jpg';
+import sorceressAstralTranceImg from './assets/images/sorceress_astral_trance_1797515486746.jpg';
+import arcaneAstrolabeImg from './assets/images/arcane_astrolabe_gold_1797518052737.jpg';
+import arcaneSanctumImg from './assets/images/arcane_phoenix_ember_1797518053727.jpg';
 
 type StudioTabId = 'simulator' | 'code' | 'compliance' | 'deploy';
 
@@ -48,6 +65,7 @@ const TAP_CYCLE_GESTURES: AvatarGestureId[] = [
 ];
 
 const INITIAL_STATE: WatchSensorState = {
+  watchModel: 'arcane-relic-3d',
   mode: 'INTERACTIVE',
   aodStyle: 'karma-eclipse',
   timeOverrideEnabled: false,
@@ -62,9 +80,14 @@ const INITIAL_STATE: WatchSensorState = {
   weatherAvailable: true,
   weatherTempC: 24,
   weatherCondition: 'CLEAR',
+  skyTimeOfDay: 'AUTO',
+  moonPhase: 'AUTO',
   complicationType: 'SHORT_TEXT',
   complicationProvider: 'NEXT_EVENT',
-  accentTheme: 'sky-cyan',
+  accentTheme: 'amber-chrono',
+  showStepArc: true,
+  sorceressSpell: 'AUTO',
+  arcaneStyle: 'AUTO',
   video: {
     presetId: 'avatar-singularidade',
     customFileName: null,
@@ -78,8 +101,9 @@ const INITIAL_STATE: WatchSensorState = {
     manualGesture: 'vigilance',
   },
   packageName: 'com.watchstudio.gw7.dynamic',
-  watchFaceName: 'Nebula Pulse WFF',
+  watchFaceName: 'Nebula Pulse Trio',
   targetSdk: 35,
+  playStoreSafeExport: true,
 };
 
 export default function App() {
@@ -230,11 +254,14 @@ export default function App() {
         { path: 'app/src/main/AndroidManifest.xml', content: generateAndroidManifestXml(state) },
         { path: 'app/src/main/res/raw/watchface.xml', content: watchFaceXml },
         { path: 'app/src/main/res/xml/watch_face_info.xml', content: generateWatchFaceInfoXml() },
-        { path: 'app/src/main/res/values/strings.xml', content: generateStringsXml(state) },
+        ...generateLocalizedStringsFiles(state),
         { path: 'app/src/main/res/drawable/ic_heart_pulse.xml', content: generateHeartPulseVectorXml() },
         { path: 'app/src/main/res/drawable/ic_launcher_background.xml', content: generateLauncherBackgroundXml() },
         { path: 'app/src/main/res/drawable/ic_launcher_foreground.xml', content: generateLauncherForegroundXml() },
         { path: 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml', content: generateLauncherMipmapXml() },
+        { path: 'PLAY_STORE_LISTING_GLOBAL.txt', content: generatePlayStoreListingTxt(state) },
+        { path: 'docs/index.html', content: generatePrivacyPolicyHtml(state) },
+        { path: 'docs/privacy.html', content: generatePrivacyPolicyHtml(state) },
         { path: 'README_ADB.txt', content: generateAdbReadme(state) },
       ];
 
@@ -250,20 +277,35 @@ export default function App() {
 
       const assetQueue: { url: string; zipPath: string }[] = [
         { url: '/assets/wff/bg_thumbnail.png', zipPath: 'app/src/main/res/drawable-nodpi/bg_thumbnail.png' },
+        { url: skyClearImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_clear.jpg' },
+        { url: skyCloudyImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_cloudy.jpg' },
+        { url: skyDrizzleImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_drizzle.jpg' },
+        { url: skyRainImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_rain.jpg' },
+        { url: skyStormImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_storm.jpg' },
+        { url: skyThunderImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_thunder.jpg' },
+        { url: skyNightClearImg, zipPath: 'app/src/main/res/drawable-nodpi/sky_night_clear.jpg' },
+        { url: moonFullDiscImg, zipPath: 'app/src/main/res/drawable-nodpi/moon_full.jpg' },
+        { url: sorceressChaosCastImg, zipPath: 'app/src/main/res/drawable-nodpi/sorceress_chaos_cast.jpg' },
+        { url: sorceressHexVortexImg, zipPath: 'app/src/main/res/drawable-nodpi/sorceress_hex_vortex.jpg' },
+        { url: sorceressAstralTranceImg, zipPath: 'app/src/main/res/drawable-nodpi/sorceress_astral_trance.jpg' },
+        { url: arcaneAstrolabeImg, zipPath: 'app/src/main/res/drawable-nodpi/arcane_astrolabe_gold.jpg' },
+        { url: arcaneSanctumImg, zipPath: 'app/src/main/res/drawable-nodpi/arcane_phoenix_ember.jpg' },
       ];
 
-      if (state.video.presetId === 'avatar-singularidade') {
-        assetQueue.push(
-          { url: '/assets/wff/avatar_vigilance.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_vigilance.webp' },
-          { url: '/assets/wff/avatar_energy_strike.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_energy_strike.webp' },
-          { url: '/assets/wff/avatar_lotus_meditation.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_lotus_meditation.webp' },
-          { url: '/assets/wff/avatar_orbital_vortex.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_orbital_vortex.webp' }
-        );
-      } else if (state.video.customPreviewUrl) {
-        assetQueue.push({
-          url: state.video.customPreviewUrl,
-          zipPath: `app/src/main/res/drawable-nodpi/bg_${state.video.presetId.replace(/-/g, '_')}.webp`,
-        });
+      if (!state.playStoreSafeExport) {
+        if (state.video.presetId === 'avatar-singularidade' || watchFaceXml.includes('avatar_vigilance')) {
+          assetQueue.push(
+            { url: '/assets/wff/avatar_vigilance.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_vigilance.webp' },
+            { url: '/assets/wff/avatar_energy_strike.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_energy_strike.webp' },
+            { url: '/assets/wff/avatar_lotus_meditation.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_lotus_meditation.webp' },
+            { url: '/assets/wff/avatar_orbital_vortex.webp', zipPath: 'app/src/main/res/drawable-nodpi/avatar_orbital_vortex.webp' }
+          );
+        } else if (state.video.customPreviewUrl) {
+          assetQueue.push({
+            url: state.video.customPreviewUrl,
+            zipPath: `app/src/main/res/drawable-nodpi/bg_${state.video.presetId.replace(/-/g, '_')}.webp`,
+          });
+        }
       }
 
       const binaries = await Promise.all(

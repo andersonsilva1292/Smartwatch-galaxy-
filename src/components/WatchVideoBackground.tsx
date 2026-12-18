@@ -175,7 +175,7 @@ export function WatchVideoBackground({
           {/* Instant high-res poster underneath so the avatar is immediately visible while streaming */}
           <img
             src={AVATAR_POSTER_SRC}
-            alt="Avatar Dark Star Karma"
+            alt="Avatar Singularidade Astral"
             className="absolute inset-0 h-full w-full object-cover transition-[object-position,transform] duration-500 ease-out"
             style={{
               objectPosition,

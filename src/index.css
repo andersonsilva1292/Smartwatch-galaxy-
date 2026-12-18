@@ -111,13 +111,134 @@
   animation: wff-mote-float var(--mote-duration, 3.4s) ease-in-out infinite;
 }
 
+@keyframes wff-sun-rays {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wff-sun-rays {
+  animation: wff-sun-rays 28s linear infinite;
+}
+
+@keyframes wff-sun-flare {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-wff-sun-flare {
+  animation: wff-sun-flare 4.5s ease-in-out infinite;
+}
+
+@keyframes wff-cloud-drift {
+  0%, 100% {
+    transform: translate3d(-18px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(20px, 3px, 0px);
+  }
+}
+
+.animate-wff-cloud-slow {
+  animation: wff-cloud-drift 16s ease-in-out infinite;
+}
+
+.animate-wff-cloud-fast {
+  animation: wff-cloud-drift 9s ease-in-out infinite reverse;
+}
+
+@keyframes wff-rain-fall {
+  0% {
+    transform: translate3d(0px, -130px, 0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0px, 260px, 0px);
+    opacity: 0;
+  }
+}
+
+.animate-wff-rain {
+  animation: wff-rain-fall var(--rain-duration, 0.9s) linear infinite;
+}
+
+@keyframes wff-splash-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-wff-splash {
+  animation: wff-splash-ring var(--splash-duration, 1.3s) ease-out infinite;
+}
+
+@keyframes wff-lightning-sky {
+  0%, 44%, 49%, 52%, 82%, 85%, 100% {
+    opacity: 0;
+  }
+  45%, 83% {
+    opacity: 0.85;
+  }
+  47% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-wff-lightning-sky {
+  animation: wff-lightning-sky 4.8s linear infinite;
+}
+
+@keyframes wff-lightning-bolt {
+  0%, 44%, 48.5%, 52.5%, 81.5%, 85.5%, 100% {
+    opacity: 0;
+  }
+  45%, 50%, 83% {
+    opacity: 1;
+  }
+}
+
+.animate-wff-lightning-bolt {
+  animation: wff-lightning-bolt 4.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wff-heartbeat,
   .animate-wff-orbital-spin,
   .animate-wff-orbital-reverse,
   .animate-wff-touch-ripple,
   .animate-wff-gesture-flash,
-  .animate-wff-mote {
+  .animate-wff-mote,
+  .animate-wff-sun-rays,
+  .animate-wff-sun-flare,
+  .animate-wff-cloud-slow,
+  .animate-wff-cloud-fast,
+  .animate-wff-rain,
+  .animate-wff-splash,
+  .animate-wff-lightning-sky,
+  .animate-wff-lightning-bolt {
     animation: none;
   }
 }

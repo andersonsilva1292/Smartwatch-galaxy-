@@ -26,12 +26,31 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
   const provider = defaultProviderMap[state.complicationProvider] ?? 'NEXT_EVENT';
   const previewTime = state.timeOverrideEnabled ? state.customTime : '10:08:32';
 
+  const safeMode = state.playStoreSafeExport;
+  const sorceressOptionId = safeMode ? '1' : '2';
+  const arcaneOptionId = safeMode ? '2' : '3';
+  const defaultModelId =
+    state.watchModel === 'ios-glass-weather'
+      ? '0'
+      : state.watchModel === 'avatar-astral'
+      ? safeMode
+        ? '0'
+        : '1'
+      : state.watchModel === 'scarlet-sorceress'
+      ? sorceressOptionId
+      : arcaneOptionId;
+
   return `<?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL" />
   <Metadata key="PREVIEW_TIME" value="${escapeXmlAttr(previewTime)}" />
 
   <UserConfigurations>
+    <ListConfiguration id="watchModel" displayName="Modelo do Mostrador" defaultValue="${defaultModelId}">
+      <ListOption id="0" displayName="Clima Crystal Glass AMOLED" />
+      ${safeMode ? '' : '<ListOption id="1" displayName="Avatar Astral" />\n      '}<ListOption id="${sorceressOptionId}" displayName="Feiticeira do Caos AMOLED" />
+      <ListOption id="${arcaneOptionId}" displayName="Relíquia Arcana 3D AMOLED" />
+    </ListConfiguration>
     <ColorConfiguration id="accentColor" displayName="Cor de Destaque" defaultValue="0">
       <ColorOption id="0" displayName="Azul Orbital" colors="#ff38bdf8 #ff0284c7" />
       <ColorOption id="1" displayName="Verde Vital" colors="#ff34d399 #ff059669" />
@@ -39,17 +58,466 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
       <ColorOption id="3" displayName="Rubi Esporte" colors="#fffb7185 #ffe11d48" />
     </ColorConfiguration>
     <BooleanConfiguration id="showSeconds" displayName="Exibir Segundos" defaultValue="TRUE" />
+    <BooleanConfiguration id="showStepArc" displayName="Arco de Passos na Borda" defaultValue="${
+      state.showStepArc ? 'TRUE' : 'FALSE'
+    }" />
     <ListConfiguration id="aodStyle" displayName="Estilo Always-On (AOD)" defaultValue="${
       state.aodStyle === 'karma-eclipse' ? '0' : state.aodStyle === 'orbital-ring' ? '1' : '2'
     }">
-      <ListOption id="0" displayName="Eclipse Karma" />
+      <ListOption id="0" displayName="Eclipse Astral" />
       <ListOption id="1" displayName="Anel Singularidade" />
       <ListOption id="2" displayName="Puro AMOLED" />
     </ListConfiguration>
   </UserConfigurations>
 
   <Scene backgroundColor="#ff000000">
-    <!-- RF01 + RF02 + RNF03: Fundo em Vídeo Animated WebP com Parallax 3D (±8 px) e ocultação no modo AMBIENT -->
+    <ListConfiguration id="watchModel">
+      <ListOption id="0">
+        <!-- MODELO 1: Sistema de Clima Dinâmico Animado (Crystal Glassmorphism + Otimização Super AMOLED) -->
+        <Group name="WeatherDynamicSkyLayer" x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.1778"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.1778" />
+          <Condition>
+            <Expressions>
+              <Expression name="isNight">[HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6</Expression>
+              <Expression name="skyClearDay">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; !([HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6) &amp;&amp; ([WEATHER.CONDITION_NAME] == "CLEAR" || [WEATHER.CONDITION_NAME] == "SUNNY")</Expression>
+              <Expression name="skyClearNight">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6) &amp;&amp; ([WEATHER.CONDITION_NAME] == "CLEAR" || [WEATHER.CONDITION_NAME] == "SUNNY")</Expression>
+              <Expression name="skyCloudyDay">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; !([HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6) &amp;&amp; ([WEATHER.CONDITION_NAME] == "PARTLY_CLOUDY" || [WEATHER.CONDITION_NAME] == "CLOUDY")</Expression>
+              <Expression name="skyCloudyNight">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6) &amp;&amp; ([WEATHER.CONDITION_NAME] == "PARTLY_CLOUDY" || [WEATHER.CONDITION_NAME] == "CLOUDY")</Expression>
+              <Expression name="skyClear">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "CLEAR" || [WEATHER.CONDITION_NAME] == "SUNNY")</Expression>
+              <Expression name="skyCloudy">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "PARTLY_CLOUDY" || [WEATHER.CONDITION_NAME] == "CLOUDY")</Expression>
+              <Expression name="skyDrizzle">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "DRIZZLE" || [WEATHER.CONDITION_NAME] == "LIGHT_RAIN")</Expression>
+              <Expression name="skyRain">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "RAIN" || [WEATHER.CONDITION_NAME] == "HEAVY_RAIN")</Expression>
+              <Expression name="skyStorm">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "STORM" || [WEATHER.CONDITION_NAME] == "WINDY")</Expression>
+              <Expression name="skyThunder">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "THUNDERSTORM" || [WEATHER.CONDITION_NAME] == "THUNDER")</Expression>
+            </Expressions>
+            <Compare expression="skyClearDay">
+              <PartImage x="-24" y="-24" width="498" height="498">
+                <Image resource="sky_clear" />
+              </PartImage>
+              <PartDraw name="SkyClearVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #55000000 #ff000000" positions="0 0.58 0.94" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="SunMoveAndRays" x="210" y="-12" width="230" height="230" pivotX="0.5" pivotY="0.5" alpha="205">
+                <Transform target="x" value="255">
+                  <Animation interpolation="ACCELERATE_DECELERATE" duration="14" repeatMode="REVERSE" repeatCount="-1" />
+                </Transform>
+                <Transform target="y" value="16">
+                  <Animation interpolation="ACCELERATE_DECELERATE" duration="11" repeatMode="REVERSE" repeatCount="-1" />
+                </Transform>
+                <Transform target="angle" value="360">
+                  <Animation interpolation="LINEAR" duration="22" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="35" y="35" width="160" height="160">
+                  <Fill color="#88fde047">
+                    <RadialGradient centerX="115" centerY="115" radius="80" colors="#eeffffff #77fde047 #00facc15" positions="0 0.35 1" />
+                  </Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="ClearHighWispsDrift" x="-160" y="64" width="260" height="72" alpha="95">
+                <Transform target="x" value="490">
+                  <Animation interpolation="LINEAR" duration="28" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="10" y="18" width="140" height="42">
+                  <Fill color="#55ffffff"><RadialGradient centerX="80" centerY="39" radius="68" colors="#77ffffff #00ffffff" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="95" y="8" width="150" height="48">
+                  <Fill color="#44e0f2fe"><RadialGradient centerX="170" centerY="32" radius="72" colors="#66ffffff #00e0f2fe" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyClearNight">
+              <PartImage x="-28" y="-28" width="506" height="506">
+                <Image resource="sky_night_clear" />
+              </PartImage>
+              <PartDraw name="SkyNightClearVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #66000000 #ff000000" positions="0 0.56 0.92" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="TwinklingStarsNight" x="20" y="20" width="410" height="240" alpha="160">
+                <Transform target="alpha" value="255">
+                  <Animation interpolation="ACCELERATE_DECELERATE" duration="2.8" repeatMode="REVERSE" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="42" y="34" width="3" height="3"><Fill color="#ffffffff" /></Ellipse>
+                <Ellipse x="118" y="22" width="2.5" height="2.5"><Fill color="#ffe0f2fe" /></Ellipse>
+                <Ellipse x="195" y="48" width="3" height="3"><Fill color="#fffef3c7" /></Ellipse>
+                <Ellipse x="268" y="18" width="2.5" height="2.5"><Fill color="#ffffffff" /></Ellipse>
+                <Ellipse x="364" y="64" width="3" height="3"><Fill color="#ffe0f2fe" /></Ellipse>
+              </PartDraw>
+              <Group name="MoonPhaseClearNight" x="196" y="72" width="100" height="100">
+                <PartImage x="0" y="0" width="100" height="100">
+                  <Image resource="moon_full" />
+                </PartImage>
+                <PartDraw name="MoonPhaseShadowMask" x="0" y="0" width="96" height="96">
+                  <Condition>
+                    <Expressions>
+                      <Expression name="moonNew">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.0625 || ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.9375</Expression>
+                      <Expression name="moonWaxingCres">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.0625 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.1875</Expression>
+                      <Expression name="moonFirstQtr">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.1875 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.3125</Expression>
+                      <Expression name="moonWaxingGib">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.3125 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.4375</Expression>
+                      <Expression name="moonWaningGib">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.5625 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.6875</Expression>
+                      <Expression name="moonLastQtr">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.6875 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.8125</Expression>
+                      <Expression name="moonWaningCres">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.8125 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.9375</Expression>
+                    </Expressions>
+                    <Compare expression="moonNew"><Ellipse x="8" y="8" width="80" height="80"><Fill color="#ee020617" /></Ellipse></Compare>
+                    <Compare expression="moonWaxingCres"><Ellipse x="8" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></Compare>
+                    <Compare expression="moonFirstQtr"><Rectangle x="8" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></Compare>
+                    <Compare expression="moonWaxingGib"><Ellipse x="8" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></Compare>
+                    <Compare expression="moonWaningGib"><Ellipse x="66" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></Compare>
+                    <Compare expression="moonLastQtr"><Rectangle x="48" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></Compare>
+                    <Compare expression="moonWaningCres"><Ellipse x="30" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></Compare>
+                    <Default><Ellipse x="0" y="0" width="96" height="96"><Fill color="#00000000" /></Ellipse></Default>
+                  </Condition>
+                </PartDraw>
+              </Group>
+            </Compare>
+            <Compare expression="skyCloudyDay">
+              <PartImage x="-24" y="-24" width="498" height="498">
+                <Image resource="sky_cloudy" />
+              </PartImage>
+              <PartDraw name="SkyCloudyVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #66000000 #ff000000" positions="0 0.56 0.94" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="CloudySunMove" x="200" y="10" width="180" height="180" alpha="130">
+                <Transform target="x" value="250">
+                  <Animation interpolation="ACCELERATE_DECELERATE" duration="16" repeatMode="REVERSE" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="30" y="30" width="120" height="120">
+                  <Fill color="#66fde047">
+                    <RadialGradient centerX="90" centerY="90" radius="60" colors="#ccffffff #44fde047 #00fde047" positions="0 0.45 1" />
+                  </Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="MovingCloudsFar" x="-180" y="48" width="240" height="90" alpha="175">
+                <Transform target="x" value="490">
+                  <Animation interpolation="LINEAR" duration="24" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="10" y="24" width="120" height="58">
+                  <Fill color="#bbffffff"><RadialGradient centerX="70" centerY="48" radius="58" colors="#eef8fafc #0094a3b8" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="88" y="10" width="138" height="68">
+                  <Fill color="#bbffffff"><RadialGradient centerX="156" centerY="40" radius="66" colors="#ffffffff #0094a3b8" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="MovingCloudsNear" x="-220" y="108" width="280" height="105" alpha="200">
+                <Transform target="x" value="500">
+                  <Animation interpolation="LINEAR" duration="15" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="16" y="26" width="142" height="66">
+                  <Fill color="#ccffffff"><RadialGradient centerX="86" centerY="55" radius="68" colors="#ffffffff #0064748b" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="115" y="14" width="150" height="76">
+                  <Fill color="#ccffffff"><RadialGradient centerX="190" centerY="48" radius="72" colors="#eef1f5f9 #0064748b" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyCloudyNight">
+              <PartImage x="-28" y="-28" width="506" height="506">
+                <Image resource="sky_night_clear" />
+              </PartImage>
+              <PartImage x="196" y="72" width="100" height="100" alpha="210">
+                <Image resource="moon_full" />
+              </PartImage>
+              <PartDraw name="MovingNightClouds" x="-210" y="72" width="280" height="105" alpha="190">
+                <Transform target="x" value="500">
+                  <Animation interpolation="LINEAR" duration="16" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="16" y="24" width="145" height="66">
+                  <Fill color="#aa475569"><RadialGradient centerX="88" centerY="52" radius="68" colors="#cc94a3b8 #000f172a" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="115" y="14" width="150" height="74">
+                  <Fill color="#aa334155"><RadialGradient centerX="190" centerY="48" radius="72" colors="#bbcbd5e1 #00020617" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyDrizzle">
+              <PartImage x="-24" y="-24" width="498" height="498">
+                <Image resource="sky_drizzle" />
+              </PartImage>
+              <PartDraw name="SkyDrizzleVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #66000000 #ff000000" positions="0 0.56 0.94" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="DrizzleCloudsDrift" x="-190" y="54" width="260" height="96" alpha="165">
+                <Transform target="x" value="490">
+                  <Animation interpolation="LINEAR" duration="17" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="15" y="22" width="135" height="62">
+                  <Fill color="#99cbd5e1"><RadialGradient centerX="82" centerY="50" radius="64" colors="#cccbd5e1 #00475569" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="108" y="12" width="142" height="70">
+                  <Fill color="#99cbd5e1"><RadialGradient centerX="178" centerY="44" radius="68" colors="#bbe2e8f0 #00475569" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="DrizzleStreaks" x="40" y="40" width="370" height="320" angle="14" alpha="165">
+                <Transform target="y" value="180">
+                  <Animation interpolation="LINEAR" duration="1.4" repeatCount="-1" />
+                </Transform>
+                <Line startX="45" startY="0" endX="45" endY="24"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
+                <Line startX="135" startY="40" endX="135" endY="66"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
+                <Line startX="235" startY="12" endX="235" endY="38"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
+                <Line startX="315" startY="55" endX="315" endY="80"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyRain">
+              <PartImage x="-24" y="-24" width="498" height="498">
+                <Image resource="sky_rain" />
+              </PartImage>
+              <PartDraw name="SkyRainVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #66000000 #ff000000" positions="0 0.55 0.94" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="RainCloudsDrift" x="-210" y="42" width="280" height="104" alpha="190">
+                <Transform target="x" value="500">
+                  <Animation interpolation="LINEAR" duration="13" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="14" y="24" width="145" height="68">
+                  <Fill color="#aa94a3b8"><RadialGradient centerX="86" centerY="54" radius="68" colors="#cc94a3b8 #001e293b" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="115" y="10" width="152" height="76">
+                  <Fill color="#aa64748b"><RadialGradient centerX="190" centerY="44" radius="72" colors="#bbcbd5e1 #001e293b" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="RainMultiLayer" x="30" y="20" width="390" height="360" angle="12" alpha="200">
+                <Transform target="y" value="240">
+                  <Animation interpolation="LINEAR" duration="0.8" repeatCount="-1" />
+                </Transform>
+                <Line startX="50" startY="0" endX="50" endY="38"><Stroke color="#aa7dd3fc" thickness="2" cap="ROUND" /></Line>
+                <Line startX="125" startY="30" endX="125" endY="72"><Stroke color="#aa38bdf8" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="205" startY="10" endX="205" endY="52"><Stroke color="#aa7dd3fc" thickness="2" cap="ROUND" /></Line>
+                <Line startX="285" startY="45" endX="285" endY="86"><Stroke color="#aa38bdf8" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="350" startY="20" endX="350" endY="60"><Stroke color="#aa7dd3fc" thickness="2" cap="ROUND" /></Line>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyStorm">
+              <PartImage x="-32" y="-32" width="514" height="514">
+                <Image resource="sky_storm" />
+              </PartImage>
+              <PartDraw name="SkyStormVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #77000000 #ff000000" positions="0 0.52 0.92" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="StormCloudsFast" x="-230" y="34" width="300" height="114" alpha="210">
+                <Transform target="x" value="510">
+                  <Animation interpolation="LINEAR" duration="9.5" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="12" y="24" width="155" height="74">
+                  <Fill color="#bb475569"><RadialGradient centerX="88" centerY="56" radius="74" colors="#cc64748b #000f172a" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="125" y="12" width="164" height="82">
+                  <Fill color="#bb334155"><RadialGradient centerX="204" centerY="48" radius="78" colors="#cc94a3b8 #00020617" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="StormIntenseRain" x="20" y="20" width="410" height="380" angle="18" alpha="220">
+                <Transform target="y" value="280">
+                  <Animation interpolation="LINEAR" duration="0.55" repeatCount="-1" />
+                </Transform>
+                <Line startX="40" startY="0" endX="40" endY="48"><Stroke color="#bb93c5fd" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="115" startY="25" endX="115" endY="74"><Stroke color="#bb60a5fa" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="195" startY="5" endX="195" endY="54"><Stroke color="#bb93c5fd" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="275" startY="35" endX="275" endY="84"><Stroke color="#bb60a5fa" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="355" startY="10" endX="355" endY="60"><Stroke color="#bb93c5fd" thickness="2.2" cap="ROUND" /></Line>
+              </PartDraw>
+            </Compare>
+            <Compare expression="skyThunder">
+              <PartImage x="-24" y="-24" width="498" height="498">
+                <Image resource="sky_thunder" />
+              </PartImage>
+              <PartDraw name="SkyThunderVignette" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#00000000">
+                    <LinearGradient startX="225" startY="0" endX="225" endY="440" colors="#00000000 #66000000 #ff000000" positions="0 0.54 0.92" />
+                  </Fill>
+                </Rectangle>
+              </PartDraw>
+              <PartDraw name="ThunderCloudsFast" x="-230" y="32" width="300" height="114" alpha="210">
+                <Transform target="x" value="510">
+                  <Animation interpolation="LINEAR" duration="9.0" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="14" y="24" width="155" height="74">
+                  <Fill color="#bb475569"><RadialGradient centerX="90" centerY="56" radius="74" colors="#cc818cf8 #000f172a" positions="0 1" /></Fill>
+                </Ellipse>
+                <Ellipse x="125" y="10" width="164" height="82">
+                  <Fill color="#bb334155"><RadialGradient centerX="204" centerY="46" radius="78" colors="#cca78bfa #00020617" positions="0 1" /></Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="LightningCloudFlash" x="65" y="24" width="320" height="160" alpha="0">
+                <Transform target="alpha" value="195">
+                  <Animation interpolation="ACCELERATE_DECELERATE" duration="3.8" repeatMode="REVERSE" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="0" y="0" width="320" height="160">
+                  <Fill color="#88c4b5fd">
+                    <RadialGradient centerX="160" centerY="80" radius="150" colors="#ccf5f3ff #66818cf8 #00000000" positions="0 0.5 1" />
+                  </Fill>
+                </Ellipse>
+              </PartDraw>
+              <PartDraw name="ThunderHeavyRain" x="20" y="20" width="410" height="380" angle="18" alpha="220">
+                <Transform target="y" value="280">
+                  <Animation interpolation="LINEAR" duration="0.52" repeatCount="-1" />
+                </Transform>
+                <Line startX="55" startY="0" endX="55" endY="48"><Stroke color="#bbbae6fd" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="155" startY="30" endX="155" endY="78"><Stroke color="#bbe0f2fe" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="265" startY="10" endX="265" endY="58"><Stroke color="#bbbae6fd" thickness="2.2" cap="ROUND" /></Line>
+                <Line startX="345" startY="35" endX="345" endY="84"><Stroke color="#bbe0f2fe" thickness="2.2" cap="ROUND" /></Line>
+              </PartDraw>
+            </Compare>
+            <Default>
+              <PartDraw name="SkyFallbackAmol" x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                  <Fill color="#ff000000" />
+                </Rectangle>
+              </PartDraw>
+            </Default>
+          </Condition>
+        </Group>
+
+        <!-- Crystal Glassmorphism Frosted Cards (translúcidos na parte inferior-média deixando o céu/sol/lua livres) -->
+        <Group name="WeatherGlassCardLayer" x="0" y="0" width="450" height="450">
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.16"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
+          <PartDraw name="GlassClockPanel" x="96" y="198" width="258" height="86" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="258" height="86" cornerRadius="22">
+              <Fill color="#1cffffff">
+                <LinearGradient startX="129" startY="0" endX="129" endY="86" colors="#2cffffff #10ffffff" positions="0 1" />
+              </Fill>
+              <Stroke color="#66ffffff" thickness="1.4" />
+            </RoundRectangle>
+          </PartDraw>
+          <PartDraw name="GlassMetricLeft" x="96" y="294" width="125" height="48" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadius="16">
+              <Fill color="#1affffff" />
+              <Stroke color="#55ffffff" thickness="1.2" />
+            </RoundRectangle>
+          </PartDraw>
+          <PartDraw name="GlassMetricRight" x="229" y="294" width="125" height="48" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadius="16">
+              <Fill color="#1affffff" />
+              <Stroke color="#55ffffff" thickness="1.2" />
+            </RoundRectangle>
+          </PartDraw>
+          <Condition>
+            <Expressions>
+              <Expression name="glassHasWeather">[WEATHER.IS_AVAILABLE] == 1</Expression>
+            </Expressions>
+            <Compare expression="glassHasWeather">
+              <PartDraw name="GlassWeatherPill" x="126" y="44" width="198" height="32" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+                  <Fill color="#20ffffff" />
+                  <Stroke color="#66ffffff" thickness="1.2" />
+                </RoundRectangle>
+              </PartDraw>
+              <PartText name="GlassWeatherText" x="132" y="47" width="186" height="24" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#ffffffff">
+                    <Template>%s°%s · %s
+                      <Parameter expression="[WEATHER.TEMPERATURE]" />
+                      <Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? &quot;C&quot; : &quot;F&quot;" />
+                      <Parameter expression="[WEATHER.CONDITION_NAME]" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Compare>
+          </Condition>
+          <DigitalClock name="GlassMainClock" x="96" y="210" width="258" height="64">
+            <Variant mode="AMBIENT" target="y" value="182" />
+            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="258" height="64">
+              <Font family="SYNC_TO_DEVICE" size="52" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+          </DigitalClock>
+          <PartText name="GlassHeartText" x="100" y="305" width="117" height="28" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#fff8fafc">
+                <Template>%d BPM
+                  <Parameter expression="round([HEART_RATE])" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText name="GlassStepsText" x="233" y="305" width="117" height="28" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#fff8fafc">
+                <Template>%d passos
+                  <Parameter expression="[STEP_COUNT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText name="GlassBatteryText" x="155" y="348" width="140" height="20" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="190" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="11" weight="MEDIUM" color="#ffcbd5e1">
+                <Template>Bateria %d%%
+                  <Parameter expression="[BATTERY_PERCENT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+
+        <!-- Camada frontal sobre o vidro: gotas reais de chuva escorrendo pela tela nos estados chuvosos -->
+        <Group name="ScreenGlassDropletsOverlay" x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Condition>
+            <Expressions>
+              <Expression name="hasScreenRain">[WEATHER.IS_AVAILABLE] == 1 &amp;&amp; ([WEATHER.CONDITION_NAME] == "DRIZZLE" || [WEATHER.CONDITION_NAME] == "LIGHT_RAIN" || [WEATHER.CONDITION_NAME] == "RAIN" || [WEATHER.CONDITION_NAME] == "HEAVY_RAIN" || [WEATHER.CONDITION_NAME] == "STORM" || [WEATHER.CONDITION_NAME] == "THUNDERSTORM" || [WEATHER.CONDITION_NAME] == "THUNDER")</Expression>
+            </Expressions>
+            <Compare expression="hasScreenRain">
+              <PartDraw name="GlassDropletsDripFast" x="70" y="45" width="310" height="320" alpha="195">
+                <Transform target="y" value="230">
+                  <Animation interpolation="ACCELERATE" duration="3.4" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="34" y="18" width="8" height="11"><Fill color="#99e0f2fe" /><Stroke color="#aaffffff" thickness="0.8" /></Ellipse>
+                <Ellipse x="148" y="64" width="7" height="10"><Fill color="#99e0f2fe" /><Stroke color="#aaffffff" thickness="0.8" /></Ellipse>
+                <Ellipse x="258" y="34" width="9" height="12"><Fill color="#99e0f2fe" /><Stroke color="#aaffffff" thickness="0.8" /></Ellipse>
+              </PartDraw>
+              <PartDraw name="GlassDropletsDripSlow" x="95" y="70" width="260" height="300" alpha="175">
+                <Transform target="y" value="190">
+                  <Animation interpolation="ACCELERATE" duration="4.8" repeatCount="-1" />
+                </Transform>
+                <Ellipse x="42" y="32" width="6" height="8"><Fill color="#88bae6fd" /><Stroke color="#88ffffff" thickness="0.7" /></Ellipse>
+                <Ellipse x="182" y="14" width="7" height="9"><Fill color="#88bae6fd" /><Stroke color="#88ffffff" thickness="0.7" /></Ellipse>
+              </PartDraw>
+            </Compare>
+          </Condition>
+        </Group>
+      </ListOption>
+
+      ${
+        safeMode
+          ? ''
+          : `<ListOption id="1">
+        <!-- MODELO 2 (Modo Dev): Fundo em Vídeo Animated WebP com Parallax 3D (±8 px) e ocultação no modo AMBIENT -->
     <Group name="ParallaxBackgroundLayer" x="0" y="0" width="450" height="450">
       <Gyro
         x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.1778"
@@ -127,25 +595,288 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
         </Ellipse>
       </PartDraw>
     </Group>
+      </ListOption>
 
-    <!-- RF03: Arco circular de progresso fixo na borda externa (424x424, r=212) -->
-    <PartDraw name="StepProgressTrack" x="13" y="13" width="424" height="424" alpha="255">
-      <Variant mode="AMBIENT" target="alpha" value="70" />
-      <Arc x="0" y="0" width="424" height="424" startAngle="0" endAngle="360">
-        <Stroke color="#33ffffff" thickness="5" cap="ROUND" />
-      </Arc>
-      <Arc x="0" y="0" width="424" height="424" startAngle="0" endAngle="360">
-        <Transform target="endAngle" value="360 * clamp([STEP_PERCENT], 0, 100) / 100" />
-        <Stroke color="${accent.primary.replace('#', '#ff')}" thickness="5" cap="ROUND" />
-      </Arc>
-    </PartDraw>
+      `
+      }<ListOption id="${sorceressOptionId}">
+        <!-- MODELO 3: Feiticeira do Caos AMOLED com Magia Escarlate 3D Reativa a Sensores -->
+        <Group name="ScarletSorceressMagicLayer" x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.1778"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.1778" />
+          <Condition>
+            <Expressions>
+              <Expression name="sorceressHexVortex">[BATTERY_IS_LOW] == 1 || round([HEART_RATE]) &gt;= 105 || [STEP_PERCENT] &gt;= 75 || abs([ACCELEROMETER_ANGLE_X]) &gt;= 25 || abs([ACCELEROMETER_ANGLE_Y]) &gt;= 25</Expression>
+              <Expression name="sorceressAstralTrance">round([HEART_RATE]) &gt; 0 &amp;&amp; round([HEART_RATE]) &lt;= 64</Expression>
+            </Expressions>
+            <Compare expression="sorceressHexVortex">
+              <PartImage x="-14" y="-14" width="478" height="478">
+                <Image resource="sorceress_hex_vortex" />
+              </PartImage>
+            </Compare>
+            <Compare expression="sorceressAstralTrance">
+              <PartImage x="-14" y="-14" width="478" height="478">
+                <Image resource="sorceress_astral_trance" />
+              </PartImage>
+            </Compare>
+            <Default>
+              <PartImage x="-14" y="-14" width="478" height="478">
+                <Image resource="sorceress_chaos_cast" />
+              </PartImage>
+            </Default>
+          </Condition>
+
+          <!-- Mandalas Hexagramas Escarlates Girando em 3D -->
+          <PartDraw name="SorceressHexMandala" x="115" y="128" width="220" height="220" pivotX="0.5" pivotY="0.5" alpha="160">
+            <Transform target="angle" value="360">
+              <Animation interpolation="LINEAR" duration="18" repeatCount="-1" />
+            </Transform>
+            <Arc x="0" y="0" width="220" height="220" startAngle="0" endAngle="360">
+              <Stroke color="#88ff2a55" thickness="1.6" />
+            </Arc>
+            <Arc x="18" y="18" width="184" height="184" startAngle="20" endAngle="280">
+              <Stroke color="#aaff4b76" thickness="1.4" cap="ROUND" />
+            </Arc>
+          </PartDraw>
+
+          <PartDraw name="SorceressOrbLeft" x="136" y="216" width="64" height="64" pivotX="0.5" pivotY="0.5" alpha="190">
+            <Transform target="angle" value="-360">
+              <Animation interpolation="LINEAR" duration="8" repeatCount="-1" />
+            </Transform>
+            <Arc x="0" y="0" width="64" height="64" startAngle="0" endAngle="260">
+              <Stroke color="#ccff1744" thickness="2.2" cap="ROUND" />
+            </Arc>
+          </PartDraw>
+          <PartDraw name="SorceressOrbRight" x="250" y="216" width="64" height="64" pivotX="0.5" pivotY="0.5" alpha="190">
+            <Transform target="angle" value="360">
+              <Animation interpolation="LINEAR" duration="8" repeatCount="-1" />
+            </Transform>
+            <Arc x="0" y="0" width="64" height="64" startAngle="90" endAngle="350">
+              <Stroke color="#ccff1744" thickness="2.2" cap="ROUND" />
+            </Arc>
+          </PartDraw>
+        </Group>
+
+        <!-- HUD Escarlate na borda segura (deixa o rosto e as esferas livres no centro) -->
+        <Group name="ScarletSorceressHudLayer" x="0" y="0" width="450" height="450">
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.16"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
+          <PartDraw name="SorceressTopPill" x="126" y="44" width="198" height="32" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+              <Fill color="#88000000" />
+              <Stroke color="#55fb7185" thickness="1.2" />
+            </RoundRectangle>
+          </PartDraw>
+          <Condition>
+            <Expressions>
+              <Expression name="sorceressHasWeather">[WEATHER.IS_AVAILABLE] == 1</Expression>
+            </Expressions>
+            <Compare expression="sorceressHasWeather">
+              <PartText name="SorceressWeatherText" x="132" y="48" width="110" height="24" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="11" weight="SEMI_BOLD" color="#ffffffff">
+                    <Template>%s°%s
+                      <Parameter expression="[WEATHER.TEMPERATURE]" />
+                      <Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? &quot;C&quot; : &quot;F&quot;" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Compare>
+          </Condition>
+          <PartText name="SorceressBatteryText" x="242" y="48" width="74" height="24" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="11" weight="SEMI_BOLD" color="#ffffe4e6">
+                <Template>%d%%
+                  <Parameter expression="[BATTERY_PERCENT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <DigitalClock name="SorceressMainClock" x="96" y="294" width="258" height="54">
+            <Variant mode="AMBIENT" target="y" value="182" />
+            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="258" height="54">
+              <Font family="SYNC_TO_DEVICE" size="46" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+          </DigitalClock>
+          <PartText name="SorceressHeartText" x="120" y="346" width="102" height="22" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#ffffe4e6">
+                <Template>%d BPM
+                  <Parameter expression="round([HEART_RATE])" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText name="SorceressStepsText" x="228" y="346" width="102" height="22" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#ffffe4e6">
+                <Template>%d passos
+                  <Parameter expression="[STEP_COUNT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+      </ListOption>
+
+      <ListOption id="${arcaneOptionId}">
+        <!-- MODELO 4: Relíquia Arcana 3D AMOLED (Astrolábio Mecânico, Esfera Armilar & Ponteiros Híbridos) -->
+        <Group name="ArcaneRelic3DLayer" x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.1778"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.1778" />
+          <Condition>
+            <Expressions>
+              <Expression name="arcaneSanctum">[HOUR_0_23] &gt;= 18 || [HOUR_0_23] &lt; 6 || [BATTERY_IS_LOW] == 1 || round([HEART_RATE]) &gt;= 105 || [STEP_PERCENT] &gt;= 75</Expression>
+            </Expressions>
+            <Compare expression="arcaneSanctum">
+              <PartImage x="-14" y="-14" width="478" height="478" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="360">
+                  <Animation interpolation="LINEAR" duration="90" repeatCount="-1" />
+                </Transform>
+                <Image resource="arcane_phoenix_ember" />
+              </PartImage>
+            </Compare>
+            <Default>
+              <PartImage x="-14" y="-14" width="478" height="478" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="360">
+                  <Animation interpolation="LINEAR" duration="90" repeatCount="-1" />
+                </Transform>
+                <Image resource="arcane_astrolabe_gold" />
+              </PartImage>
+            </Default>
+          </Condition>
+
+          <!-- Anéis Armilares Dourados 3D Girando em Profundidade -->
+          <PartDraw name="ArcaneArmillaryOuter" x="61" y="61" width="328" height="328" pivotX="0.5" pivotY="0.5" alpha="210">
+            <Transform target="angle" value="360">
+              <Animation interpolation="LINEAR" duration="24" repeatCount="-1" />
+            </Transform>
+            <Arc x="0" y="0" width="328" height="328" startAngle="0" endAngle="285">
+              <Stroke color="#ccfbbf24" thickness="2.0" cap="ROUND" />
+            </Arc>
+          </PartDraw>
+          <PartDraw name="ArcaneArmillaryInner" x="93" y="93" width="264" height="264" pivotX="0.5" pivotY="0.5" alpha="195">
+            <Transform target="angle" value="-360">
+              <Animation interpolation="LINEAR" duration="16" repeatCount="-1" />
+            </Transform>
+            <Arc x="0" y="0" width="264" height="264" startAngle="40" endAngle="310">
+              <Stroke color="#aafde047" thickness="1.6" cap="ROUND" />
+            </Arc>
+          </PartDraw>
+
+          <!-- Ponteiros Analógicos 3D sobre o Astrolábio -->
+          <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand resource="ic_heart_pulse" x="219" y="139" width="12" height="104" pivotX="0.5" pivotY="0.82" />
+            <MinuteHand resource="ic_heart_pulse" x="221" y="101" width="8" height="142" pivotX="0.5" pivotY="0.86" />
+            <SecondHand resource="ic_heart_pulse" x="224" y="83" width="2" height="168" pivotX="0.5" pivotY="0.84" />
+          </AnalogClock>
+        </Group>
+
+        <!-- HUD Dourado da Relíquia na borda segura -->
+        <Group name="ArcaneRelicHudLayer" x="0" y="0" width="450" height="450">
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.16"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
+          <PartDraw name="ArcaneTopPill" x="126" y="44" width="198" height="32" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+              <Fill color="#99000000" />
+              <Stroke color="#55fbbf24" thickness="1.2" />
+            </RoundRectangle>
+          </PartDraw>
+          <Condition>
+            <Expressions>
+              <Expression name="arcaneHasWeather">[WEATHER.IS_AVAILABLE] == 1</Expression>
+            </Expressions>
+            <Compare expression="arcaneHasWeather">
+              <PartText name="ArcaneWeatherText" x="132" y="48" width="110" height="24" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="11" weight="SEMI_BOLD" color="#ffffffff">
+                    <Template>%s°%s
+                      <Parameter expression="[WEATHER.TEMPERATURE]" />
+                      <Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? &quot;C&quot; : &quot;F&quot;" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Compare>
+          </Condition>
+          <PartText name="ArcaneBatteryText" x="242" y="48" width="74" height="24" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="11" weight="SEMI_BOLD" color="#fffef3c7">
+                <Template>%d%%
+                  <Parameter expression="[BATTERY_PERCENT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <DigitalClock name="ArcaneMainClock" x="135" y="302" width="180" height="38">
+            <Variant mode="AMBIENT" target="x" value="96" />
+            <Variant mode="AMBIENT" target="y" value="182" />
+            <Variant mode="AMBIENT" target="width" value="258" />
+            <Variant mode="AMBIENT" target="height" value="64" />
+            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="180" height="38">
+              <Font family="SYNC_TO_DEVICE" size="28" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+          </DigitalClock>
+          <PartText name="ArcaneHeartText" x="120" y="344" width="102" height="22" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#fffef3c7">
+                <Template>%d BPM
+                  <Parameter expression="round([HEART_RATE])" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText name="ArcaneStepsText" x="228" y="344" width="102" height="22" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="12" weight="SEMI_BOLD" color="#fffef3c7">
+                <Template>%d passos
+                  <Parameter expression="[STEP_COUNT]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+      </ListOption>
+    </ListConfiguration>
+
+    <!-- RF03: Arco circular de progresso fino na borda extrema (436x436, r=218), opcional via showStepArc -->
+    <BooleanConfiguration id="showStepArc">
+      <BooleanOption id="TRUE">
+        <PartDraw name="StepProgressTrack" x="7" y="7" width="436" height="436" alpha="235">
+          <Variant mode="AMBIENT" target="alpha" value="65" />
+          <Arc x="0" y="0" width="436" height="436" startAngle="0" endAngle="360">
+            <Stroke color="#24ffffff" thickness="3.5" cap="ROUND" />
+          </Arc>
+          <Arc x="0" y="0" width="436" height="436" startAngle="0" endAngle="360">
+            <Transform target="endAngle" value="360 * clamp([STEP_PERCENT], 0, 100) / 100" />
+            <Stroke color="${accent.primary.replace('#', '#ff')}" thickness="3.5" cap="ROUND" />
+          </Arc>
+        </PartDraw>
+      </BooleanOption>
+    </BooleanConfiguration>
 
     <!-- RNF03: Camada Vetorial Always-On Display (AOD AMOLED de baixo OPR, ativa apenas em AMBIENT) -->
     <Group name="AmbientArtworkLayer" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
       <ListConfiguration id="aodStyle">
         <ListOption id="0">
-          <PartDraw name="AmbientDarkStarEclipse" x="43" y="43" width="364" height="364" alpha="220">
+          <PartDraw name="AmbientAstralEclipse" x="43" y="43" width="364" height="364" alpha="220">
             <Ellipse x="0" y="0" width="364" height="364">
               <Stroke color="#3da855f7" thickness="1" />
             </Ellipse>
@@ -192,175 +923,182 @@ export function generateWatchFaceXml(state: WatchSensorState): string {
       </PartText>
     </Group>
 
-    <!-- RF02: Camada de Ícones e Telemetria na Borda com Parallax 3D (±16 px) -->
-    <Group name="ParallaxForegroundLayer" x="0" y="0" width="450" height="450">
-      <Gyro
-        x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.3556"
-        y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.3556" />
+    ${
+      safeMode
+        ? ''
+        : `<!-- RF02: Camada de Ícones e Telemetria na Borda com Parallax 3D (±16 px) (Ativa no Modelo Avatar Dev) -->
+    <ListConfiguration id="watchModel">
+      <ListOption id="1">
+        <Group name="ParallaxForegroundLayer" x="0" y="0" width="450" height="450">
+          <Gyro
+            x="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.3556"
+            y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.3556" />
 
-      <!-- RF05: Clima Nativo WFF v2+ na borda superior -->
-      <Condition>
-        <Expressions>
-          <Expression name="hasWeather">[WEATHER.IS_AVAILABLE] == 1</Expression>
-        </Expressions>
-        <Compare expression="hasWeather">
-          <PartText name="WeatherWidget" x="95" y="34" width="175" height="22" alpha="255">
+          <!-- RF05: Clima Nativo WFF v2+ na borda superior -->
+          <Condition>
+            <Expressions>
+              <Expression name="hasWeather">[WEATHER.IS_AVAILABLE] == 1</Expression>
+            </Expressions>
+            <Compare expression="hasWeather">
+              <PartText name="WeatherWidget" x="112" y="46" width="152" height="22" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ffe2e8f0">
+                    <Template>%s°%s · %s
+                      <Parameter expression="[WEATHER.TEMPERATURE]" />
+                      <Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? &quot;C&quot; : &quot;F&quot;" />
+                      <Parameter expression="[WEATHER.CONDITION_NAME]" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Compare>
+          </Condition>
+
+          <!-- Hora Digital compacta na borda inferior em Interativo (centro livre) e centralizada em AMBIENT -->
+          <DigitalClock name="PrimaryClock" x="45" y="322" width="360" height="52">
+            <Variant mode="AMBIENT" target="y" value="182" />
+            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="360" height="52">
+              <Font family="SYNC_TO_DEVICE" size="42" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+          </DigitalClock>
+
+          <!-- Segundos (controlados por UserConfiguration showSeconds e ocultos no modo AMBIENT) -->
+          <BooleanConfiguration id="showSeconds">
+            <BooleanOption id="TRUE">
+              <DigitalClock name="SecondsClock" x="286" y="338" width="54" height="22" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <TimeText format=":ss" align="START" x="0" y="0" width="54" height="22">
+                  <Font family="SYNC_TO_DEVICE" size="16" weight="MEDIUM" color="${accent.primary.replace('#', '#ff')}" />
+                </TimeText>
+              </DigitalClock>
+            </BooleanOption>
+          </BooleanConfiguration>
+
+          <!-- RF03: Batimentos Cardíacos discretos na lateral esquerda -->
+          <Group name="HeartRateModule" x="34" y="202" width="64" height="52" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartImage x="24" y="2" width="16" height="16" pivotX="0.5" pivotY="0.5" scaleX="1.0" scaleY="1.0">
+              <Transform target="scaleX" value="1.22">
+                <Animation interpolation="ACCELERATE_DECELERATE" duration="0.85" repeatMode="REVERSE" repeatCount="-1" />
+              </Transform>
+              <Transform target="scaleY" value="1.22">
+                <Animation interpolation="ACCELERATE_DECELERATE" duration="0.85" repeatMode="REVERSE" repeatCount="-1" />
+              </Transform>
+              <Image resource="ic_heart_pulse" />
+            </PartImage>
+            <PartText x="0" y="22" width="64" height="24">
+              <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#fff8fafc">
+                  <Template>%d BPM
+                    <Parameter expression="round([HEART_RATE])" />
+                  </Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Group>
+
+          <!-- RF03: Contagem diária de passos discreta na lateral direita -->
+          <PartText name="StepCountText" x="342" y="206" width="74" height="40" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ffe2e8f0">
-                <Template>%s°%s · %s
-                  <Parameter expression="[WEATHER.TEMPERATURE]" />
-                  <Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? &quot;C&quot; : &quot;F&quot;" />
-                  <Parameter expression="[WEATHER.CONDITION_NAME]" />
+              <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#ffcbd5e1">
+                <Template>%d passos
+                  <Parameter expression="[STEP_COUNT]" />
                 </Template>
               </Font>
             </Text>
           </PartText>
-        </Compare>
-      </Condition>
 
-      <!-- Hora Digital compacta na borda inferior em Interativo (centro livre) e centralizada em AMBIENT -->
-      <DigitalClock name="PrimaryClock" x="45" y="322" width="360" height="52">
-        <Variant mode="AMBIENT" target="y" value="182" />
-        <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="360" height="52">
-          <Font family="SYNC_TO_DEVICE" size="42" weight="BOLD" color="#ffffffff" />
-        </TimeText>
-      </DigitalClock>
+          <!-- RF04: Indicador Inteligente de Bateria na borda superior -->
+          <Condition>
+            <Expressions>
+              <Expression name="batteryLow">[BATTERY_IS_LOW] == 1</Expression>
+            </Expressions>
+            <Compare expression="batteryLow">
+              <PartText name="BatteryAlertText" x="268" y="46" width="68" height="22" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="220" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="12" weight="BOLD" color="#ffef4444">
+                    <Template>%d%%!
+                      <Parameter expression="[BATTERY_PERCENT]" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Compare>
+            <Default>
+              <PartText name="BatteryNormalText" x="268" y="46" width="68" height="22" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="180" />
+                <Text align="CENTER">
+                  <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ff94a3b8">
+                    <Template>%d%%
+                      <Parameter expression="[BATTERY_PERCENT]" />
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Default>
+          </Condition>
+        </Group>
+      </ListOption>
+    </ListConfiguration>`
+    }
 
-      <!-- Segundos (controlados por UserConfiguration showSeconds e ocultos no modo AMBIENT) -->
-      <BooleanConfiguration id="showSeconds">
-        <BooleanOption id="TRUE">
-          <DigitalClock name="SecondsClock" x="286" y="338" width="54" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format=":ss" align="START" x="0" y="0" width="54" height="22">
-              <Font family="SYNC_TO_DEVICE" size="16" weight="MEDIUM" color="${accent.primary.replace('#', '#ff')}" />
-            </TimeText>
-          </DigitalClock>
-        </BooleanOption>
-      </BooleanConfiguration>
-
-      <!-- RF03: Batimentos Cardíacos discretos na lateral esquerda -->
-      <Group name="HeartRateModule" x="34" y="202" width="64" height="52" alpha="255">
-        <Variant mode="AMBIENT" target="alpha" value="0" />
-        <PartImage x="24" y="2" width="16" height="16" pivotX="0.5" pivotY="0.5" scaleX="1.0" scaleY="1.0">
-          <Transform target="scaleX" value="1.22">
-            <Animation interpolation="ACCELERATE_DECELERATE" duration="0.85" repeatMode="REVERSE" repeatCount="-1" />
-          </Transform>
-          <Transform target="scaleY" value="1.22">
-            <Animation interpolation="ACCELERATE_DECELERATE" duration="0.85" repeatMode="REVERSE" repeatCount="-1" />
-          </Transform>
-          <Image resource="ic_heart_pulse" />
-        </PartImage>
-        <PartText x="0" y="22" width="64" height="24">
+    <!-- RF06: ComplicationSlot enxuto na base (compartilhado entre os modelos) -->
+    <ComplicationSlot
+      name="BottomComplication"
+      slotId="0"
+      x="149"
+      y="372"
+      width="152"
+      height="28"
+      supportedTypes="SHORT_TEXT RANGED_VALUE"
+      isCustomizable="TRUE"
+      alpha="255">
+      <Variant mode="AMBIENT" target="alpha" value="160" />
+      <BoundingRoundBox x="0" y="0" width="152" height="28" cornerRadius="14" />
+      <DefaultProviderPolicy
+        defaultSystemProvider="${provider}"
+        defaultSystemProviderType="${state.complicationType}" />
+      <Complication type="SHORT_TEXT">
+        <PartDraw x="0" y="0" width="152" height="28">
+          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
+            <Fill color="#28ffffff" />
+            <Stroke color="#66ffffff" thickness="1.2" />
+          </RoundRectangle>
+        </PartDraw>
+        <PartText x="10" y="4" width="132" height="20">
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#fff8fafc">
-              <Template>%d BPM
-                <Parameter expression="round([HEART_RATE])" />
+            <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#fff1f5f9">
+              <Template>%s
+                <Parameter expression="[COMPLICATION.TEXT]" />
               </Template>
             </Font>
           </Text>
         </PartText>
-      </Group>
-
-      <!-- RF03: Contagem diária de passos discreta na lateral direita -->
-      <PartText name="StepCountText" x="342" y="206" width="74" height="40" alpha="255">
-        <Variant mode="AMBIENT" target="alpha" value="0" />
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#ffcbd5e1">
-            <Template>%d passos
-              <Parameter expression="[STEP_COUNT]" />
-            </Template>
-          </Font>
-        </Text>
-      </PartText>
-
-      <!-- RF04: Indicador Inteligente de Bateria na borda superior -->
-      <Condition>
-        <Expressions>
-          <Expression name="batteryLow">[BATTERY_IS_LOW] == 1</Expression>
-        </Expressions>
-        <Compare expression="batteryLow">
-          <PartText name="BatteryAlertText" x="270" y="34" width="80" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="220" />
-            <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="12" weight="BOLD" color="#ffef4444">
-                <Template>%d%%!
-                  <Parameter expression="[BATTERY_PERCENT]" />
-                </Template>
-              </Font>
-            </Text>
-          </PartText>
-        </Compare>
-        <Default>
-          <PartText name="BatteryNormalText" x="270" y="34" width="80" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="180" />
-            <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ff94a3b8">
-                <Template>%d%%
-                  <Parameter expression="[BATTERY_PERCENT]" />
-                </Template>
-              </Font>
-            </Text>
-          </PartText>
-        </Default>
-      </Condition>
-
-      <!-- RF06: ComplicationSlot enxuto na base -->
-      <ComplicationSlot
-        name="BottomComplication"
-        slotId="0"
-        x="149"
-        y="372"
-        width="152"
-        height="28"
-        supportedTypes="SHORT_TEXT RANGED_VALUE"
-        isCustomizable="TRUE"
-        alpha="255">
-        <Variant mode="AMBIENT" target="alpha" value="160" />
-        <BoundingRoundBox x="0" y="0" width="152" height="28" cornerRadius="14" />
-        <DefaultProviderPolicy
-          defaultSystemProvider="${provider}"
-          defaultSystemProviderType="${state.complicationType}" />
-        <Complication type="SHORT_TEXT">
-          <PartDraw x="0" y="0" width="152" height="28">
-            <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
-              <Fill color="#331e293b" />
-              <Stroke color="#55475569" thickness="1.2" />
-            </RoundRectangle>
-          </PartDraw>
-          <PartText x="10" y="4" width="132" height="20">
-            <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#fff1f5f9">
-                <Template>%s
-                  <Parameter expression="[COMPLICATION.TEXT]" />
-                </Template>
-              </Font>
-            </Text>
-          </PartText>
-        </Complication>
-        <Complication type="RANGED_VALUE">
-          <PartDraw x="0" y="0" width="152" height="28">
-            <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
-              <Fill color="#331e293b" />
-              <Stroke color="${accent.primary.replace('#', '#88')}" thickness="1.2" />
-            </RoundRectangle>
-          </PartDraw>
-          <PartText x="10" y="4" width="132" height="20">
-            <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#fff1f5f9">
-                <Template>%s (%d)
-                  <Parameter expression="[COMPLICATION.TEXT]" />
-                  <Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])" />
-                </Template>
-              </Font>
-            </Text>
-          </PartText>
-        </Complication>
-      </ComplicationSlot>
-    </Group>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="152" height="28">
+          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
+            <Fill color="#28ffffff" />
+            <Stroke color="${accent.primary.replace('#', '#88')}" thickness="1.2" />
+          </RoundRectangle>
+        </PartDraw>
+        <PartText x="10" y="4" width="132" height="20">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#fff1f5f9">
+              <Template>%s (%d)
+                <Parameter expression="[COMPLICATION.TEXT]" />
+                <Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])" />
+              </Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
   </Scene>
-</WatchFace>
-`;
+</WatchFace>`;
 }
 
 export function generateAndroidManifestXml(state: WatchSensorState): string {
@@ -540,6 +1278,27 @@ export function generateStringsXml(state: WatchSensorState): string {
 `;
 }
 
+export function generateLocalizedStringsFiles(
+  state: WatchSensorState
+): { path: string; content: string }[] {
+  const baseName = state.watchFaceName.trim() || 'Nebula Pulse Trio';
+  const wrap = (label: string) => `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">${escapeXmlAttr(label)}</string>
+</resources>
+`;
+
+  return [
+    { path: 'app/src/main/res/values/strings.xml', content: wrap(baseName) },
+    { path: 'app/src/main/res/values-pt-rBR/strings.xml', content: wrap(`${baseName} AMOLED`) },
+    { path: 'app/src/main/res/values-es/strings.xml', content: wrap(`${baseName} AMOLED 3D`) },
+    { path: 'app/src/main/res/values-de/strings.xml', content: wrap(`${baseName} 3D`) },
+    { path: 'app/src/main/res/values-fr/strings.xml', content: wrap(`${baseName} 3D`) },
+    { path: 'app/src/main/res/values-ko/strings.xml', content: wrap(`${baseName} 3D 트리오`) },
+    { path: 'app/src/main/res/values-ja/strings.xml', content: wrap(`${baseName} 3D トリオ`) },
+  ];
+}
+
 export function generateRootBuildGradleKts(): string {
   return `plugins {
     id("com.android.application") version "8.5.2" apply false
@@ -653,13 +1412,16 @@ Alvo: Wear OS 5 (API ${state.targetSdk}) / android:hasCode="false"
    - settings.gradle.kts / build.gradle.kts / gradle.properties
    - app/build.gradle.kts
    - app/src/main/AndroidManifest.xml
-   - app/src/main/res/values/strings.xml
+   - app/src/main/res/values/strings.xml (+ values-pt-rBR, es, de, fr, ko, ja)
+   - PLAY_STORE_LISTING_GLOBAL.txt (Preços globais, promo 50% OFF e textos em 6 idiomas)
    - app/src/main/res/xml/watch_face_info.xml
    - app/src/main/res/raw/watchface.xml
    - app/src/main/res/drawable/ic_heart_pulse.xml
    - app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml (ícone circular WO-G4)
    - ${
-     state.video.presetId === 'avatar-singularidade'
+     state.playStoreSafeExport
+       ? `Pacote Comercial Limpo (3 Modelos Originais AMOLED: Clima Crystal Glass, Feiticeira do Caos, Relíquia Arcana 3D)`
+       : state.video.presetId === 'avatar-singularidade'
        ? `app/src/main/res/drawable-nodpi/avatar_vigilance.webp
    - app/src/main/res/drawable-nodpi/avatar_energy_strike.webp
    - app/src/main/res/drawable-nodpi/avatar_lotus_meditation.webp
@@ -667,6 +1429,7 @@ Alvo: Wear OS 5 (API ${state.targetSdk}) / android:hasCode="false"
        : `app/src/main/res/drawable-nodpi/bg_${state.video.presetId.replace(/-/g, '_')}.webp`
    }
    - app/src/main/res/drawable-nodpi/bg_thumbnail.png
+   - app/src/main/res/drawable-nodpi/sky_clear.jpg (e sky_cloudy, sky_drizzle, sky_rain, sky_storm, sky_thunder, sky_night_clear, moon_full, sorceress_*, arcane_*)
 
 2. Como compilar e enviar SEM PC (usando apenas celular Android):
    - Extraia o .zip no celular e envie os arquivos para um repositório no GitHub (incluindo .github/workflows/build-wff.yml).
