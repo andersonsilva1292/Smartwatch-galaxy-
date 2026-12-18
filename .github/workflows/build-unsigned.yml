@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/build-unsigned.yml'
+      - 'app/**'
+      - 'phone/**'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/bundle/release/app-release.aab nebula-pulse-watch-v1.1.1-unsigned.aab
+          zip -d nebula-pulse-watch-v1.1.1-unsigned.aab 'base/dex/*' || true
           cp phone/build/outputs/bundle/release/phone-release.aab nebula-pulse-phone-v1.1.1-unsigned.aab
           gh release delete v1.1.1-unsigned --yes --cleanup-tag || true
           gh release create v1.1.1-unsigned \
