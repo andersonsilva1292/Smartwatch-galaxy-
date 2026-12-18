@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Nebula Pulse Trio 3D</string>
+    <string name="cfg_watch_model">Zifferblatt-Stil</string>
+    <string name="cfg_model_weather">Kristall-Wetter AMOLED</string>
+    <string name="cfg_model_avatar">Astral-Avatar</string>
+    <string name="cfg_model_sorceress">Karmesin-Aura AMOLED</string>
+    <string name="cfg_model_arcane">Arkanes Astrolabium 3D</string>
+    <string name="cfg_accent_color">Akzentfarbe</string>
+    <string name="cfg_color_orbital">Orbitalblau</string>
+    <string name="cfg_color_vital">Vitalgrün</string>
+    <string name="cfg_color_amber">Chrono-Bernstein</string>
+    <string name="cfg_color_crimson">Rubinrot</string>
+    <string name="cfg_show_seconds">Sekunden anzeigen</string>
+    <string name="cfg_show_step_arc">Schrittbogen</string>
+    <string name="cfg_aod_style">Always-On-Stil (AOD)</string>
+    <string name="cfg_aod_eclipse">Astral-Finsternis</string>
+    <string name="cfg_aod_ring">Singularitätsring</string>
+    <string name="cfg_aod_pure">Reines AMOLED</string>
+</resources>
