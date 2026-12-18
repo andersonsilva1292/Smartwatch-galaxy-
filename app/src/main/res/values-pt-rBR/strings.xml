@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Nebula Pulse Trio AMOLED</string>
+    <string name="cfg_watch_model">Modelo do Mostrador</string>
+    <string name="cfg_model_weather">Clima Crystal Glass AMOLED</string>
+    <string name="cfg_model_avatar">Avatar Astral</string>
+    <string name="cfg_model_sorceress">Feiticeira do Caos AMOLED</string>
+    <string name="cfg_model_arcane">Relíquia Arcana 3D AMOLED</string>
+    <string name="cfg_accent_color">Cor de Destaque</string>
+    <string name="cfg_color_orbital">Azul Orbital</string>
+    <string name="cfg_color_vital">Verde Vital</string>
+    <string name="cfg_color_amber">Âmbar Crono</string>
+    <string name="cfg_color_crimson">Rubi Esporte</string>
+    <string name="cfg_show_seconds">Exibir Segundos</string>
+    <string name="cfg_show_step_arc">Arco de Passos na Borda</string>
+    <string name="cfg_aod_style">Estilo Always-On (AOD)</string>
+    <string name="cfg_aod_eclipse">Eclipse Astral</string>
+    <string name="cfg_aod_ring">Anel Singularidade</string>
+    <string name="cfg_aod_pure">Puro AMOLED</string>
+</resources>
