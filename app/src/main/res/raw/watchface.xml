@@ -27,6 +27,7 @@
   <Scene backgroundColor="#ff000000">
     <ListConfiguration id="watchModel">
       <ListOption id="0">
+        <Group name="WeatherModelRoot" x="0" y="0" width="450" height="450">
         <!-- MODELO 1: Sistema de Clima Dinâmico Animado (Crystal Glassmorphism + Otimização Super AMOLED) -->
         <Group name="WeatherDynamicSkyLayer" x="0" y="0" width="450" height="450" alpha="255">
           <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -60,13 +61,13 @@
               </PartDraw>
               <PartDraw name="SunMoveAndRays" x="210" y="-12" width="230" height="230" pivotX="0.5" pivotY="0.5" alpha="205">
                 <Transform target="x" value="255">
-                  <Animation interpolation="ACCELERATE_DECELERATE" duration="14" repeatMode="REVERSE" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN_OUT" duration="14" repeat="-1" />
                 </Transform>
                 <Transform target="y" value="16">
-                  <Animation interpolation="ACCELERATE_DECELERATE" duration="11" repeatMode="REVERSE" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN_OUT" duration="11" repeat="-1" />
                 </Transform>
                 <Transform target="angle" value="360">
-                  <Animation interpolation="LINEAR" duration="22" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="22" repeat="-1" />
                 </Transform>
                 <Ellipse x="35" y="35" width="160" height="160">
                   <Fill color="#88fde047">
@@ -76,7 +77,7 @@
               </PartDraw>
               <PartDraw name="ClearHighWispsDrift" x="-160" y="64" width="260" height="72" alpha="95">
                 <Transform target="x" value="490">
-                  <Animation interpolation="LINEAR" duration="28" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="28" repeat="-1" />
                 </Transform>
                 <Ellipse x="10" y="18" width="140" height="42">
                   <Fill color="#55ffffff"><RadialGradient centerX="80" centerY="39" radius="68" colors="#77ffffff #00ffffff" positions="0 1" /></Fill>
@@ -99,7 +100,7 @@
               </PartDraw>
               <PartDraw name="TwinklingStarsNight" x="20" y="20" width="410" height="240" alpha="160">
                 <Transform target="alpha" value="255">
-                  <Animation interpolation="ACCELERATE_DECELERATE" duration="2.8" repeatMode="REVERSE" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN_OUT" duration="2.8" repeat="-1" />
                 </Transform>
                 <Ellipse x="42" y="34" width="3" height="3"><Fill color="#ffffffff" /></Ellipse>
                 <Ellipse x="118" y="22" width="2.5" height="2.5"><Fill color="#ffe0f2fe" /></Ellipse>
@@ -111,7 +112,7 @@
                 <PartImage x="0" y="0" width="100" height="100">
                   <Image resource="moon_full" />
                 </PartImage>
-                <PartDraw name="MoonPhaseShadowMask" x="0" y="0" width="96" height="96">
+                <Group name="MoonPhaseShadowMask" x="0" y="0" width="96" height="96">
                   <Condition>
                     <Expressions>
                       <Expression name="moonNew">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.0625 || ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.9375</Expression>
@@ -122,16 +123,16 @@
                       <Expression name="moonLastQtr">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.6875 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.8125</Expression>
                       <Expression name="moonWaningCres">((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &gt;= 0.8125 &amp;&amp; ((([UTC_TIMESTAMP] / 86400000 - 10962.76) % 29.53058867) / 29.53058867) &lt; 0.9375</Expression>
                     </Expressions>
-                    <Compare expression="moonNew"><Ellipse x="8" y="8" width="80" height="80"><Fill color="#ee020617" /></Ellipse></Compare>
-                    <Compare expression="moonWaxingCres"><Ellipse x="8" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></Compare>
-                    <Compare expression="moonFirstQtr"><Rectangle x="8" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></Compare>
-                    <Compare expression="moonWaxingGib"><Ellipse x="8" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></Compare>
-                    <Compare expression="moonWaningGib"><Ellipse x="66" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></Compare>
-                    <Compare expression="moonLastQtr"><Rectangle x="48" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></Compare>
-                    <Compare expression="moonWaningCres"><Ellipse x="30" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></Compare>
-                    <Default><Ellipse x="0" y="0" width="96" height="96"><Fill color="#00000000" /></Ellipse></Default>
+                    <Compare expression="moonNew"><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="8" y="8" width="80" height="80"><Fill color="#ee020617" /></Ellipse></PartDraw></Compare>
+                    <Compare expression="moonWaxingCres"><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="8" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></PartDraw></Compare>
+                    <Compare expression="moonFirstQtr"><PartDraw x="0" y="0" width="96" height="96"><Rectangle x="8" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></PartDraw></Compare>
+                    <Compare expression="moonWaxingGib"><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="8" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></PartDraw></Compare>
+                    <Compare expression="moonWaningGib"><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="66" y="8" width="22" height="80"><Fill color="#d8020617" /></Ellipse></PartDraw></Compare>
+                    <Compare expression="moonLastQtr"><PartDraw x="0" y="0" width="96" height="96"><Rectangle x="48" y="8" width="40" height="80"><Fill color="#e8020617" /></Rectangle></PartDraw></Compare>
+                    <Compare expression="moonWaningCres"><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="30" y="8" width="58" height="80"><Fill color="#e8020617" /></Ellipse></PartDraw></Compare>
+                    <Default><PartDraw x="0" y="0" width="96" height="96"><Ellipse x="0" y="0" width="96" height="96"><Fill color="#00000000" /></Ellipse></PartDraw></Default>
                   </Condition>
-                </PartDraw>
+                </Group>
               </Group>
             </Compare>
             <Compare expression="skyCloudyDay">
@@ -147,7 +148,7 @@
               </PartDraw>
               <PartDraw name="CloudySunMove" x="200" y="10" width="180" height="180" alpha="130">
                 <Transform target="x" value="250">
-                  <Animation interpolation="ACCELERATE_DECELERATE" duration="16" repeatMode="REVERSE" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN_OUT" duration="16" repeat="-1" />
                 </Transform>
                 <Ellipse x="30" y="30" width="120" height="120">
                   <Fill color="#66fde047">
@@ -157,7 +158,7 @@
               </PartDraw>
               <PartDraw name="MovingCloudsFar" x="-180" y="48" width="240" height="90" alpha="175">
                 <Transform target="x" value="490">
-                  <Animation interpolation="LINEAR" duration="24" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="24" repeat="-1" />
                 </Transform>
                 <Ellipse x="10" y="24" width="120" height="58">
                   <Fill color="#bbffffff"><RadialGradient centerX="70" centerY="48" radius="58" colors="#eef8fafc #0094a3b8" positions="0 1" /></Fill>
@@ -168,7 +169,7 @@
               </PartDraw>
               <PartDraw name="MovingCloudsNear" x="-220" y="108" width="280" height="105" alpha="200">
                 <Transform target="x" value="500">
-                  <Animation interpolation="LINEAR" duration="15" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="15" repeat="-1" />
                 </Transform>
                 <Ellipse x="16" y="26" width="142" height="66">
                   <Fill color="#ccffffff"><RadialGradient centerX="86" centerY="55" radius="68" colors="#ffffffff #0064748b" positions="0 1" /></Fill>
@@ -187,7 +188,7 @@
               </PartImage>
               <PartDraw name="MovingNightClouds" x="-210" y="72" width="280" height="105" alpha="190">
                 <Transform target="x" value="500">
-                  <Animation interpolation="LINEAR" duration="16" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="16" repeat="-1" />
                 </Transform>
                 <Ellipse x="16" y="24" width="145" height="66">
                   <Fill color="#aa475569"><RadialGradient centerX="88" centerY="52" radius="68" colors="#cc94a3b8 #000f172a" positions="0 1" /></Fill>
@@ -210,7 +211,7 @@
               </PartDraw>
               <PartDraw name="DrizzleCloudsDrift" x="-190" y="54" width="260" height="96" alpha="165">
                 <Transform target="x" value="490">
-                  <Animation interpolation="LINEAR" duration="17" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="17" repeat="-1" />
                 </Transform>
                 <Ellipse x="15" y="22" width="135" height="62">
                   <Fill color="#99cbd5e1"><RadialGradient centerX="82" centerY="50" radius="64" colors="#cccbd5e1 #00475569" positions="0 1" /></Fill>
@@ -221,7 +222,7 @@
               </PartDraw>
               <PartDraw name="DrizzleStreaks" x="40" y="40" width="370" height="320" angle="14" alpha="165">
                 <Transform target="y" value="180">
-                  <Animation interpolation="LINEAR" duration="1.4" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="1.4" repeat="-1" />
                 </Transform>
                 <Line startX="45" startY="0" endX="45" endY="24"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
                 <Line startX="135" startY="40" endX="135" endY="66"><Stroke color="#77bae6fd" thickness="1.5" cap="ROUND" /></Line>
@@ -242,7 +243,7 @@
               </PartDraw>
               <PartDraw name="RainCloudsDrift" x="-210" y="42" width="280" height="104" alpha="190">
                 <Transform target="x" value="500">
-                  <Animation interpolation="LINEAR" duration="13" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="13" repeat="-1" />
                 </Transform>
                 <Ellipse x="14" y="24" width="145" height="68">
                   <Fill color="#aa94a3b8"><RadialGradient centerX="86" centerY="54" radius="68" colors="#cc94a3b8 #001e293b" positions="0 1" /></Fill>
@@ -253,7 +254,7 @@
               </PartDraw>
               <PartDraw name="RainMultiLayer" x="30" y="20" width="390" height="360" angle="12" alpha="200">
                 <Transform target="y" value="240">
-                  <Animation interpolation="LINEAR" duration="0.8" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="0.8" repeat="-1" />
                 </Transform>
                 <Line startX="50" startY="0" endX="50" endY="38"><Stroke color="#aa7dd3fc" thickness="2" cap="ROUND" /></Line>
                 <Line startX="125" startY="30" endX="125" endY="72"><Stroke color="#aa38bdf8" thickness="2.2" cap="ROUND" /></Line>
@@ -275,7 +276,7 @@
               </PartDraw>
               <PartDraw name="StormCloudsFast" x="-230" y="34" width="300" height="114" alpha="210">
                 <Transform target="x" value="510">
-                  <Animation interpolation="LINEAR" duration="9.5" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="9.5" repeat="-1" />
                 </Transform>
                 <Ellipse x="12" y="24" width="155" height="74">
                   <Fill color="#bb475569"><RadialGradient centerX="88" centerY="56" radius="74" colors="#cc64748b #000f172a" positions="0 1" /></Fill>
@@ -286,7 +287,7 @@
               </PartDraw>
               <PartDraw name="StormIntenseRain" x="20" y="20" width="410" height="380" angle="18" alpha="220">
                 <Transform target="y" value="280">
-                  <Animation interpolation="LINEAR" duration="0.55" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="0.55" repeat="-1" />
                 </Transform>
                 <Line startX="40" startY="0" endX="40" endY="48"><Stroke color="#bb93c5fd" thickness="2.2" cap="ROUND" /></Line>
                 <Line startX="115" startY="25" endX="115" endY="74"><Stroke color="#bb60a5fa" thickness="2.2" cap="ROUND" /></Line>
@@ -308,7 +309,7 @@
               </PartDraw>
               <PartDraw name="ThunderCloudsFast" x="-230" y="32" width="300" height="114" alpha="210">
                 <Transform target="x" value="510">
-                  <Animation interpolation="LINEAR" duration="9.0" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="9.0" repeat="-1" />
                 </Transform>
                 <Ellipse x="14" y="24" width="155" height="74">
                   <Fill color="#bb475569"><RadialGradient centerX="90" centerY="56" radius="74" colors="#cc818cf8 #000f172a" positions="0 1" /></Fill>
@@ -319,7 +320,7 @@
               </PartDraw>
               <PartDraw name="LightningCloudFlash" x="65" y="24" width="320" height="160" alpha="0">
                 <Transform target="alpha" value="195">
-                  <Animation interpolation="ACCELERATE_DECELERATE" duration="3.8" repeatMode="REVERSE" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN_OUT" duration="3.8" repeat="-1" />
                 </Transform>
                 <Ellipse x="0" y="0" width="320" height="160">
                   <Fill color="#88c4b5fd">
@@ -329,7 +330,7 @@
               </PartDraw>
               <PartDraw name="ThunderHeavyRain" x="20" y="20" width="410" height="380" angle="18" alpha="220">
                 <Transform target="y" value="280">
-                  <Animation interpolation="LINEAR" duration="0.52" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="0.52" repeat="-1" />
                 </Transform>
                 <Line startX="55" startY="0" endX="55" endY="48"><Stroke color="#bbbae6fd" thickness="2.2" cap="ROUND" /></Line>
                 <Line startX="155" startY="30" endX="155" endY="78"><Stroke color="#bbe0f2fe" thickness="2.2" cap="ROUND" /></Line>
@@ -354,7 +355,7 @@
             y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
           <PartDraw name="GlassClockPanel" x="96" y="198" width="258" height="86" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="258" height="86" cornerRadius="22">
+            <RoundRectangle x="0" y="0" width="258" height="86" cornerRadiusX="22" cornerRadiusY="22">
               <Fill color="#1cffffff">
                 <LinearGradient startX="129" startY="0" endX="129" endY="86" colors="#2cffffff #10ffffff" positions="0 1" />
               </Fill>
@@ -363,14 +364,14 @@
           </PartDraw>
           <PartDraw name="GlassMetricLeft" x="96" y="294" width="125" height="48" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadius="16">
+            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadiusX="16" cornerRadiusY="16">
               <Fill color="#1affffff" />
               <Stroke color="#55ffffff" thickness="1.2" />
             </RoundRectangle>
           </PartDraw>
           <PartDraw name="GlassMetricRight" x="229" y="294" width="125" height="48" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadius="16">
+            <RoundRectangle x="0" y="0" width="125" height="48" cornerRadiusX="16" cornerRadiusY="16">
               <Fill color="#1affffff" />
               <Stroke color="#55ffffff" thickness="1.2" />
             </RoundRectangle>
@@ -382,7 +383,7 @@
             <Compare expression="glassHasWeather">
               <PartDraw name="GlassWeatherPill" x="126" y="44" width="198" height="32" alpha="255">
                 <Variant mode="AMBIENT" target="alpha" value="0" />
-                <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+                <RoundRectangle x="0" y="0" width="198" height="32" cornerRadiusX="16" cornerRadiusY="16">
                   <Fill color="#20ffffff" />
                   <Stroke color="#66ffffff" thickness="1.2" />
                 </RoundRectangle>
@@ -401,9 +402,9 @@
               </PartText>
             </Compare>
           </Condition>
-          <DigitalClock name="GlassMainClock" x="96" y="210" width="258" height="64">
+          <DigitalClock x="96" y="210" width="258" height="64">
             <Variant mode="AMBIENT" target="y" value="182" />
-            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="258" height="64">
+            <TimeText format="hh:mm" align="CENTER" x="0" y="0" width="258" height="64">
               <Font family="SYNC_TO_DEVICE" size="52" weight="BOLD" color="#ffffffff" />
             </TimeText>
           </DigitalClock>
@@ -449,7 +450,7 @@
             <Compare expression="hasScreenRain">
               <PartDraw name="GlassDropletsDripFast" x="70" y="45" width="310" height="320" alpha="195">
                 <Transform target="y" value="230">
-                  <Animation interpolation="ACCELERATE" duration="3.4" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN" duration="3.4" repeat="-1" />
                 </Transform>
                 <Ellipse x="34" y="18" width="8" height="11"><Fill color="#99e0f2fe" /><Stroke color="#aaffffff" thickness="0.8" /></Ellipse>
                 <Ellipse x="148" y="64" width="7" height="10"><Fill color="#99e0f2fe" /><Stroke color="#aaffffff" thickness="0.8" /></Ellipse>
@@ -457,7 +458,7 @@
               </PartDraw>
               <PartDraw name="GlassDropletsDripSlow" x="95" y="70" width="260" height="300" alpha="175">
                 <Transform target="y" value="190">
-                  <Animation interpolation="ACCELERATE" duration="4.8" repeatCount="-1" />
+                  <Animation interpolation="EASE_IN" duration="4.8" repeat="-1" />
                 </Transform>
                 <Ellipse x="42" y="32" width="6" height="8"><Fill color="#88bae6fd" /><Stroke color="#88ffffff" thickness="0.7" /></Ellipse>
                 <Ellipse x="182" y="14" width="7" height="9"><Fill color="#88bae6fd" /><Stroke color="#88ffffff" thickness="0.7" /></Ellipse>
@@ -465,9 +466,11 @@
             </Compare>
           </Condition>
         </Group>
+              </Group>
       </ListOption>
 
       <ListOption id="1">
+        <Group name="SorceressModelRoot" x="0" y="0" width="450" height="450">
         <!-- MODELO 3: Feiticeira do Caos AMOLED com Magia Escarlate 3D Reativa a Sensores -->
         <Group name="ScarletSorceressMagicLayer" x="0" y="0" width="450" height="450" alpha="255">
           <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -499,29 +502,29 @@
           <!-- Mandalas Hexagramas Escarlates Girando em 3D -->
           <PartDraw name="SorceressHexMandala" x="115" y="128" width="220" height="220" pivotX="0.5" pivotY="0.5" alpha="160">
             <Transform target="angle" value="360">
-              <Animation interpolation="LINEAR" duration="18" repeatCount="-1" />
+              <Animation interpolation="LINEAR" duration="18" repeat="-1" />
             </Transform>
-            <Arc x="0" y="0" width="220" height="220" startAngle="0" endAngle="360">
+            <Arc centerX="110" centerY="110" width="220" height="220" startAngle="0" endAngle="360">
               <Stroke color="#88ff2a55" thickness="1.6" />
             </Arc>
-            <Arc x="18" y="18" width="184" height="184" startAngle="20" endAngle="280">
+            <Arc centerX="110" centerY="110" width="184" height="184" startAngle="20" endAngle="280">
               <Stroke color="#aaff4b76" thickness="1.4" cap="ROUND" />
             </Arc>
           </PartDraw>
 
           <PartDraw name="SorceressOrbLeft" x="136" y="216" width="64" height="64" pivotX="0.5" pivotY="0.5" alpha="190">
             <Transform target="angle" value="-360">
-              <Animation interpolation="LINEAR" duration="8" repeatCount="-1" />
+              <Animation interpolation="LINEAR" duration="8" repeat="-1" />
             </Transform>
-            <Arc x="0" y="0" width="64" height="64" startAngle="0" endAngle="260">
+            <Arc centerX="32" centerY="32" width="64" height="64" startAngle="0" endAngle="260">
               <Stroke color="#ccff1744" thickness="2.2" cap="ROUND" />
             </Arc>
           </PartDraw>
           <PartDraw name="SorceressOrbRight" x="250" y="216" width="64" height="64" pivotX="0.5" pivotY="0.5" alpha="190">
             <Transform target="angle" value="360">
-              <Animation interpolation="LINEAR" duration="8" repeatCount="-1" />
+              <Animation interpolation="LINEAR" duration="8" repeat="-1" />
             </Transform>
-            <Arc x="0" y="0" width="64" height="64" startAngle="90" endAngle="350">
+            <Arc centerX="32" centerY="32" width="64" height="64" startAngle="90" endAngle="350">
               <Stroke color="#ccff1744" thickness="2.2" cap="ROUND" />
             </Arc>
           </PartDraw>
@@ -534,7 +537,7 @@
             y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
           <PartDraw name="SorceressTopPill" x="126" y="44" width="198" height="32" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadiusX="16" cornerRadiusY="16">
               <Fill color="#88000000" />
               <Stroke color="#55fb7185" thickness="1.2" />
             </RoundRectangle>
@@ -567,9 +570,9 @@
               </Font>
             </Text>
           </PartText>
-          <DigitalClock name="SorceressMainClock" x="96" y="294" width="258" height="54">
+          <DigitalClock x="96" y="294" width="258" height="54">
             <Variant mode="AMBIENT" target="y" value="182" />
-            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="258" height="54">
+            <TimeText format="hh:mm" align="CENTER" x="0" y="0" width="258" height="54">
               <Font family="SYNC_TO_DEVICE" size="46" weight="BOLD" color="#ffffffff" />
             </TimeText>
           </DigitalClock>
@@ -594,9 +597,11 @@
             </Text>
           </PartText>
         </Group>
+              </Group>
       </ListOption>
 
       <ListOption id="2">
+        <Group name="ArcaneModelRoot" x="0" y="0" width="450" height="450">
         <!-- MODELO 4: Relíquia Arcana 3D AMOLED (Astrolábio Mecânico, Esfera Armilar & Ponteiros Híbridos) -->
         <Group name="ArcaneRelic3DLayer" x="0" y="0" width="450" height="450" alpha="255">
           <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -610,7 +615,7 @@
             <Compare expression="arcaneSanctum">
               <PartImage x="-14" y="-14" width="478" height="478" pivotX="0.5" pivotY="0.5">
                 <Transform target="angle" value="360">
-                  <Animation interpolation="LINEAR" duration="90" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="90" repeat="-1" />
                 </Transform>
                 <Image resource="arcane_phoenix_ember" />
               </PartImage>
@@ -618,7 +623,7 @@
             <Default>
               <PartImage x="-14" y="-14" width="478" height="478" pivotX="0.5" pivotY="0.5">
                 <Transform target="angle" value="360">
-                  <Animation interpolation="LINEAR" duration="90" repeatCount="-1" />
+                  <Animation interpolation="LINEAR" duration="90" repeat="-1" />
                 </Transform>
                 <Image resource="arcane_astrolabe_gold" />
               </PartImage>
@@ -628,17 +633,17 @@
           <!-- Anéis Armilares Dourados 3D Girando em Profundidade -->
           <PartDraw name="ArcaneArmillaryOuter" x="61" y="61" width="328" height="328" pivotX="0.5" pivotY="0.5" alpha="210">
             <Transform target="angle" value="360">
-              <Animation interpolation="LINEAR" duration="24" repeatCount="-1" />
+              <Animation interpolation="LINEAR" duration="24" repeat="-1" />
             </Transform>
-            <Arc x="0" y="0" width="328" height="328" startAngle="0" endAngle="285">
+            <Arc centerX="164" centerY="164" width="328" height="328" startAngle="0" endAngle="285">
               <Stroke color="#ccfbbf24" thickness="2.0" cap="ROUND" />
             </Arc>
           </PartDraw>
           <PartDraw name="ArcaneArmillaryInner" x="93" y="93" width="264" height="264" pivotX="0.5" pivotY="0.5" alpha="195">
             <Transform target="angle" value="-360">
-              <Animation interpolation="LINEAR" duration="16" repeatCount="-1" />
+              <Animation interpolation="LINEAR" duration="16" repeat="-1" />
             </Transform>
-            <Arc x="0" y="0" width="264" height="264" startAngle="40" endAngle="310">
+            <Arc centerX="132" centerY="132" width="264" height="264" startAngle="40" endAngle="310">
               <Stroke color="#aafde047" thickness="1.6" cap="ROUND" />
             </Arc>
           </PartDraw>
@@ -658,7 +663,7 @@
             y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.16" />
           <PartDraw name="ArcaneTopPill" x="126" y="44" width="198" height="32" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadius="16">
+            <RoundRectangle x="0" y="0" width="198" height="32" cornerRadiusX="16" cornerRadiusY="16">
               <Fill color="#99000000" />
               <Stroke color="#55fbbf24" thickness="1.2" />
             </RoundRectangle>
@@ -691,12 +696,12 @@
               </Font>
             </Text>
           </PartText>
-          <DigitalClock name="ArcaneMainClock" x="135" y="302" width="180" height="38">
+          <DigitalClock x="135" y="302" width="180" height="38">
             <Variant mode="AMBIENT" target="x" value="96" />
             <Variant mode="AMBIENT" target="y" value="182" />
             <Variant mode="AMBIENT" target="width" value="258" />
             <Variant mode="AMBIENT" target="height" value="64" />
-            <TimeText format="HH:mm" align="CENTER" x="0" y="0" width="180" height="38">
+            <TimeText format="hh:mm" align="CENTER" x="0" y="0" width="180" height="38">
               <Font family="SYNC_TO_DEVICE" size="28" weight="BOLD" color="#ffffffff" />
             </TimeText>
           </DigitalClock>
@@ -721,6 +726,7 @@
             </Text>
           </PartText>
         </Group>
+              </Group>
       </ListOption>
     </ListConfiguration>
 
@@ -729,10 +735,10 @@
       <BooleanOption id="TRUE">
         <PartDraw name="StepProgressTrack" x="7" y="7" width="436" height="436" alpha="235">
           <Variant mode="AMBIENT" target="alpha" value="65" />
-          <Arc x="0" y="0" width="436" height="436" startAngle="0" endAngle="360">
+          <Arc centerX="218" centerY="218" width="436" height="436" startAngle="0" endAngle="360">
             <Stroke color="#24ffffff" thickness="3.5" cap="ROUND" />
           </Arc>
-          <Arc x="0" y="0" width="436" height="436" startAngle="0" endAngle="360">
+          <Arc centerX="218" centerY="218" width="436" height="436" startAngle="0" endAngle="360">
             <Transform target="endAngle" value="360 * clamp([STEP_PERCENT], 0, 100) / 100" />
             <Stroke color="#ffFBBF24" thickness="3.5" cap="ROUND" />
           </Arc>
@@ -749,7 +755,7 @@
             <Ellipse x="0" y="0" width="364" height="364">
               <Stroke color="#3da855f7" thickness="1" />
             </Ellipse>
-            <Arc x="122" y="29" width="120" height="62" startAngle="200" endAngle="340">
+            <Arc centerX="182" centerY="60" width="120" height="62" startAngle="200" endAngle="340">
               <Stroke color="#b8a855f7" thickness="1.6" cap="ROUND" />
             </Arc>
             <Ellipse x="158" y="41" width="48" height="48">
@@ -773,7 +779,7 @@
         </ListOption>
         <ListOption id="2">
           <PartDraw name="AmbientMinimalDivider" x="195" y="142" width="60" height="2" alpha="160">
-            <RoundRectangle x="0" y="0" width="60" height="2" cornerRadius="1">
+            <RoundRectangle x="0" y="0" width="60" height="2" cornerRadiusX="1" cornerRadiusY="1">
               <Fill color="#99FBBF24" />
             </RoundRectangle>
           </PartDraw>
@@ -812,7 +818,7 @@
         defaultSystemProviderType="SHORT_TEXT" />
       <Complication type="SHORT_TEXT">
         <PartDraw x="0" y="0" width="152" height="28">
-          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
+          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadiusX="14" cornerRadiusY="14">
             <Fill color="#28ffffff" />
             <Stroke color="#66ffffff" thickness="1.2" />
           </RoundRectangle>
@@ -829,7 +835,7 @@
       </Complication>
       <Complication type="RANGED_VALUE">
         <PartDraw x="0" y="0" width="152" height="28">
-          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadius="14">
+          <RoundRectangle x="0" y="0" width="152" height="28" cornerRadiusX="14" cornerRadiusY="14">
             <Fill color="#28ffffff" />
             <Stroke color="#88FBBF24" thickness="1.2" />
           </RoundRectangle>
