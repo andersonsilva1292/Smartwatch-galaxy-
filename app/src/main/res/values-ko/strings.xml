@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_face_name">Nebula Pulse Trio 3D 트리오</string>
-    <string name="cfg_watch_model">워치 페이스 스타일</string>
-    <string name="cfg_model_weather">크리스탈 날씨 AMOLED</string>
-    <string name="cfg_model_avatar">아스트랄 아바타</string>
-    <string name="cfg_model_sorceress">크림슨 오라 AMOLED</string>
-    <string name="cfg_model_arcane">아케인 아스트롤라베 3D</string>
-    <string name="cfg_accent_color">강조 색상</string>
-    <string name="cfg_color_orbital">오비탈 블루</string>
-    <string name="cfg_color_vital">바이탈 그린</string>
-    <string name="cfg_color_amber">크로노 앰버</string>
-    <string name="cfg_color_crimson">크림슨 루비</string>
+    <string name="watch_face_name">Nebula Pulse 코스믹 AMOLED</string>
+    <string name="cfg_accent">강조 색상</string>
+    <string name="cfg_accent_sky">오비탈 블루</string>
+    <string name="cfg_accent_vital">바이탈 그린</string>
+    <string name="cfg_accent_amber">크로노 앰버</string>
+    <string name="cfg_accent_crimson">스포츠 루비</string>
     <string name="cfg_show_seconds">초 표시</string>
-    <string name="cfg_show_step_arc">걸음 아크 표시</string>
-    <string name="cfg_aod_style">AOD 스타일</string>
+    <string name="cfg_show_step_arc">테두리 걸음 수 아크</string>
+    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
     <string name="cfg_aod_eclipse">아스트랄 이클립스</string>
-    <string name="cfg_aod_ring">싱귤래리티 링</string>
-    <string name="cfg_aod_pure">순수 AMOLED</string>
+    <string name="cfg_aod_ring">오비탈 링</string>
+    <string name="cfg_aod_pure">퓨어 AMOLED</string>
+    <string name="cfg_use_lotus_aod">로터스 사용 (AOD AMOLED)</string>
 </resources>
