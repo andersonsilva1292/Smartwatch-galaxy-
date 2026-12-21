@@ -1,32 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
-    <string name="hero_subtitle">App Companheiro Wear OS 5 · 3 Mostradores AMOLED</string>
-    <string name="watch_status_checking">Procurando relógio Wear OS pareado…</string>
-    <string name="watch_status_connected">Conectado: %1$s</string>
-    <string name="watch_status_none">Nenhum relógio Wear OS conectado agora. Pareie seu relógio no Galaxy Wearable e toque abaixo.</string>
-    <string name="btn_install_watch">Instalar no Relógio (1 Toque)</string>
-    <string name="msg_watch_opened">Abrindo a Google Play no seu relógio…</string>
-    <string name="msg_watch_fallback">Não foi possível abrir no relógio automaticamente. Abra a Play Store no relógio e busque por Nebula Pulse: 3D AMOLED Trio.</string>
-    <string name="section_preview">Prévia dos 3 Mostradores 3D</string>
-    <string name="face_weather">Clima Crystal</string>
-    <string name="face_sorceress">Magia Escarlate</string>
-    <string name="face_arcane">Astrolábio 3D</string>
-    <string name="face_weather_desc">Céu dinâmico (Sol, Chuva, Noite e Fases da Lua reais) com vidro translúcido e AOD AMOLED #000000.</string>
-    <string name="face_sorceress_desc">Arte de fantasia sombria com mandalas escarlates reativas a batimentos e inclinação do pulso. AOD #000000.</string>
-    <string name="face_arcane_desc">Astrolábio dourado 3D com anéis armilares, ponteiros metálicos e visor digital híbrido. AOD #000000.</string>
-    <string name="section_customize">Como Personalizar Cores &amp; AOD</string>
-    <string name="customize_body">O Watch Face Format v2 mantém tudo 100% nativo e econômico. Após instalar, segure a tela do relógio (ou abra Galaxy Wearable &gt; Mostradores) e toque em Personalizar para escolher Cor de Destaque, Segundos, Arco de Passos, Estilo AOD e Complicação.</string>
-    <string name="section_release">Versões &amp; Apoio ao Testador</string>
-    <string name="release_info">App Celular: v1.1.1 (10009)
-Mostrador WFF v2: v1.1.1 (9)
-Dias locais desde a 1ª abertura: %1$d (estimativa)</string>
-    <string name="section_help">Ajuda Rápida</string>
-    <string name="faq_body">• Código promocional: Agora resgata normalmente na Play Store do celular.
-• Relógio mostra preço em vez de Instalar: Aguarde alguns minutos após aceitar o link do teste ou confira a conta ativa na Play Store do relógio.
-• Zero coleta de dados: Nenhum dado sai do seu relógio.</string>
+    <string name="app_name">Nebula Pulse AMOLED</string>
+    <string name="companion_subtitle">Companheiro Wear OS 5+ · Avatar Cósmico</string>
+    <string name="section_customization">Personalização &amp; Always-on Display (Prévia)</string>
+    <string name="label_aod_preview">Testar AOD Agora</string>
+    <string name="label_wff_customize_hint">Apenas prévia ao vivo: mostradores WFF v2 (hasCode=&quot;false&quot;) não recebem comandos de apps externos. Para aplicar ou personalizar no relógio, use o Galaxy Wearable ou mantenha o mostrador pressionado no pulso.</string>
+    <string name="section_accent">Cor de Destaque</string>
+    <string name="aod_eclipse">Eclipse</string>
+    <string name="aod_ring">Anel</string>
+    <string name="aod_pure">Puro</string>
+    <string name="cfg_show_seconds">Exibir Segundos</string>
+    <string name="cfg_show_step_arc">Arco de Passos na Borda</string>
+    <string name="btn_open_watch_store">Abrir na Play Store do Relógio</string>
+    <string name="btn_open_galaxy_wearable">Personalizar no Galaxy Wearable</string>
     <string name="btn_privacy">Política de Privacidade</string>
-    <string name="btn_support">Suporte por E-mail</string>
-    <string name="btn_rate">Avaliar na Play Store</string>
-    <string name="footer_dev">AndersonSantos0612 · Classificação Livre · Coleta Zero</string>
+    <string name="status_checking">Verificando relógio conectado...</string>
+    <string name="status_watch_connected">Conectado: %1$s</string>
+    <string name="status_watch_disconnected">Nenhum relógio conectado no Galaxy Wearable</string>
+    <string name="status_wearable_unavailable">Serviço Wearable indisponível neste celular. Abra o Galaxy Wearable para parear o relógio ou personalize direto no mostrador.</string>
+    <string name="status_wearable_not_installed">Galaxy Wearable não instalado. Abrindo na Play Store...</string>
+    <string name="status_sync_error">Erro de conexão: %1$s</string>
+    <string name="status_open_watch_ok">Comando enviado ao relógio</string>
+    <string name="action_wake_screen">Despertar tela</string>
+    <string name="action_use_lotus_aod">Usar Lótus (AOD AMOLED)</string>
 </resources>
