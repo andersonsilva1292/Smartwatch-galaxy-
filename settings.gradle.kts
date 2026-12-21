@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "NebulaPulseTrio"
+rootProject.name = "NebulaPulse"
 include(":app", ":phone")
