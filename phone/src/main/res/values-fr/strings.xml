@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
-    <string name="hero_subtitle">Compagnon Wear OS 5 · 3 Cadrans AMOLED</string>
-    <string name="watch_status_checking">Recherche d’une montre Wear OS associée…</string>
-    <string name="watch_status_connected">Connectée : %1$s</string>
-    <string name="watch_status_none">Aucune montre Wear OS connectée. Associez-la dans Galaxy Wearable.</string>
-    <string name="btn_install_watch">Installer sur la montre (1 geste)</string>
-    <string name="msg_watch_opened">Ouverture de Google Play sur la montre…</string>
-    <string name="msg_watch_fallback">Ouverture automatique impossible. Recherchez Nebula Pulse: 3D AMOLED Trio sur la montre.</string>
-    <string name="section_preview">Aperçu des 3 cadrans 3D</string>
-    <string name="face_weather">Météo Cristal</string>
-    <string name="face_sorceress">Aura Pourpre</string>
-    <string name="face_arcane">Astrolabe 3D</string>
-    <string name="face_weather_desc">Ciel dynamique (Soleil, Pluie, Nuit et vraies phases lunaires) avec AOD #000000.</string>
-    <string name="face_sorceress_desc">Art dark fantasy avec anneaux réactifs au rythme cardiaque et à l’inclinaison.</string>
-    <string name="face_arcane_desc">Astrolabe doré 3D avec anneaux armillaires, aiguilles métalliques et heure hybride.</string>
-    <string name="section_customize">Personnaliser les couleurs et l’AOD</string>
-    <string name="customize_body">Watch Face Format v2 est 100% natif. Maintenez l’écran de la montre appuyé (ou ouvrez Galaxy Wearable) puis touchez Personnaliser.</string>
-    <string name="section_release">Versions et infos</string>
-    <string name="release_info">App Téléphone : v1.1.1 (10009)\nMontre WFF v2 : v1.1.1 (9)\nJours locaux depuis l’ouverture : %1$d</string>
-    <string name="section_help">FAQ rapide</string>
-    <string name="faq_body">• Code promo : Utilisable directement sur le Play Store mobile.\n• Aucune collecte de données : tout reste sur la montre.</string>
-    <string name="btn_privacy">Confidentialité</string>
-    <string name="btn_support">Support e-mail</string>
-    <string name="btn_rate">Noter sur Play Store</string>
-    <string name="footer_dev">AndersonSantos0612 · Zéro collecte de données</string>
+    <string name="app_name">Nebula Pulse AMOLED</string>
+    <string name="companion_subtitle">Compagnon Wear OS 5+ · Avatar Cosmique</string>
+    <string name="section_customization">Personnalisation &amp; Always-on Display (Aperçu)</string>
+    <string name="label_aod_preview">Tester l’AOD Maintenant</string>
+    <string name="label_wff_customize_hint">Aperçu en direct uniquement : les cadrans WFF v2 (hasCode=&quot;false&quot;) ne reçoivent pas de commandes externes. Utilisez Galaxy Wearable ou maintenez le cadran appuyé sur la montre.</string>
+    <string name="section_accent">Couleur d’Accent</string>
+    <string name="aod_eclipse">Éclipse</string>
+    <string name="aod_ring">Anneau</string>
+    <string name="aod_pure">Pur</string>
+    <string name="cfg_show_seconds">Afficher les Secondes</string>
+    <string name="cfg_show_step_arc">Arc de Pas sur le Bord</string>
+    <string name="btn_open_watch_store">Ouvrir sur la Montre</string>
+    <string name="btn_open_galaxy_wearable">Personnaliser dans Galaxy Wearable</string>
+    <string name="btn_privacy">Politique de Confidentialité</string>
+    <string name="status_checking">Recherche de montre...</string>
+    <string name="status_watch_connected">Connecté : %1$s</string>
+    <string name="status_watch_disconnected">Aucune montre connectée dans Galaxy Wearable</string>
+    <string name="status_wearable_unavailable">Service Wearable indisponible sur ce téléphone. Ouvrez Galaxy Wearable pour associer la montre ou modifiez depuis la montre.</string>
+    <string name="status_wearable_not_installed">Galaxy Wearable non installé. Ouverture du Play Store...</string>
+    <string name="status_sync_error">Erreur de connexion : %1$s</string>
+    <string name="status_open_watch_ok">Commande envoyée à la montre</string>
+    <string name="action_wake_screen">Réveiller l\'écran</string>
+    <string name="action_use_lotus_aod">Utiliser le Lotus (AOD AMOLED)</string>
 </resources>
