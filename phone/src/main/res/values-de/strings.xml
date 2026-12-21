@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nebula Pulse: 3D AMOLED Trio</string>
-    <string name="hero_subtitle">Wear OS 5 Begleiter · 3 AMOLED-Zifferblätter</string>
-    <string name="watch_status_checking">Suche gekoppelte Wear OS Uhr…</string>
-    <string name="watch_status_connected">Verbunden: %1$s</string>
-    <string name="watch_status_none">Keine Wear OS Uhr verbunden. Bitte in Galaxy Wearable koppeln.</string>
-    <string name="btn_install_watch">Auf Uhr installieren (1 Tipp)</string>
-    <string name="msg_watch_opened">Google Play wird auf der Uhr geöffnet…</string>
-    <string name="msg_watch_fallback">Automatischer Start fehlgeschlagen. Bitte suche Nebula Pulse: 3D AMOLED Trio im Play Store auf der Uhr.</string>
-    <string name="section_preview">3D-Zifferblatt-Vorschau</string>
-    <string name="face_weather">Kristall-Wetter</string>
-    <string name="face_sorceress">Karmesin-Aura</string>
-    <string name="face_arcane">Astrolabium 3D</string>
-    <string name="face_weather_desc">Dynamischer Himmel (Sonne, Regen, Nacht &amp; echte Mondphasen) mit #000000 AMOLED AOD.</string>
-    <string name="face_sorceress_desc">Dunkle Fantasy-Kunst mit puls- und neigungsreaktiven Ringen. AOD #000000.</string>
-    <string name="face_arcane_desc">Goldenes 3D-Astrolabium mit Armillarringen, Metallzeigern und Digitalanzeige.</string>
-    <string name="section_customize">Farben &amp; AOD anpassen</string>
-    <string name="customize_body">Watch Face Format v2 nutzt 100% native Anpassung. Halte das Zifferblatt gedrückt (oder öffne Galaxy Wearable) und tippe auf Anpassen.</string>
-    <string name="section_release">Version &amp; Info</string>
-    <string name="release_info">Begleit-App: v1.1.1 (10009)\nUhr WFF v2: v1.1.1 (9)\nLokale Tage seit erstem Öffnen: %1$d</string>
-    <string name="section_help">Kurze Hilfe</string>
-    <string name="faq_body">• Aktionscode: Direkt im Play Store auf dem Smartphone einlösbar.\n• Keine Datenerfassung: Alle Sensoren bleiben lokal auf der Uhr.</string>
-    <string name="btn_privacy">Datenschutz</string>
-    <string name="btn_support">E-Mail-Support</string>
-    <string name="btn_rate">Im Play Store bewerten</string>
-    <string name="footer_dev">AndersonSantos0612 · Keine Datenerfassung</string>
+    <string name="app_name">Nebula Pulse AMOLED</string>
+    <string name="companion_subtitle">Wear OS 5+ Begleiter · Kosmos-Avatar</string>
+    <string name="section_customization">Anpassung &amp; Always-on Display (Vorschau)</string>
+    <string name="label_aod_preview">AOD jetzt testen</string>
+    <string name="label_wff_customize_hint">Nur Live-Vorschau: WFF v2-Zifferblätter (hasCode=&quot;false&quot;) empfangen keine Befehle von externen Apps. Zum Anpassen nutze Galaxy Wearable oder halte das Zifferblatt auf der Uhr gedrückt.</string>
+    <string name="section_accent">Akzentfarbe</string>
+    <string name="aod_eclipse">Finsternis</string>
+    <string name="aod_ring">Ring</string>
+    <string name="aod_pure">Pur</string>
+    <string name="cfg_show_seconds">Sekunden anzeigen</string>
+    <string name="cfg_show_step_arc">Schritt-Bogen am Rand</string>
+    <string name="btn_open_watch_store">Im Play Store auf Uhr öffnen</string>
+    <string name="btn_open_galaxy_wearable">In Galaxy Wearable anpassen</string>
+    <string name="btn_privacy">Datenschutzerklärung</string>
+    <string name="status_checking">Verbundenes Gerät prüfen...</string>
+    <string name="status_watch_connected">Verbunden: %1$s</string>
+    <string name="status_watch_disconnected">Keine Uhr in Galaxy Wearable verbunden</string>
+    <string name="status_wearable_unavailable">Wearable-Dienst auf diesem Smartphone nicht verfügbar. Öffne Galaxy Wearable zum Koppeln oder passe direkt auf der Uhr an.</string>
+    <string name="status_wearable_not_installed">Galaxy Wearable nicht installiert. Play Store wird geöffnet...</string>
+    <string name="status_sync_error">Verbindungsfehler: %1$s</string>
+    <string name="status_open_watch_ok">Befehl an Uhr gesendet</string>
+    <string name="action_wake_screen">Bildschirm wecken</string>
+    <string name="action_use_lotus_aod">Lotus verwenden (AOD AMOLED)</string>
 </resources>
