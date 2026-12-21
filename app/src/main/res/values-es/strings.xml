@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_face_name">Nebula Pulse Trio AMOLED 3D</string>
-    <string name="cfg_watch_model">Estilo de Esfera</string>
-    <string name="cfg_model_weather">Clima Cristal AMOLED</string>
-    <string name="cfg_model_avatar">Avatar Astral</string>
-    <string name="cfg_model_sorceress">Aura Carmesí AMOLED</string>
-    <string name="cfg_model_arcane">Astrolabio Arcano 3D</string>
-    <string name="cfg_accent_color">Color de Acento</string>
-    <string name="cfg_color_orbital">Azul Orbital</string>
-    <string name="cfg_color_vital">Verde Vital</string>
-    <string name="cfg_color_amber">Ámbar Crono</string>
-    <string name="cfg_color_crimson">Rubí Deportivo</string>
+    <string name="watch_face_name">Nebula Pulse AMOLED</string>
+    <string name="cfg_accent">Color de Acento</string>
+    <string name="cfg_accent_sky">Azul Orbital</string>
+    <string name="cfg_accent_vital">Verde Vital</string>
+    <string name="cfg_accent_amber">Ámbar Crono</string>
+    <string name="cfg_accent_crimson">Rubí Deportivo</string>
     <string name="cfg_show_seconds">Mostrar Segundos</string>
     <string name="cfg_show_step_arc">Arco de Pasos</string>
-    <string name="cfg_aod_style">Estilo Always-On (AOD)</string>
+    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
     <string name="cfg_aod_eclipse">Eclipse Astral</string>
-    <string name="cfg_aod_ring">Anillo Singularidad</string>
+    <string name="cfg_aod_ring">Anillo Orbital</string>
     <string name="cfg_aod_pure">AMOLED Puro</string>
+    <string name="cfg_use_lotus_aod">Usar Loto (AOD AMOLED)</string>
 </resources>
