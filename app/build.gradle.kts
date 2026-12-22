@@ -10,8 +10,8 @@ android {
         applicationId = "com.watchstudio.gw7.dynamic"
         minSdk = 34
         targetSdk = 35
-        versionCode = 18
-        versionName = "1.1.10"
+        versionCode = 23
+        versionName = "1.1.15"
     }
 
     signingConfigs {

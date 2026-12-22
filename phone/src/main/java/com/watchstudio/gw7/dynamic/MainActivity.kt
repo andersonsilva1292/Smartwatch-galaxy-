@@ -389,11 +389,7 @@ private fun CompanionScreen(
     var selectedAccent by remember { mutableIntStateOf(2) }
     var showSeconds by remember { mutableStateOf(true) }
     var showStepArc by remember { mutableStateOf(true) }
-    var aodStyle by remember { mutableIntStateOf(0) }
-    var aodPreview by remember { mutableStateOf(false) }
-    var useLotusAod by remember { mutableStateOf(true) }
 
-    var previewGestureIdx by remember { mutableIntStateOf(0) }
     val heartRate = 75
     val stepCount = 6420
     val stepGoal = 10000
@@ -427,11 +423,6 @@ private fun CompanionScreen(
     )
     val accentNames = listOf("Azul Orbital", "Verde Vital", "Âmbar Crono", "Rubi Esporte")
     val accent = accents[selectedAccent]
-    val aodMeta = listOf(
-        Pair(stringResource(R.string.aod_eclipse), "~11% OPR"),
-        Pair(stringResource(R.string.aod_ring), "~8% OPR"),
-        Pair(stringResource(R.string.aod_pure), "~5% OPR"),
-    )
 
     val stepPct = (stepCount.toFloat() / stepGoal.toFloat()).coerceIn(0f, 1f)
 
@@ -445,11 +436,7 @@ private fun CompanionScreen(
         SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(Date(liveNowMs)).uppercase(Locale.getDefault())
     }
 
-    val activeAvatarAnimRes = if (previewGestureIdx == 1) {
-        R.drawable.avatar_lotus_meditation
-    } else {
-        R.drawable.avatar_awakening
-    }
+    val activeAvatarAnimRes = R.drawable.avatar_lotus_meditation
 
     val disconnectedDefault = stringResource(R.string.status_checking)
     LaunchedEffect(Unit) {
@@ -491,17 +478,9 @@ private fun CompanionScreen(
                 .clip(CircleShape)
                 .border(4.dp, Color(0xFF1E293B), CircleShape)
                 .background(Color.Black)
-                .clickable {
-                    if (aodPreview) {
-                        aodPreview = false
-                    } else {
-                        previewGestureIdx = (previewGestureIdx + 1) % 2
-                        tapPulseAt = System.currentTimeMillis()
-                    }
-                },
+                .clickable { tapPulseAt = System.currentTimeMillis() },
             contentAlignment = Alignment.Center
         ) {
-            if (!aodPreview) {
                 AnimatedWebpPreview(
                     animResId = activeAvatarAnimRes,
                     fallbackResId = R.drawable.bg_thumbnail,
@@ -583,62 +562,6 @@ private fun CompanionScreen(
                         }
                     }
                 }
-            } else {
-                // Pure #000000 AMOLED AOD (with step arc, divider, and optional analog hour/minute hands)
-                if (useLotusAod) {
-                    Image(
-                        painter = painterResource(R.drawable.avatar_lotus_meditation),
-                        contentDescription = stringResource(R.string.action_use_lotus_aod),
-                        modifier = Modifier.fillMaxSize().alpha(0.35f)
-                    )
-                }
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    if (showStepArc) {
-                        val arcAlpha = if (aodStyle == 2) 0.16f else 0.32f
-                        drawArc(
-                            color = Color.White.copy(alpha = 0.08f),
-                            startAngle = -90f,
-                            sweepAngle = 360f,
-                            useCenter = false,
-                            topLeft = Offset(8.dp.toPx(), 8.dp.toPx()),
-                            size = Size(size.width - 16.dp.toPx(), size.height - 16.dp.toPx()),
-                            style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-                        )
-                        drawArc(
-                            color = accent.copy(alpha = arcAlpha),
-                            startAngle = -90f,
-                            sweepAngle = 360f * stepPct,
-                            useCenter = false,
-                            topLeft = Offset(8.dp.toPx(), 8.dp.toPx()),
-                            size = Size(size.width - 16.dp.toPx(), size.height - 16.dp.toPx()),
-                            style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-                        )
-                    }
-                    when (aodStyle) {
-                        0 -> {
-                            drawCircle(Color(0x3DA855F7), radius = size.minDimension * 0.41f, style = Stroke(width = 1.dp.toPx()))
-                            drawCircle(accent, radius = 16.dp.toPx(), center = Offset(size.width / 2f, size.height * 0.22f), style = Stroke(width = 1.2.dp.toPx()))
-                        }
-                        1 -> {
-                            drawCircle(accent, radius = size.minDimension * 0.40f, style = Stroke(width = 1.2.dp.toPx()))
-                            drawCircle(Color(0x59C084FC), radius = size.minDimension * 0.34f, style = Stroke(width = 1.dp.toPx()))
-                        }
-                        else -> {
-                            drawLine(
-                                color = accent.copy(alpha = 0.8f),
-                                start = Offset(size.width / 2f - 28.dp.toPx(), size.height * 0.31f),
-                                end = Offset(size.width / 2f + 28.dp.toPx(), size.height * 0.31f),
-                                strokeWidth = 2.dp.toPx(),
-                                cap = StrokeCap.Round
-                            )
-                        }
-                    }
-                }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = dateLabel, color = Color(0xFF94A3B8), fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                    Text(text = timeHmText, color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.Bold)
-                }
-            }
         }
 
         // Connection Status Pill
@@ -684,27 +607,6 @@ private fun CompanionScreen(
                 Switch(checked = showStepArc, onCheckedChange = { showStepArc = it })
             }
 
-            Text("Always-on Display (AOD AMOLED)", color = Color(0xFF94A3B8), fontSize = 11.sp)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                aodMeta.forEachIndexed { idx, (label, opr) ->
-                    ChipOption(label = label, active = idx == aodStyle, accent = accent, modifier = Modifier.weight(1f), hint = opr) {
-                        aodStyle = idx
-                        aodPreview = true
-                    }
-                }
-            }
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(stringResource(R.string.label_aod_preview), color = Color.White, fontSize = 13.sp)
-                Switch(checked = aodPreview, onCheckedChange = { aodPreview = it })
-            }
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(stringResource(R.string.action_use_lotus_aod), color = Color.White, fontSize = 13.sp)
-                Switch(checked = useLotusAod, onCheckedChange = { useLotusAod = it; if (it) aodPreview = true })
-            }
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(stringResource(R.string.action_wake_screen), color = Color.White, fontSize = 13.sp)
-                Switch(checked = !aodPreview, onCheckedChange = { wake -> aodPreview = !wake })
-            }
             Text(
                 text = stringResource(R.string.label_wff_customize_hint),
                 color = Color(0xFFFBBF24),
@@ -738,7 +640,7 @@ private fun CompanionScreen(
         }
 
         Text(
-            text = "$packageName · v1.1.10 (10018)",
+            text = "$packageName · v1.1.15 (10023)",
             color = Color(0xFF64748B),
             fontSize = 11.sp
         )

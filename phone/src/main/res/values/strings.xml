@@ -2,13 +2,9 @@
 <resources>
     <string name="app_name">Nebula Pulse</string>
     <string name="companion_subtitle">Wear OS 5+ Companion · Cosmic Avatar</string>
-    <string name="section_customization">Customization &amp; Always-on Display (Preview)</string>
-    <string name="label_aod_preview">Test AOD Mode Now</string>
+    <string name="section_customization">Customization (Preview)</string>
     <string name="label_wff_customize_hint">Live preview only: WFF v2 watch faces (hasCode=&quot;false&quot;) do not receive commands from external apps. To apply or customize on your watch, use Galaxy Wearable or press and hold the watch face on your wrist.</string>
     <string name="section_accent">Accent Color</string>
-    <string name="aod_eclipse">Eclipse</string>
-    <string name="aod_ring">Ring</string>
-    <string name="aod_pure">Pure</string>
     <string name="cfg_show_seconds">Show Seconds</string>
     <string name="cfg_show_step_arc">Edge Step Goal Arc</string>
     <string name="btn_open_watch_store">Open on Watch Play Store</string>
@@ -21,6 +17,4 @@
     <string name="status_wearable_not_installed">Galaxy Wearable not installed. Opening Play Store...</string>
     <string name="status_sync_error">Connection error: %1$s</string>
     <string name="status_open_watch_ok">Watch Play Store prompt sent</string>
-    <string name="action_wake_screen">Wake screen</string>
-    <string name="action_use_lotus_aod">Use Lotus (AOD AMOLED)</string>
 </resources>

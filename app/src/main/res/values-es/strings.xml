@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">Rubí Deportivo</string>
     <string name="cfg_show_seconds">Mostrar Segundos</string>
     <string name="cfg_show_step_arc">Arco de Pasos</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">Eclipse Astral</string>
-    <string name="cfg_aod_ring">Anillo Orbital</string>
-    <string name="cfg_aod_pure">AMOLED Puro</string>
-    <string name="cfg_use_lotus_aod">Usar Loto (AOD AMOLED)</string>
+    <string name="cfg_avatar">Avatar</string>
+    <string name="cfg_avatar_awakening">Despertar</string>
+    <string name="cfg_avatar_lotus">Meditación Loto</string>
 </resources>

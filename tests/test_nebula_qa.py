@@ -114,10 +114,10 @@ class TestStringsParity(unittest.TestCase):
 class TestBundles(unittest.TestCase):
     """Valida os AABs assinados quando presentes (pula se não existirem)."""
 
-    AAB_DIR = os.path.expanduser("~/workspace/your_files/nebula-pulse-v1.1.10")
+    AAB_DIR = os.path.expanduser("~/workspace/your_files/nebula-pulse-v1.1.15")
 
     def bundle(self, kind):
-        path = os.path.join(self.AAB_DIR, f"nebula-pulse-{kind}-v1.1.10-unsigned.aab")
+        path = os.path.join(self.AAB_DIR, f"nebula-pulse-{kind}-v1.1.15-unsigned.aab")
         if not os.path.exists(path):
             self.skipTest(f"AAB {kind} não encontrado")
         return zipfile.ZipFile(path)

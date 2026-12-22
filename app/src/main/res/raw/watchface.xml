@@ -12,46 +12,41 @@
     </ColorConfiguration>
     <BooleanConfiguration id="showSeconds" displayName="@string/cfg_show_seconds" defaultValue="TRUE" />
     <BooleanConfiguration id="showStepArc" displayName="@string/cfg_show_step_arc" defaultValue="TRUE" />
-    <BooleanConfiguration id="useLotusAod" displayName="@string/cfg_use_lotus_aod" defaultValue="TRUE" />
-    <ListConfiguration id="aodStyle" displayName="@string/cfg_aod_style" defaultValue="0">
-      <ListOption id="0" displayName="@string/cfg_aod_eclipse" screenReaderText="@string/cfg_aod_eclipse" />
-      <ListOption id="1" displayName="@string/cfg_aod_ring" screenReaderText="@string/cfg_aod_ring" />
-      <ListOption id="2" displayName="@string/cfg_aod_pure" screenReaderText="@string/cfg_aod_pure" />
+    <ListConfiguration id="avatarChoice" displayName="@string/cfg_avatar" defaultValue="1">
+      <ListOption id="0" displayName="@string/cfg_avatar_awakening" />
+      <ListOption id="1" displayName="@string/cfg_avatar_lotus" />
     </ListConfiguration>
   </UserConfigurations>
 
   <Scene backgroundColor="#ff000000">
     <!-- RF01: Avatar Cósmico (roxo/rosa) em Animated WebP 450x450 nativo (fixo sem rescaling nem overdraw) -->
     <Group name="ParallaxBackgroundLayer" x="0" y="0" width="450" height="450">
-      <!-- Avatar cósmico otimizado (60f · 20 fps · 450x450 nativo, fixo e automático por sensores — não editável no menu) -->
-      <Condition>
-        <Expressions>
-          <Expression name="avatarLotusMeditation">round([HEART_RATE]) &gt; 0 &amp;&amp; round([HEART_RATE]) &lt;= 64</Expression>
-        </Expressions>
-        <Compare expression="avatarLotusMeditation">
-          <PartAnimatedImage name="AvatarLotusMeditationWebP" x="0" y="0" width="450" height="450" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <AnimationController play="ON_VISIBLE" repeat="TRUE" resumePlayBack="TRUE" />
-            <Thumbnail resource="thumb_lotus_meditation" />
-            <AnimatedImage resource="avatar_lotus_meditation" format="WEBP" />
-          </PartAnimatedImage>
-        </Compare>
-        <Default>
+      <!-- Avatar selecionável: Despertar ou Lótus (padrão de fábrica: Lótus), velocidade padrão 50 ms/frame -->
+      <ListConfiguration id="avatarChoice">
+        <ListOption id="0">
           <PartAnimatedImage name="AvatarAwakeningWebP" x="0" y="0" width="450" height="450" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <AnimationController play="ON_VISIBLE" repeat="TRUE" resumePlayBack="TRUE" />
             <Thumbnail resource="thumb_awakening" />
             <AnimatedImage resource="avatar_awakening" format="WEBP" />
           </PartAnimatedImage>
-        </Default>
-      </Condition>
+        </ListOption>
+        <ListOption id="1">
+          <PartAnimatedImage name="AvatarLotusWebP" x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <AnimationController play="ON_VISIBLE" repeat="TRUE" resumePlayBack="TRUE" />
+            <Thumbnail resource="thumb_lotus_meditation" />
+            <AnimatedImage resource="avatar_lotus_meditation" format="WEBP" />
+          </PartAnimatedImage>
+        </ListOption>
+      </ListConfiguration>
     </Group>
 
     <!-- RF03: Arco circular de progresso fino na borda extrema (436x436, r=218) -->
     <BooleanConfiguration id="showStepArc">
       <BooleanOption id="TRUE">
         <PartDraw name="StepProgressTrack" x="7" y="7" width="436" height="436" alpha="235">
-          <Variant mode="AMBIENT" target="alpha" value="65" />
+          <Variant mode="AMBIENT" target="alpha" value="0" />
           <Arc centerX="218" centerY="218" width="436" height="436" startAngle="0" endAngle="360">
             <Stroke color="#24ffffff" thickness="3.5" cap="ROUND" />
           </Arc>
@@ -63,78 +58,6 @@
       </BooleanOption>
     </BooleanConfiguration>
 
-    <!-- RNF03: Camada Vetorial Always-on Display (AOD AMOLED) diretamente sob Scene para confiabilidade no Galaxy Watch 7 -->
-    <ListConfiguration id="aodStyle">
-      <ListOption id="0">
-        <Group name="AmbientEclipseRoot" x="0" y="0" width="450" height="450" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="255" />
-          <PartDraw name="AmbientAstralEclipse" x="43" y="43" width="364" height="364" alpha="220">
-            <Ellipse x="0" y="0" width="364" height="364">
-              <Stroke color="#3da855f7" thickness="1" />
-            </Ellipse>
-            <Arc centerX="182" centerY="60" width="120" height="62" startAngle="200" endAngle="340">
-              <Stroke color="#b8a855f7" thickness="1.6" cap="ROUND" />
-            </Arc>
-            <Ellipse x="158" y="41" width="48" height="48">
-              <Stroke color="[CONFIGURATION.accentColor.0]" thickness="1.4" />
-            </Ellipse>
-            <Ellipse x="168" y="51" width="28" height="28">
-              <Fill color="#ff000000" />
-              <Stroke color="#d0e879f9" thickness="1.5" />
-            </Ellipse>
-          </PartDraw>
-        </Group>
-      </ListOption>
-      <ListOption id="1">
-        <Group name="AmbientRingRoot" x="0" y="0" width="450" height="450" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="255" />
-          <PartDraw name="AmbientOrbitalRings" x="49" y="49" width="352" height="352" alpha="220">
-            <Ellipse x="0" y="0" width="352" height="352">
-              <Stroke color="[CONFIGURATION.accentColor.0]" thickness="1.5" />
-            </Ellipse>
-            <Ellipse x="24" y="24" width="304" height="304">
-              <Stroke color="#59c084fc" thickness="1.1" />
-            </Ellipse>
-          </PartDraw>
-        </Group>
-      </ListOption>
-      <ListOption id="2">
-        <Group name="AmbientPureRoot" x="0" y="0" width="450" height="450" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="255" />
-          <PartDraw name="AmbientMinimalDivider" x="185" y="142" width="80" height="3" alpha="220">
-            <RoundRectangle x="0" y="0" width="80" height="3" cornerRadiusX="1.5" cornerRadiusY="1.5">
-              <Fill color="[CONFIGURATION.accentColor.0]" />
-            </RoundRectangle>
-          </PartDraw>
-        </Group>
-      </ListOption>
-    </ListConfiguration>
-
-    <!-- Lótus no AOD AMOLED: mesma imagem do gesto, estática e com alpha reduzido sobre #000000 -->
-    <BooleanConfiguration id="useLotusAod">
-      <BooleanOption id="TRUE">
-        <PartImage name="AmbientLotusAod" x="165" y="58" width="120" height="120" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="110" />
-          <Image resource="thumb_lotus_meditation" />
-        </PartImage>
-      </BooleanOption>
-    </BooleanConfiguration>
-
-    <Group name="AmbientDateGroup" x="0" y="0" width="450" height="450" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="255" />
-      <PartText name="AmbientDateText" x="85" y="154" width="280" height="22" alpha="220">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ff94a3b8">
-            <Template>%s, %d %s
-              <Parameter expression="[DAY_OF_WEEK_S]" />
-              <Parameter expression="[DAY]" />
-              <Parameter expression="[MONTH_S]" />
-            </Template>
-          </Font>
-        </Text>
-      </PartText>
-    </Group>
-
     <!-- RF02: Telemetria, Data, Hora e Sensores com Parallax 3D (±16 px) -->
     <Group name="ParallaxForegroundLayer" x="0" y="0" width="450" height="450">
       <Gyro
@@ -142,10 +65,10 @@
         y="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.3556" />
 
       <!-- Data no modo Interativo -->
-      <PartText name="InteractiveDateText" x="125" y="294" width="200" height="22" alpha="235">
+      <PartText name="InteractiveDateText" x="115" y="288" width="220" height="24" alpha="235">
         <Variant mode="AMBIENT" target="alpha" value="0" />
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="12" weight="MEDIUM" color="#ffe9d5ff">
+          <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#ffe9d5ff">
             <Template>%s, %d %s
               <Parameter expression="[DAY_OF_WEEK_S]" />
               <Parameter expression="[DAY]" />
@@ -156,93 +79,111 @@
       </PartText>
 
       <!-- Hora Digital (hh:mm) na base em Interativo (avatar livre ao centro) e centralizada em AMBIENT -->
-      <DigitalClock x="45" y="314" width="360" height="52">
-        <Variant mode="AMBIENT" target="y" value="182" />
-        <TimeText format="hh:mm" align="CENTER" x="0" y="0" width="360" height="52">
-          <Font family="SYNC_TO_DEVICE" size="44" weight="BOLD" color="#ffffffff" />
+      <DigitalClock x="35" y="310" width="380" height="60" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <TimeText format="hh:mm" align="CENTER" x="0" y="0" width="380" height="60">
+          <Font family="SYNC_TO_DEVICE" size="52" weight="BOLD" color="#ffffffff" />
         </TimeText>
       </DigitalClock>
 
       <!-- Segundos (ss) opcionais via showSeconds e ocultos no modo AMBIENT -->
       <BooleanConfiguration id="showSeconds">
         <BooleanOption id="TRUE">
-          <DigitalClock x="290" y="330" width="54" height="22" alpha="255">
+          <DigitalClock x="302" y="330" width="56" height="26" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="START" x="0" y="0" width="54" height="22">
-              <Font family="SYNC_TO_DEVICE" size="16" weight="SEMI_BOLD" color="[CONFIGURATION.accentColor.0]" />
+            <TimeText format="ss" align="START" x="0" y="0" width="56" height="26">
+              <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="[CONFIGURATION.accentColor.0]" />
             </TimeText>
           </DigitalClock>
         </BooleanOption>
       </BooleanConfiguration>
 
-      <!-- RF03: Batimentos Cardíacos com ícone padrão 28x28 na lateral esquerda -->
-      <Group name="HeartRateModule" x="26" y="186" width="84" height="74" alpha="255">
-        <Variant mode="AMBIENT" target="alpha" value="180" />
-        <PartImage x="28" y="0" width="28" height="28" pivotX="0.5" pivotY="0.5" scaleX="1.0" scaleY="1.0">
-          <Transform target="scaleX" value="1.18">
+      <!-- Batimentos: icone PNG 40px vermelho vivo sobre chip escuro, so no modo ativo -->
+      <Group name="HeartRateModule" x="22" y="162" width="104" height="122" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <PartDraw x="0" y="0" width="104" height="122">
+          <RoundRectangle x="0" y="0" width="104" height="122" cornerRadiusX="26" cornerRadiusY="26">
+            <Fill color="#cc000000" />
+            <Stroke color="#ffff1744" thickness="2.5" />
+          </RoundRectangle>
+        </PartDraw>
+        <PartImage x="32" y="10" width="40" height="40" pivotX="0.5" pivotY="0.5" scaleX="1.0" scaleY="1.0">
+          <Transform target="scaleX" value="1.12">
             <Animation interpolation="EASE_IN_OUT" duration="0.85" repeat="-1" />
           </Transform>
-          <Transform target="scaleY" value="1.18">
+          <Transform target="scaleY" value="1.12">
             <Animation interpolation="EASE_IN_OUT" duration="0.85" repeat="-1" />
           </Transform>
-          <Image resource="ic_heart_pulse" />
+          <Image resource="icon_heart" />
         </PartImage>
-        <PartText x="0" y="30" width="84" height="24">
+        <PartText x="0" y="60" width="104" height="34">
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#fff8fafc">
+            <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
               <Template>%d
                 <Parameter expression="round([HEART_RATE])" />
               </Template>
             </Font>
           </Text>
         </PartText>
-        <PartText x="0" y="52" width="84" height="16">
+        <PartText x="0" y="96" width="104" height="20">
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="10" weight="MEDIUM" color="#ffcbd5e1">
+            <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#ffff8a80">
               BPM
             </Font>
           </Text>
         </PartText>
       </Group>
 
-      <!-- RF03: Passos diários com ícone padrão 28x28 na lateral direita -->
-      <Group name="StepCountModule" x="340" y="186" width="84" height="74" alpha="255">
-        <Variant mode="AMBIENT" target="alpha" value="180" />
-        <PartImage x="28" y="0" width="28" height="28">
-          <Image resource="ic_steps" />
+      <!-- Passos: icone PNG 40px verde-limao sobre chip escuro, so no modo ativo -->
+      <Group name="StepCountModule" x="324" y="162" width="104" height="122" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <PartDraw x="0" y="0" width="104" height="122">
+          <RoundRectangle x="0" y="0" width="104" height="122" cornerRadiusX="26" cornerRadiusY="26">
+            <Fill color="#cc000000" />
+            <Stroke color="#ff76ff03" thickness="2.5" />
+          </RoundRectangle>
+        </PartDraw>
+        <PartImage x="32" y="10" width="40" height="40">
+          <Image resource="icon_steps" />
         </PartImage>
-        <PartText x="0" y="30" width="84" height="24">
+        <PartText x="0" y="60" width="104" height="34">
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#fff8fafc">
+            <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
               <Template>%d
                 <Parameter expression="[STEP_COUNT]" />
               </Template>
             </Font>
           </Text>
         </PartText>
-        <PartText x="0" y="52" width="84" height="16">
+        <PartText x="0" y="96" width="104" height="20">
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="10" weight="MEDIUM" color="#ffcbd5e1">
+            <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#ffccff90">
               STEPS
             </Font>
           </Text>
         </PartText>
       </Group>
 
-      <!-- RF04: Indicador Inteligente de Bateria centralizado com ícone padrão 28x28 na borda superior -->
+      <!-- Bateria: icone PNG 40px amarelo sobre chip escuro, so no modo ativo -->
       <Condition>
         <Expressions>
           <Expression name="batteryLow">[BATTERY_IS_LOW] == 1</Expression>
         </Expressions>
         <Compare expression="batteryLow">
-          <Group name="BatteryAlertModule" x="169" y="40" width="112" height="30" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="220" />
-            <PartImage x="4" y="1" width="28" height="28">
-              <Image resource="ic_battery_low" />
+          <Group name="BatteryAlertModule" x="150" y="26" width="150" height="58" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="0" y="0" width="150" height="58">
+              <RoundRectangle x="0" y="0" width="150" height="58" cornerRadiusX="29" cornerRadiusY="29">
+                <Fill color="#cc000000" />
+                <Stroke color="#ffff6d00" thickness="2.5" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartImage x="16" y="9" width="40" height="40">
+              <Image resource="icon_battery_low" />
             </PartImage>
-            <PartText x="38" y="4" width="70" height="22">
+            <PartText x="68" y="13" width="76" height="34">
               <Text align="START">
-                <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#ffef4444">
+                <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffff6d00">
                   <Template>%d%%!
                     <Parameter expression="[BATTERY_PERCENT]" />
                   </Template>
@@ -252,14 +193,20 @@
           </Group>
         </Compare>
         <Default>
-          <Group name="BatteryNormalModule" x="169" y="40" width="112" height="30" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="180" />
-            <PartImage x="4" y="1" width="28" height="28">
-              <Image resource="ic_battery" />
+          <Group name="BatteryNormalModule" x="150" y="26" width="150" height="58" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="0" y="0" width="150" height="58">
+              <RoundRectangle x="0" y="0" width="150" height="58" cornerRadiusX="29" cornerRadiusY="29">
+                <Fill color="#cc000000" />
+                <Stroke color="#ffffea00" thickness="2.5" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartImage x="16" y="9" width="40" height="40">
+              <Image resource="icon_battery" />
             </PartImage>
-            <PartText x="38" y="4" width="70" height="22">
+            <PartText x="68" y="13" width="76" height="34">
               <Text align="START">
-                <Font family="SYNC_TO_DEVICE" size="14" weight="SEMI_BOLD" color="#ffe2e8f0">
+                <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffea00">
                   <Template>%d%%
                     <Parameter expression="[BATTERY_PERCENT]" />
                   </Template>

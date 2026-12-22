@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">Rubi Esporte</string>
     <string name="cfg_show_seconds">Exibir Segundos</string>
     <string name="cfg_show_step_arc">Arco de Passos na Borda</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">Eclipse Astral</string>
-    <string name="cfg_aod_ring">Anel Singularidade</string>
-    <string name="cfg_aod_pure">Puro AMOLED</string>
-    <string name="cfg_use_lotus_aod">Usar Lótus (AOD AMOLED)</string>
+    <string name="cfg_avatar">Avatar</string>
+    <string name="cfg_avatar_awakening">Despertar</string>
+    <string name="cfg_avatar_lotus">Meditação Lótus</string>
 </resources>

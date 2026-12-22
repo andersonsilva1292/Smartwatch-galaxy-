@@ -2,13 +2,9 @@
 <resources>
     <string name="app_name">Nebula Pulse 코스믹 AMOLED</string>
     <string name="companion_subtitle">Wear OS 5+ 컴패니언 · 코스믹 아바타</string>
-    <string name="section_customization">맞춤 설정 및 Always-on Display (미리보기)</string>
-    <string name="label_aod_preview">AOD 미리보기</string>
+    <string name="section_customization">맞춤 설정 (미리보기)</string>
     <string name="label_wff_customize_hint">실시간 미리보기 전용: WFF v2(hasCode=&quot;false&quot;) 워치페이스는 외부 앱 명령을 받지 않습니다. Galaxy Wearable을 사용하거나 워치 화면을 길게 눌러 설정하세요.</string>
     <string name="section_accent">강조 색상</string>
-    <string name="aod_eclipse">이클립스</string>
-    <string name="aod_ring">링</string>
-    <string name="aod_pure">퓨어</string>
     <string name="cfg_show_seconds">초 표시</string>
     <string name="cfg_show_step_arc">테두리 걸음 수 아크</string>
     <string name="btn_open_watch_store">워치 Play 스토어 열기</string>
@@ -21,6 +17,4 @@
     <string name="status_wearable_not_installed">Galaxy Wearable이 설치되지 않았습니다. Play 스토어를 엽니다...</string>
     <string name="status_sync_error">연결 오류: %1$s</string>
     <string name="status_open_watch_ok">워치 스토어 요청 전송됨</string>
-    <string name="action_wake_screen">화면 깨우기</string>
-    <string name="action_use_lotus_aod">로터스 사용 (AOD AMOLED)</string>
 </resources>

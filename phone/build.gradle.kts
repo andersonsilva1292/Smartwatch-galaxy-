@@ -11,8 +11,8 @@ android {
         applicationId = "com.watchstudio.gw7.dynamic"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10018
-        versionName = "1.1.10"
+        versionCode = 10023
+        versionName = "1.1.15"
     }
 
     buildFeatures {

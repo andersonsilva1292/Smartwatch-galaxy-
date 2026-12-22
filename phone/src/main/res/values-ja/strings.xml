@@ -2,13 +2,9 @@
 <resources>
     <string name="app_name">Nebula Pulse コズミック AMOLED</string>
     <string name="companion_subtitle">Wear OS 5+ コンパニオン · コズミックアバター</string>
-    <string name="section_customization">カスタマイズ &amp; Always-on Display（プレビュー）</string>
-    <string name="label_aod_preview">AODを今すぐテスト</string>
+    <string name="section_customization">カスタマイズ （プレビュー）</string>
     <string name="label_wff_customize_hint">ライブプレビュー専用: WFF v2 (hasCode=&quot;false&quot;) は外部アプリのコマンドを受信できません。Galaxy Wearable またはウォッチ本体を長押しして変更してください。</string>
     <string name="section_accent">アクセントカラー</string>
-    <string name="aod_eclipse">エクリプス</string>
-    <string name="aod_ring">リング</string>
-    <string name="aod_pure">ピュア</string>
     <string name="cfg_show_seconds">秒を表示</string>
     <string name="cfg_show_step_arc">歩数アーク</string>
     <string name="btn_open_watch_store">ウォッチのPlayストアを開く</string>
@@ -21,6 +17,4 @@
     <string name="status_wearable_not_installed">Galaxy Wearableが未インストールです。Playストアを開きます...</string>
     <string name="status_sync_error">接続エラー: %1$s</string>
     <string name="status_open_watch_ok">ウォッチへ送信しました</string>
-    <string name="action_wake_screen">画面を点ける</string>
-    <string name="action_use_lotus_aod">ロータスを使う (AOD AMOLED)</string>
 </resources>

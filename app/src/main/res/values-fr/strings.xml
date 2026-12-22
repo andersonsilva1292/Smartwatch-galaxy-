@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">Rubis Sport</string>
     <string name="cfg_show_seconds">Afficher les Secondes</string>
     <string name="cfg_show_step_arc">Arc de Pas</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">Éclipse Astrale</string>
-    <string name="cfg_aod_ring">Anneau Orbital</string>
-    <string name="cfg_aod_pure">AMOLED Pur</string>
-    <string name="cfg_use_lotus_aod">Utiliser le Lotus (AOD AMOLED)</string>
+    <string name="cfg_avatar">Avatar</string>
+    <string name="cfg_avatar_awakening">Éveil</string>
+    <string name="cfg_avatar_lotus">Méditation Lotus</string>
 </resources>

@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">スポーツルビー</string>
     <string name="cfg_show_seconds">秒を表示</string>
     <string name="cfg_show_step_arc">歩数アーク</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">アストラルエクリプス</string>
-    <string name="cfg_aod_ring">オービタルリング</string>
-    <string name="cfg_aod_pure">ピュア AMOLED</string>
-    <string name="cfg_use_lotus_aod">ロータスを使う (AOD AMOLED)</string>
+    <string name="cfg_avatar">アバター</string>
+    <string name="cfg_avatar_awakening">覚醒</string>
+    <string name="cfg_avatar_lotus">蓮の瞑想</string>
 </resources>

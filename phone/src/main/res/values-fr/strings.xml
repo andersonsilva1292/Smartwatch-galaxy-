@@ -2,13 +2,9 @@
 <resources>
     <string name="app_name">Nebula Pulse AMOLED</string>
     <string name="companion_subtitle">Compagnon Wear OS 5+ · Avatar Cosmique</string>
-    <string name="section_customization">Personnalisation &amp; Always-on Display (Aperçu)</string>
-    <string name="label_aod_preview">Tester l’AOD Maintenant</string>
+    <string name="section_customization">Personnalisation (Aperçu)</string>
     <string name="label_wff_customize_hint">Aperçu en direct uniquement : les cadrans WFF v2 (hasCode=&quot;false&quot;) ne reçoivent pas de commandes externes. Utilisez Galaxy Wearable ou maintenez le cadran appuyé sur la montre.</string>
     <string name="section_accent">Couleur d’Accent</string>
-    <string name="aod_eclipse">Éclipse</string>
-    <string name="aod_ring">Anneau</string>
-    <string name="aod_pure">Pur</string>
     <string name="cfg_show_seconds">Afficher les Secondes</string>
     <string name="cfg_show_step_arc">Arc de Pas sur le Bord</string>
     <string name="btn_open_watch_store">Ouvrir sur la Montre</string>
@@ -21,6 +17,4 @@
     <string name="status_wearable_not_installed">Galaxy Wearable non installé. Ouverture du Play Store...</string>
     <string name="status_sync_error">Erreur de connexion : %1$s</string>
     <string name="status_open_watch_ok">Commande envoyée à la montre</string>
-    <string name="action_wake_screen">Réveiller l\'écran</string>
-    <string name="action_use_lotus_aod">Utiliser le Lotus (AOD AMOLED)</string>
 </resources>

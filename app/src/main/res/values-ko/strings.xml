@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">스포츠 루비</string>
     <string name="cfg_show_seconds">초 표시</string>
     <string name="cfg_show_step_arc">테두리 걸음 수 아크</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">아스트랄 이클립스</string>
-    <string name="cfg_aod_ring">오비탈 링</string>
-    <string name="cfg_aod_pure">퓨어 AMOLED</string>
-    <string name="cfg_use_lotus_aod">로터스 사용 (AOD AMOLED)</string>
+    <string name="cfg_avatar">아바타</string>
+    <string name="cfg_avatar_awakening">각성</string>
+    <string name="cfg_avatar_lotus">연꽃 명상</string>
 </resources>

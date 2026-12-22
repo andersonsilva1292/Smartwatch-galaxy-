@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">Sport Ruby</string>
     <string name="cfg_show_seconds">Show Seconds</string>
     <string name="cfg_show_step_arc">Edge Step Goal Arc</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">Astral Eclipse</string>
-    <string name="cfg_aod_ring">Singularity Ring</string>
-    <string name="cfg_aod_pure">Pure AMOLED</string>
-    <string name="cfg_use_lotus_aod">Use Lotus (AOD AMOLED)</string>
+    <string name="cfg_avatar">Avatar</string>
+    <string name="cfg_avatar_awakening">Awakening</string>
+    <string name="cfg_avatar_lotus">Lotus Meditation</string>
 </resources>

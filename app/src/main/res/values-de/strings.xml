@@ -8,9 +8,7 @@
     <string name="cfg_accent_crimson">Sport-Rubin</string>
     <string name="cfg_show_seconds">Sekunden anzeigen</string>
     <string name="cfg_show_step_arc">Schritt-Bogen am Rand</string>
-    <string name="cfg_aod_style">Always-on Display (AOD AMOLED)</string>
-    <string name="cfg_aod_eclipse">Astrale Finsternis</string>
-    <string name="cfg_aod_ring">Orbitalring</string>
-    <string name="cfg_aod_pure">Reines AMOLED</string>
-    <string name="cfg_use_lotus_aod">Lotus verwenden (AOD AMOLED)</string>
+    <string name="cfg_avatar">Avatar</string>
+    <string name="cfg_avatar_awakening">Erwachen</string>
+    <string name="cfg_avatar_lotus">Lotus-Meditation</string>
 </resources>
